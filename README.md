@@ -2,7 +2,7 @@
 
 A third-person 3D civilian survival adventure about finding family, escaping an invasion, and rebuilding a life.
 
-**Current milestone: M0 — cross-platform foundation, in progress.** The repository now contains a Godot validation courtyard, original Blender/GLB scale fixture, movement and input adapters, one radio-repair state transition, and versioned local checkpoint storage. The state, file-persistence, and scene suites passed **108 automated assertions**. Windows and Android debug builds have been exported; physical Windows/Android smoke checks remain open; see [M0 validation](docs/M0_VALIDATION.md) for the evidence table.
+**Current milestone: M0 — cross-platform foundation, in progress.** The repository now contains a Godot validation courtyard, original Blender/GLB scale fixture, movement and input adapters, one radio-repair state transition, and versioned local checkpoint storage. The state, file-persistence, and scene suites passed **108 automated assertions**. Windows and Android debug builds passed the [automated build run](https://github.com/gauravprajapat-23/after-the-sirens/actions/runs/47907259109), including execution of the exported Windows game in headless mode. Physical Windows/Android smoke checks remain open; see [M0 validation](docs/M0_VALIDATION.md) for the evidence table.
 
 **Release targets:** Windows PC and Android together, as requested by the project owner on 8 December 2026. Both platforms are required at every playable milestone. Gameplay, story decisions, and save semantics are shared; controls and presentation adapt to the device.
 
@@ -73,6 +73,6 @@ godot --headless --path game -- --smoke-test
 
 The suites use isolated test sessions. The 42 state, 45 file-persistence, and 21 scene assertions establish the tested logic and injected-input contracts; physical input, lifecycle behavior, and performance have separate gates.
 
-The M0 workflow is [m0-validation.yml](.github/workflows/m0-validation.yml). Local native exports use `python tools/build_m0.py --godot godot`, with `ATS_JAVA_SDK` and `ATS_ANDROID_SDK` pointing to the prepared Android tools. Presets are `Windows Desktop` and `Android Debug`; expected outputs are `builds/m0/windows/AfterTheSirens-M0.exe` and `builds/m0/android/AfterTheSirens-M0.apk`. Export results and dependency readiness are recorded in the M0 guide; a workflow definition is not a completed run.
+The M0 workflow is [m0-validation.yml](.github/workflows/m0-validation.yml). Local native exports use `python tools/build_m0.py --godot godot`, with `ATS_JAVA_SDK` and `ATS_ANDROID_SDK` pointing to the prepared Android tools. Presets are `Windows Desktop` and `Android Debug`; expected outputs are `builds/m0/windows/AfterTheSirens-M0.exe` and `builds/m0/android/AfterTheSirens-M0.apk`. The published source passed a fresh-checkout verification and both workflow jobs. The [successful run](https://github.com/gauravprajapat-23/after-the-sirens/actions/runs/47907259109) contains a downloadable build bundle, screenshots, notices, and logs. Exact artifacts and remaining physical gates are recorded in the M0 guide.
 
 Editable sources live in `assets_source/`; the runnable Godot project is in `game/`. The first complete playable chapter targets 25–35 minutes after the earlier shared-system gates are accepted.

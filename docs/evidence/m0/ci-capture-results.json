@@ -1,0 +1,19 @@
+{
+  "result": "passed",
+  "environment": "Linux software Vulkan; physical review not run",
+  "captures": [
+    {
+      "name": "windows-layout",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 12.207
+    },
+    {
+      "name": "touch-layout",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 4.53
+    }
+  ],
+  "vulkan_icd": "/usr/share/vulkan/icd.d/lvp_icd.json"
+}

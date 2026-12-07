@@ -18,7 +18,9 @@ The owner selected a **mid-range Windows PC and phone** as the intended tier. Ex
 | Rendered layouts | **Captured and inspected** | Actual Godot Mobile renderer at 1280×720 and 1440×648 on Linux software Vulkan/llvmpipe; audio disabled for captures; not physical Windows/Android evidence |
 | Windows native export | **Exported** | x86_64 debug executable; final build hashes and checks recorded below |
 | Android native export | **Exported and package checked** | ARM64 debug APK; signature, 16 KB library alignment, AAPT2 manifest inspection; installation remains untested |
-| Workflow execution | Not recorded | `.github/workflows/m0-validation.yml` exists; record a run URL/result after execution |
+| Workflow execution | **Passed** | [Both jobs succeeded](https://github.com/gauravprajapat-23/after-the-sirens/actions/runs/47907259109); tested implementation commit `1fe35d2cf85674014b5f27d70d8ac27cdbaa95ba` |
+| Fresh repository checkout | **Passed** | 108 assertions from a clean checkout of the published commit; [result](evidence/m0/clean-checkout-results.json) |
+| Native Windows execution | **Passed headless** | Exported EXE ran on Windows Server 2022; 21 scene checks passed; [runtime log](evidence/m0/windows-native-smoke.log). Physical GPU/input playtest remains open |
 | Physical Windows smoke | **Not run** | Named machine, graphics driver, input devices, and results pending |
 | Physical Android smoke | **Not run** | Named phones, OS/API, touch/lifecycle results, and observations pending |
 | Sustained representative performance | **Not run** | M0 courtyard alone cannot establish finished-chapter performance |
@@ -126,3 +128,16 @@ The final paired command exited **0**. [Recorded results](evidence/m0/local-resu
 | --- | ---: | --- |
 | `windows/AfterTheSirens-M0.exe` | 103,308,944 | `cb8f437f4315de327af0c46b660b4ff0b1a4f01264743000ac5e3966ccd76a8c` |
 | `android/AfterTheSirens-M0.apk` | 28,453,374 | `b5c4d19a33f1b2258a24e1c25d70682d3299c737345ed2726b9385ebfb7fc750` |
+
+## 9. Published-source build
+
+[GitHub run 47907259109](https://github.com/gauravprajapat-23/after-the-sirens/actions/runs/47907259109) passed both jobs for implementation commit `1fe35d2cf85674014b5f27d70d8ac27cdbaa95ba`. Its source checkout was clean. The Windows runner executed the actual exported EXE and passed all 21 scene checks. The Linux job repeated all 108 source assertions, exported both platforms, checked the APK, and captured both actual layouts.
+
+The downloadable artifact is `after-the-sirens-m0-1fe35d2cf85674014b5f27d70d8ac27cdbaa95ba` in that run. It includes Windows/Android builds, runtime notices, captured PNGs, source manifest, and logs. GitHub retention is 14 days; rerunning the workflow regenerates development artifacts. The downloaded archive was checked against GitHub's SHA-256: `a23a235d5f2349d248a1fc35f0ac89673ef066ff5cec823d21fdf6d705d77cf2`.
+
+| Published build | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `windows/AfterTheSirens-M0.exe` | 103,308,944 | `c620448f761f23eb88ff435e672ba94eb2164b5c6c08af63225e707b3b35fd41` |
+| `android/AfterTheSirens-M0.apk` | 28,453,374 | `61e9d5e86be8003e880d5d3d421900e645b11357eddca8bdac8f295eeeff7d7d` |
+
+[CI results](evidence/m0/ci-build-results.json), [CI source manifest](evidence/m0/ci-source-manifest.json), [capture results](evidence/m0/ci-capture-results.json), and [workflow/job metadata](evidence/m0/github-run.json) preserve the evidence. Local and CI package hashes are recorded separately; compare a downloaded build with its corresponding record. No physical-device case was marked passed by these jobs.

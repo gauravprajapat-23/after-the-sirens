@@ -1,0 +1,73 @@
+{
+  "result": "passed",
+  "mode": "verify-only",
+  "steps": [
+    {
+      "name": "godot-version",
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.048
+    },
+    {
+      "name": "source-revision",
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.002
+    },
+    {
+      "name": "source-status",
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.007
+    },
+    {
+      "name": "import",
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 4.797
+    },
+    {
+      "name": "state-tests",
+      "exit_code": 0,
+      "passed": true,
+      "evidence": {
+        "failed": 0,
+        "failures": [],
+        "passed": 42,
+        "suite": "m0_state"
+      },
+      "seconds": 0.166
+    },
+    {
+      "name": "save-tests",
+      "exit_code": 0,
+      "passed": true,
+      "evidence": {
+        "failed": 0,
+        "failures": [],
+        "passed": 45,
+        "suite": "m0_save_integration"
+      },
+      "seconds": 0.249
+    },
+    {
+      "name": "scene-smoke",
+      "exit_code": 0,
+      "passed": true,
+      "evidence": {
+        "suite": "m0_scene_smoke",
+        "passed": 21,
+        "failed": 0
+      },
+      "seconds": 0.538
+    }
+  ],
+  "artifacts": [],
+  "physical_windows_playtest": "not run by this script",
+  "physical_android_playtest": "not run by this script",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "source_revision": "1fe35d2cf85674014b5f27d70d8ac27cdbaa95ba",
+  "working_tree_dirty": false,
+  "source_manifest_sha256": "8c244e862d692547efcee345381729f286a89126e2813bc93b09d778f828457a"
+}

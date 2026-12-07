@@ -69,6 +69,6 @@ The Godot M0 project contains the courtyard, input adapters, a single repair-sta
 
 **Blender 4.3.2** generated the original golden asset. Its source/export checks confirm a 1 m cube and 1.75 m static mannequin; the GLB has 2,412 triangles, 4,652 exported vertices, 15 materials, and no external resource references. Independent regeneration produced byte-identical GLB and runtime metadata. This scale fixture does not complete campaign character art.
 
-**Godot 4.7.2** is the current execution/build candidate. Both debug exports have been produced, and Android tools are installed; exact outcomes, artifacts, dependency versions, and physical results are recorded in [M0 validation](M0_VALIDATION.md). Reference devices and sustained performance are not established, so M0 remains **In progress**.
+**Godot 4.7.2** is the current execution/build candidate. Both debug exports and CI jobs passed; the exported Windows EXE passed native headless smoke, and a clean checkout passed all 108 assertions; exact outcomes, artifacts, dependency versions, and physical results are recorded in [M0 validation](M0_VALIDATION.md). Reference devices and sustained performance are not established, so M0 remains **In progress**.
 
 The eight-chapter story is unchanged. Campaign systems, attacks, companions, and full Chapter 1 continue under later milestones. Use [QA and acceptance](QA_AND_ACCEPTANCE.md) for those future results; planned case IDs remain Not run until executed.

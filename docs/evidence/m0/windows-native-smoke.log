@@ -1,0 +1,26 @@
+# Extracted runtime output from GitHub Windows Server 2022 runner
+# Source 1fe35d2cf85674014b5f27d70d8ac27cdbaa95ba
+# https://github.com/gauravprajapat-23/after-the-sirens/actions/runs/47907259109/job/146935998288
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+M0_CHECK_OK: Early HUD input cannot overwrite or replace a checkpoint during startup
+M0_CHECK_OK: Imported Blender courtyard exists
+M0_CHECK_OK: Runtime collision manifest loaded
+M0_CHECK_OK: Initial actor state validates
+M0_CHECK_OK: Outside-floor elevated restore returns to safe spawn
+M0_CHECK_OK: Unsupported elevated restore returns to safe spawn
+M0_CHECK_OK: Supported platform restore preserves placement
+M0_CHECK_OK: Repair unavailable outside radio range
+M0_CHECK_OK: Nearby contextual repair succeeds
+M0_CHECK_OK: Repeated repair is idempotent
+M0_CHECK_OK: Checkpoint saves through M0SaveStore
+M0_CHECK_OK: Checkpoint restores position and repaired state
+M0_CHECK_OK: Pause clears movement
+M0_CHECK_OK: Post-resume checkpoint remains valid
+M0_CHECK_OK: Unresolved session selection blocks load and save until a new selection is committed
+M0_CHECK_OK: Native multi-touch movement reaches the player controller
+M0_CHECK_OK: Simultaneous native look and run controls route independently
+M0_CHECK_OK: Load clears held touch pointers and movement
+M0_CHECK_OK: Native touch activates the Save control without mouse emulation
+M0_CHECK_OK: New session preserves the previous session checkpoint
+M0_CHECK_OK: Native touch Interact performs the nearby repair
+M0_SCENE_SMOKE_OK: imported fixture, interaction, save/load, and pause checks passed. This is not device/GPU certification.

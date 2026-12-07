@@ -87,3 +87,7 @@ Complete this record after the paired smoke checks. Do not replace Pending with 
 | Paired smoke builds | Windows run plus Android physical-device install, input, and save/reload evidence | Pending |
 
 When implementation begins, confirm store and platform distribution requirements separately from engine export instructions. A successful development APK is not evidence of release readiness. No executable GitHub Actions workflow or signing setup has been added in this documentation phase.
+
+## M0 execution update — 8 December 2026
+
+The candidate now has executable evidence: Godot 4.7.2, Blender 4.3.2 for the original scale fixture, JDK 17.0.21.1+2, and Android SDK 36/build-tools 36.1.0. The Android versions follow the exact engine release's versioned configuration, superseding the general SDK 35 example for this build. [M0 validation](M0_VALIDATION.md) records successful paired exports, clean checkout, native Windows headless execution, rendered layouts, and artifact hashes. These results do not close physical mid-range device or sustained-performance gates, and the final production version lock remains open.

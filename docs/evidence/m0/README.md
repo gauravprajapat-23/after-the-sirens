@@ -27,3 +27,9 @@ establish recovery from an actual OS interruption while writing.
 The original story remains unchanged. This scene is the M0 scale and export
 fixture, not a completed campaign chapter. Use [M0 validation](../../M0_VALIDATION.md)
 for the physical smoke procedure and current milestone status.
+
+## Published source and CI
+
+Implementation commit `1fe35d2cf85674014b5f27d70d8ac27cdbaa95ba` passed a clean-checkout run and [GitHub Actions run 47907259109](https://github.com/gauravprajapat-23/after-the-sirens/actions/runs/47907259109). `clean-checkout-results.json` records the former; `ci-build-results.json`, `ci-source-manifest.json`, `ci-capture-results.json`, and `github-run.json` record the latter. Both CI jobs passed. `windows-native-smoke.log` contains the 21 successful assertions emitted by the exported executable on Windows Server 2022. This proves headless native execution and leaves physical GPU/input behavior open.
+
+The captured CI images were downloaded and visually inspected. Desktop and wide touch layouts show the imported courtyard, proxy, HUD, and appropriately placed controls. Physical cutouts, touch feel, heat, and sustained performance remain untested.

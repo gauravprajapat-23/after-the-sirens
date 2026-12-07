@@ -15,8 +15,8 @@ The pre-production package now has a small implementation: a Godot courtyard, or
 | Exact toolchain and reference hardware | In progress; final baseline not locked | Godot 4.7.2 and Blender 4.3.2 observed; paired smoke and named reference hardware remain required |
 | M0 game implementation | In progress | Engine source, courtyard, input adapters, repair transaction, and save store exist; final integration/export evidence is in the M0 guide |
 | Blender assets | M0 fixture created; chapter art not started | Editable source and GLB generated; scale/export/rebuild checks passed; physical in-engine review remains open |
-| Windows build and playtest | Debug executable exported; physical playtest Not run | Build identity, machine details, and results in M0 guide |
-| Android build and device playtest | Debug APK exported and inspected; physical playtest Not run | APK identity, named devices, touch/lifecycle results, and observations in M0 guide |
+| Windows build and playtest | Export and native Windows headless smoke passed; physical playtest Not run | Build identity, machine details, and results in M0 guide |
+| Android build and device playtest | CI APK export/package checks passed; physical playtest Not run | APK identity, named devices, touch/lifecycle results, and observations in M0 guide |
 | State and file-persistence checks | 87 checks passed | Two M0 automated suites; retain final source revision and logs |
 | Campaign, accessibility, and sustained device performance | Not run | Cases in [QA and acceptance](QA_AND_ACCEPTANCE.md); M0 source tests do not establish these results |
 | Release readiness | Not assessed | All release gates and unresolved defects reviewed |
@@ -53,7 +53,7 @@ Expansion into the next content milestone should not conceal a failed shared-sys
 | ATS-M0-03 | Freeze canonical story, route state, and Chapter 1 pacing | In progress | Package review | Original story is preserved and production pacing documented. Review full continuity and named commitment transitions; M0's ordinary courtyard state is only a limited smoke contract. |
 | ATS-M0-04 | Lock scene scale, camera, quality tiers, and asset budgets | In progress | ATS-M0-01, ATS-M0-02 | Created 14 m courtyard, 1 m cube, 1.75 m mannequin, doorway, and collider manifest. Source/export scale and independent rebuild checks passed. Camera, touch visibility, tiers, and budgets await named-device review. |
 | ATS-M0-05 | Specify save ownership, versioning, recovery, and event application | In progress | ATS-M0-03 | Production design exists; M0 versioned state/file recovery is implemented with 87 passing automated checks across both suites. Complete real-process/mobile lifecycle acceptance; broader chapter/event storage remains future work. |
-| ATS-M0-06 | Run minimal export smoke and lock the baseline | In progress | ATS-M0-02 through ATS-M0-05 | Source scene and paired debug exports exist; the scene smoke passes 21 assertions. Physical Windows/Android runs must verify import, movement, interaction, save/reload, suspension, and reopening. Record hashes/measurements before locking tools, devices, budgets, and gate owners. |
+| ATS-M0-06 | Run minimal export smoke and lock the baseline | In progress | ATS-M0-02 through ATS-M0-05 | Source scene and paired debug exports passed a clean checkout and CI; the exported Windows EXE passed 21 native headless assertions. Physical Windows/Android runs must verify import, movement, interaction, save/reload, suspension, and reopening. Record hashes/measurements before locking tools, devices, budgets, and gate owners. |
 
 Versions and devices are recorded as verified. The execution/build environment does not substitute for physical Windows and Android acceptance. See [M0 validation](M0_VALIDATION.md) for the current results and remaining checks.
 

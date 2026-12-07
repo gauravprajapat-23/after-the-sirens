@@ -1,0 +1,138 @@
+{
+  "source_revision": "1fe35d2cf85674014b5f27d70d8ac27cdbaa95ba",
+  "status": "completed",
+  "conclusion": "success",
+  "run_url": "https://github.com/gauravprajapat-23/after-the-sirens/actions/runs/47907259109",
+  "run_id": 47907259109,
+  "created_at": "2026-12-07T20:05:26Z",
+  "updated_at": "2026-12-07T20:07:07Z",
+  "jobs": [
+    {
+      "id": 146934972657,
+      "name": "Validate and export Windows plus Android",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47907259109,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Install pinned Godot and Android tools",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run checks and paired exports",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install software rendering dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Capture the actual desktop and touch layouts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Retain builds, source manifest, and logs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 146935998288,
+      "name": "Execute the exported Windows build",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47907259109,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run the native Windows headless scene smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Retain native Windows smoke logs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16099660562,
+      "name": "after-the-sirens-m0-1fe35d2cf85674014b5f27d70d8ac27cdbaa95ba",
+      "size_in_bytes": 64267601,
+      "url": "https://api.github.com/repos/gauravprajapat-23/after-the-sirens/actions/artifacts/16099660562",
+      "archive_download_url": "https://api.github.com/repos/gauravprajapat-23/after-the-sirens/actions/artifacts/16099660562/zip",
+      "expired": false,
+      "created_at": "2026-12-07T20:06:53Z",
+      "expires_at": "2026-12-21T20:06:48Z",
+      "updated_at": "2026-12-07T20:06:53Z",
+      "digest": "sha256:a23a235d5f2349d248a1fc35f0ac89673ef066ff5cec823d21fdf6d705d77cf2",
+      "workflow_run": {
+        "id": 47907259109,
+        "repository_id": 1487510077,
+        "head_repository_id": 1487510077,
+        "head_branch": "feat/m0-cross-platform-smoke",
+        "head_sha": "1fe35d2cf85674014b5f27d70d8ac27cdbaa95ba"
+      }
+    }
+  ],
+  "physical_windows_playtest": "not run",
+  "physical_android_playtest": "not run"
+}

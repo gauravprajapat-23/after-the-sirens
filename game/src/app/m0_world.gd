@@ -1,0 +1,155 @@
+extends Node3D
+## Imported Blender fixture plus explicit, deterministic validation colliders.
+
+const MODEL_PATH := "res://assets/models/m0_scale_courtyard.glb"
+const MANIFEST_PATH := "res://assets/models/m0_scale_courtyard.metadata.json"
+
+var imported_art: bool = false
+var collision_manifest_loaded: bool = false
+var radio_position := Vector3(0.0, 1.12, -3.0)
+var walkable_bounds := Rect2(-6.7, -6.7, 13.4, 13.4)
+var _radio_label: Label3D
+var _radio_light: OmniLight3D
+
+func _ready() -> void:
+	_build_lighting()
+	if ResourceLoader.exists(MODEL_PATH):
+		var asset: Resource = load(MODEL_PATH)
+		if asset is PackedScene:
+			var imported := (asset as PackedScene).instantiate()
+			add_child(imported)
+			imported_art = true
+			var anchor := imported.find_child("radio_anchor", true, false) as Node3D
+			if anchor != null:
+				radio_position = anchor.global_position
+	_load_colliders()
+	if not collision_manifest_loaded:
+		_box_collider("TemporaryFloor", Vector3(0.0, -0.1, 0.0), Vector3(14.0, 0.2, 14.0))
+	if not imported_art:
+		_build_pending_art_floor()
+	# These out-of-bounds guards do not obstruct the camera or pretend to be scenery.
+	_box_collider("ValidationLimitEast", Vector3(7.15, 1.5, 0.0), Vector3(0.2, 3.0, 14.5), 4)
+	_box_collider("ValidationLimitWest", Vector3(-7.15, 1.5, 0.0), Vector3(0.2, 3.0, 14.5), 4)
+	_box_collider("ValidationLimitNorth", Vector3(0.0, 1.5, -7.15), Vector3(14.5, 3.0, 0.2), 4)
+	_box_collider("ValidationLimitSouth", Vector3(0.0, 1.5, 7.15), Vector3(14.5, 3.0, 0.2), 4)
+	_build_radio_marker()
+
+func set_radio_repaired(repaired: bool) -> void:
+	if _radio_label == null:
+		return
+	_radio_label.text = "SIGNAL RESTORED" if repaired else "REPAIR BENCH"
+	_radio_label.modulate = Color("91d8bd") if repaired else Color("f5deb3")
+	_radio_light.light_color = Color("7bddba") if repaired else Color("f5c982")
+	_radio_light.light_energy = 0.45 if repaired else 0.15
+
+func _load_colliders() -> void:
+	if not FileAccess.file_exists(MANIFEST_PATH):
+		return
+	var decoded: Variant = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST_PATH))
+	if not decoded is Dictionary or not decoded.get("colliders", null) is Array:
+		return
+	var floor_bounds: Dictionary = decoded.get("walkable_floor_xz", {})
+	if floor_bounds.get("min", []) is Array and floor_bounds.get("max", []) is Array:
+		var minimum: Array = floor_bounds.get("min", [])
+		var maximum: Array = floor_bounds.get("max", [])
+		if minimum.size() == 2 and maximum.size() == 2:
+			walkable_bounds = Rect2(Vector2(float(minimum[0]), float(minimum[1])), Vector2(float(maximum[0]) - float(minimum[0]), float(maximum[1]) - float(minimum[1])))
+	var count := 0
+	for item: Variant in decoded["colliders"]:
+		if not item is Dictionary:
+			continue
+		var position_data: Variant = item.get("position", [])
+		if not position_data is Array or position_data.size() != 3:
+			continue
+		var position_value := _vector(position_data)
+		var shape_type := str(item.get("shape", ""))
+		if shape_type == "box":
+			var size_data: Variant = item.get("size", [])
+			if size_data is Array and size_data.size() == 3:
+				_box_collider(str(item.get("name", "Fixture")), position_value, _vector(size_data))
+				count += 1
+		elif shape_type == "convex":
+			var points := PackedVector3Array()
+			for vertex: Variant in item.get("vertices", []):
+				if vertex is Array and vertex.size() == 3:
+					points.append(_vector(vertex))
+			if points.size() >= 4:
+				var body := StaticBody3D.new()
+				body.name = str(item.get("name", "ConvexFixture"))
+				body.position = position_value
+				body.set_meta("m0_walkable_support", body.name == "stoop_walk_ramp_collision")
+				var shape := ConvexPolygonShape3D.new()
+				shape.points = points
+				var collision := CollisionShape3D.new()
+				collision.shape = shape
+				body.add_child(collision)
+				add_child(body)
+				count += 1
+	collision_manifest_loaded = count > 0
+
+func _box_collider(label: String, at: Vector3, size_value: Vector3, layer: int = 1) -> void:
+	var body := StaticBody3D.new()
+	body.name = label
+	body.position = at
+	body.collision_layer = layer
+	body.set_meta("m0_walkable_support", label in ["courtyard_ground_collision", "stoop_platform_collision", "TemporaryFloor"])
+	var shape := BoxShape3D.new()
+	shape.size = size_value
+	var collision := CollisionShape3D.new()
+	collision.shape = shape
+	body.add_child(collision)
+	add_child(body)
+
+func _build_lighting() -> void:
+	var sky_material := ProceduralSkyMaterial.new()
+	sky_material.sky_top_color = Color("7395a6")
+	sky_material.sky_horizon_color = Color("e6d7bc")
+	sky_material.ground_bottom_color = Color("706352")
+	sky_material.ground_horizon_color = Color("e6d7bc")
+	var sky := Sky.new()
+	sky.sky_material = sky_material
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_SKY
+	environment.sky = sky
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.ambient_light_color = Color("c9d4dd")
+	environment.ambient_light_energy = 0.55
+	environment.tonemap_mode = Environment.TONE_MAPPER_ACES
+	var world_environment := WorldEnvironment.new()
+	world_environment.environment = environment
+	add_child(world_environment)
+	var sunlight := DirectionalLight3D.new()
+	sunlight.rotation_degrees = Vector3(-48.0, -28.0, 0.0)
+	sunlight.light_color = Color("ffe5bd")
+	sunlight.light_energy = 1.3
+	sunlight.shadow_enabled = true
+	add_child(sunlight)
+
+func _build_radio_marker() -> void:
+	_radio_label = Label3D.new()
+	_radio_label.position = radio_position + Vector3(0.0, 0.48, 0.0)
+	_radio_label.font_size = 32
+	_radio_label.pixel_size = 0.003
+	_radio_label.outline_size = 6
+	_radio_label.outline_modulate = Color("253233")
+	_radio_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	add_child(_radio_label)
+	_radio_light = OmniLight3D.new()
+	_radio_light.position = radio_position + Vector3(0.0, 0.12, 0.15)
+	_radio_light.omni_range = 1.0
+	add_child(_radio_light)
+	set_radio_repaired(false)
+
+func _build_pending_art_floor() -> void:
+	var floor_mesh := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(14.0, 0.2, 14.0)
+	floor_mesh.mesh = mesh
+	floor_mesh.position.y = -0.1
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color("918c7d")
+	floor_mesh.material_override = material
+	add_child(floor_mesh)
+
+static func _vector(values: Array) -> Vector3:
+	return Vector3(float(values[0]), float(values[1]), float(values[2]))

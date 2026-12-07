@@ -1,0 +1,7063 @@
+{
+  "anchors": {
+    "mannequin_ground_reference": [
+      5.2,
+      0,
+      1.5
+    ],
+    "radio_anchor": [
+      0,
+      1.12,
+      -3
+    ],
+    "spawn_reference": [
+      0,
+      0.05,
+      4
+    ]
+  },
+  "asset_id": "M0-NERAL-COURTYARD-001",
+  "authorship": "Original procedural geometry and materials created for this repository",
+  "bounds": {
+    "max": [
+      7.0,
+      3.48,
+      7.0
+    ],
+    "min": [
+      -7.0,
+      -0.2,
+      -7.0
+    ]
+  },
+  "colliders": [
+    {
+      "name": "courtyard_ground_collision",
+      "position": [
+        0,
+        -0.1,
+        0
+      ],
+      "shape": "box",
+      "size": [
+        14,
+        0.2,
+        14
+      ]
+    },
+    {
+      "name": "west_boundary_wall_collision",
+      "position": [
+        -6.85,
+        1.3,
+        0
+      ],
+      "shape": "box",
+      "size": [
+        0.3,
+        2.6,
+        13.4
+      ]
+    },
+    {
+      "name": "east_boundary_wall_collision",
+      "position": [
+        6.85,
+        1.3,
+        0
+      ],
+      "shape": "box",
+      "size": [
+        0.3,
+        2.6,
+        13.4
+      ]
+    },
+    {
+      "name": "north_boundary_wall_collision",
+      "position": [
+        0,
+        1.7,
+        -6.85
+      ],
+      "shape": "box",
+      "size": [
+        14,
+        3.4,
+        0.3
+      ]
+    },
+    {
+      "name": "south_low_wall_collision",
+      "position": [
+        0,
+        0.325,
+        6.85
+      ],
+      "shape": "box",
+      "size": [
+        14,
+        0.65,
+        0.3
+      ]
+    },
+    {
+      "name": "shop_facade_left_collision",
+      "position": [
+        -4.7375,
+        1.7,
+        -4.8
+      ],
+      "shape": "box",
+      "size": [
+        3.925,
+        3.4,
+        0.25
+      ]
+    },
+    {
+      "name": "shop_facade_right_collision",
+      "position": [
+        2.4375,
+        1.7,
+        -4.8
+      ],
+      "shape": "box",
+      "size": [
+        8.525,
+        3.4,
+        0.25
+      ]
+    },
+    {
+      "name": "doorway_lintel_wall_collision",
+      "position": [
+        -2.3,
+        2.75,
+        -4.8
+      ],
+      "shape": "box",
+      "size": [
+        0.95,
+        1.3,
+        0.25
+      ]
+    },
+    {
+      "name": "repair_workbench_top_collision",
+      "position": [
+        0,
+        0.935,
+        -3
+      ],
+      "shape": "box",
+      "size": [
+        1.8,
+        0.1,
+        0.7
+      ]
+    },
+    {
+      "name": "repair_workbench_lower_collision",
+      "position": [
+        0,
+        0.4425,
+        -3
+      ],
+      "shape": "box",
+      "size": [
+        1.66,
+        0.885,
+        0.58
+      ]
+    },
+    {
+      "name": "shop_stool_seat_collision",
+      "position": [
+        1.48,
+        0.48,
+        -2.85
+      ],
+      "shape": "box",
+      "size": [
+        0.42,
+        0.08,
+        0.42
+      ]
+    },
+    {
+      "name": "shop_stool_base_collision",
+      "position": [
+        1.48,
+        0.22,
+        -2.85
+      ],
+      "shape": "box",
+      "size": [
+        0.32,
+        0.44,
+        0.32
+      ]
+    },
+    {
+      "name": "backroom_storage_box_0_collision",
+      "position": [
+        -4.4,
+        0.25,
+        -5.9
+      ],
+      "shape": "box",
+      "size": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "backroom_storage_box_1_collision",
+      "position": [
+        -3.8300000000000005,
+        0.25,
+        -5.9
+      ],
+      "shape": "box",
+      "size": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "backroom_storage_box_2_collision",
+      "position": [
+        -4.4,
+        0.75,
+        -5.9
+      ],
+      "shape": "box",
+      "size": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "stoop_walk_ramp_collision",
+      "note": "Smooth authored traversal proxy for three visible 0.15 m risers.",
+      "position": [
+        4.7,
+        0,
+        0.35
+      ],
+      "shape": "convex",
+      "vertices": [
+        [
+          -0.6,
+          0,
+          -0.45
+        ],
+        [
+          0.6,
+          0,
+          -0.45
+        ],
+        [
+          -0.6,
+          0,
+          0.45
+        ],
+        [
+          0.6,
+          0,
+          0.45
+        ],
+        [
+          -0.6,
+          0.45,
+          -0.45
+        ],
+        [
+          0.6,
+          0.45,
+          -0.45
+        ]
+      ]
+    },
+    {
+      "name": "stoop_platform_collision",
+      "position": [
+        4.7,
+        0.225,
+        -0.55
+      ],
+      "shape": "box",
+      "size": [
+        1.2,
+        0.45,
+        0.9
+      ]
+    },
+    {
+      "name": "planter_0_collision",
+      "position": [
+        -5.8,
+        0.235,
+        -3.4
+      ],
+      "shape": "box",
+      "size": [
+        0.62,
+        0.47,
+        0.62
+      ]
+    },
+    {
+      "name": "planter_1_collision",
+      "position": [
+        5.8,
+        0.235,
+        -3.6
+      ],
+      "shape": "box",
+      "size": [
+        0.62,
+        0.47,
+        0.62
+      ]
+    },
+    {
+      "name": "scale_cube_1m_collision",
+      "position": [
+        -5.2,
+        0.5,
+        1.5
+      ],
+      "shape": "box",
+      "size": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "collision_notes": "No collision or navigation nodes are embedded in the GLB. Collider positions and sizes are Godot world meters. Convex vertices are local to each listed position. Cosmetic details have no required collision.",
+  "coordinate_system": {
+    "blender_unit_scale": 1.0,
+    "blender_up": "+Z",
+    "runtime_forward": "-Z",
+    "runtime_from_blender": "(x, z, -y)",
+    "runtime_up": "+Y",
+    "unit": "meter"
+  },
+  "doorway": {
+    "center": [
+      -2.3,
+      1.05,
+      -4.8
+    ],
+    "clear_height": 2.1,
+    "clear_width": 0.95
+  },
+  "export_settings": {
+    "animations": false,
+    "apply_modifiers": true,
+    "cameras": false,
+    "format": "GLB",
+    "lights": false,
+    "materials": "EXPORT",
+    "selected_collection": "m0_scale_courtyard",
+    "y_up": true
+  },
+  "files": [
+    {
+      "bytes": 136908,
+      "path": "assets_source/blender/m0_scale_courtyard.blend",
+      "sha256": "fa089d09c72ddf9b43241ed8070403302497ba5ef88431fdb7375298b9896f7e"
+    },
+    {
+      "bytes": 191688,
+      "path": "game/assets/models/m0_scale_courtyard.glb",
+      "sha256": "107a23a11fe06e6f973c05a904220a5b2099805ba3a5bf0f63ddf2879d3a77cc"
+    },
+    {
+      "bytes": 5809,
+      "path": "game/assets/models/m0_scale_courtyard.metadata.json",
+      "sha256": "53b651b71c3f18641b33be3f02cf40a2881d5b19350c58593866cb7e60003f2b"
+    }
+  ],
+  "generator": {
+    "blender_version": "4.3.2",
+    "script": "tools/blender/create_m0_fixture.py",
+    "script_sha256": "a6fcf2a96851bd7147f33155489d9e349ff80de261d9af082136ac2ded218bc6"
+  },
+  "geometry_stats": {
+    "exported_triangles": 2412,
+    "exported_vertices": 4652,
+    "external_resource_count": 0,
+    "format": "glTF 2.0 binary",
+    "material_count": 15,
+    "mesh_count": 114,
+    "node_count": 118
+  },
+  "ground_surface_y": 0.0,
+  "objects": [
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -4.15,
+          0.5,
+          -5.65
+        ],
+        "min": [
+          -4.65,
+          0.0,
+          -6.15
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "backroom_storage_box_0",
+      "position": [
+        -4.4,
+        0.25,
+        -5.9
+      ],
+      "size": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -4.4
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.25
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -5.9
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -3.58,
+          0.5,
+          -5.65
+        ],
+        "min": [
+          -4.08,
+          0.0,
+          -6.15
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "backroom_storage_box_1",
+      "position": [
+        -3.83,
+        0.25,
+        -5.9
+      ],
+      "size": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -3.83
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.25
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -5.9
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -4.15,
+          1.0,
+          -5.65
+        ],
+        "min": [
+          -4.65,
+          0.5,
+          -6.15
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "backroom_storage_box_2",
+      "position": [
+        -4.4,
+        0.75,
+        -5.9
+      ],
+      "size": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -4.4
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.75
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -5.9
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          1.175,
+          0.008,
+          4.7
+        ],
+        "min": [
+          -1.175,
+          0.0,
+          -2.9
+        ]
+      },
+      "materials": [
+        "stone"
+      ],
+      "name": "central_stone_path",
+      "position": [
+        0.0,
+        0.004,
+        0.9
+      ],
+      "size": [
+        2.35,
+        0.008,
+        7.6
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.004
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.9
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          7.0,
+          0.0,
+          7.0
+        ],
+        "min": [
+          -7.0,
+          -0.2,
+          -7.0
+        ]
+      },
+      "materials": [
+        "dusty_ground"
+      ],
+      "name": "courtyard_ground",
+      "position": [
+        0.0,
+        -0.1,
+        -0.0
+      ],
+      "size": [
+        14.0,
+        0.2,
+        14.0
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.1
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -1.745,
+          2.2,
+          -4.61
+        ],
+        "min": [
+          -2.855,
+          2.1,
+          -4.69
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "door_jamb_header",
+      "position": [
+        -2.3,
+        2.15,
+        -4.65
+      ],
+      "size": [
+        1.11,
+        0.1,
+        0.08
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -2.3
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.65
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -2.775,
+          2.1,
+          -4.61
+        ],
+        "min": [
+          -2.855,
+          0.0,
+          -4.69
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "door_jamb_left",
+      "position": [
+        -2.815,
+        1.05,
+        -4.65
+      ],
+      "size": [
+        0.08,
+        2.1,
+        0.08
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -2.815
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.05
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.65
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -1.745,
+          2.1,
+          -4.61
+        ],
+        "min": [
+          -1.825,
+          0.0,
+          -4.69
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "door_jamb_right",
+      "position": [
+        -1.785,
+        1.05,
+        -4.65
+      ],
+      "size": [
+        0.08,
+        2.1,
+        0.08
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1.785
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.05
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.65
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "doorway_center",
+      "position": [
+        -2.3,
+        1.05,
+        -4.8
+      ],
+      "type": "EMPTY",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -2.3
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.05
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.8
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -1.825,
+          3.4,
+          -4.675
+        ],
+        "min": [
+          -2.775,
+          2.1,
+          -4.925
+        ]
+      },
+      "materials": [
+        "light_plaster"
+      ],
+      "name": "doorway_lintel_wall",
+      "position": [
+        -2.3,
+        2.75,
+        -4.8
+      ],
+      "size": [
+        0.95,
+        1.3,
+        0.25
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -2.3
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.75
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.8
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          7.0,
+          2.6,
+          6.7
+        ],
+        "min": [
+          6.7,
+          0.0,
+          -6.7
+        ]
+      },
+      "materials": [
+        "warm_plaster"
+      ],
+      "name": "east_boundary_wall",
+      "position": [
+        6.85,
+        1.3,
+        -0.0
+      ],
+      "size": [
+        0.3,
+        2.6,
+        13.4
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          6.85
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.3
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          6.7,
+          3.48,
+          -4.24
+        ],
+        "min": [
+          -6.7,
+          3.32,
+          -4.86
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "facade_eave",
+      "position": [
+        0.0,
+        3.4,
+        -4.55
+      ],
+      "size": [
+        13.4,
+        0.16,
+        0.62
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          3.4
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.55
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -4.88,
+          2.54,
+          -4.2325
+        ],
+        "min": [
+          -5.36,
+          1.92,
+          -4.2475
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "hanging_towel_cream",
+      "position": [
+        -5.12,
+        2.23,
+        -4.24
+      ],
+      "size": [
+        0.48,
+        0.62,
+        0.015
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.12
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.23
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.24
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -4.22,
+          2.54,
+          -4.2325
+        ],
+        "min": [
+          -4.58,
+          2.1,
+          -4.2475
+        ]
+      },
+      "materials": [
+        "terracotta"
+      ],
+      "name": "hanging_towel_terracotta",
+      "position": [
+        -4.4,
+        2.32,
+        -4.24
+      ],
+      "size": [
+        0.36,
+        0.44,
+        0.015
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -4.4
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.32
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.24
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "mannequin_ground_reference",
+      "position": [
+        5.2,
+        0.0,
+        1.5
+      ],
+      "type": "EMPTY",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.2
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -5.82,
+          1.0,
+          1.52
+        ],
+        "min": [
+          -5.86,
+          0.0,
+          1.48
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "meter_reference_post",
+      "position": [
+        -5.84,
+        0.5,
+        1.5
+      ],
+      "size": [
+        0.04,
+        1.0,
+        0.04
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.84
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -5.72,
+          0.01,
+          1.5225
+        ],
+        "min": [
+          -5.84,
+          0.0,
+          1.4775
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "meter_tick_0",
+      "position": [
+        -5.78,
+        0.005,
+        1.5
+      ],
+      "size": [
+        0.12,
+        0.01,
+        0.045
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.78
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.005
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -5.72,
+          0.255,
+          1.5225
+        ],
+        "min": [
+          -5.84,
+          0.245,
+          1.4775
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "meter_tick_1",
+      "position": [
+        -5.78,
+        0.25,
+        1.5
+      ],
+      "size": [
+        0.12,
+        0.01,
+        0.045
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.78
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.25
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -5.72,
+          0.505,
+          1.5225
+        ],
+        "min": [
+          -5.84,
+          0.495,
+          1.4775
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "meter_tick_2",
+      "position": [
+        -5.78,
+        0.5,
+        1.5
+      ],
+      "size": [
+        0.12,
+        0.01,
+        0.045
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.78
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -5.72,
+          0.755,
+          1.5225
+        ],
+        "min": [
+          -5.84,
+          0.745,
+          1.4775
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "meter_tick_3",
+      "position": [
+        -5.78,
+        0.75,
+        1.5
+      ],
+      "size": [
+        0.12,
+        0.01,
+        0.045
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.78
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.75
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -5.72,
+          1.0,
+          1.5225
+        ],
+        "min": [
+          -5.84,
+          0.99,
+          1.4775
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "meter_tick_4",
+      "position": [
+        -5.78,
+        0.995,
+        1.5
+      ],
+      "size": [
+        0.12,
+        0.01,
+        0.045
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.78
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.995
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          7.0,
+          3.4,
+          -6.7
+        ],
+        "min": [
+          -7.0,
+          0.0,
+          -7.0
+        ]
+      },
+      "materials": [
+        "warm_plaster"
+      ],
+      "name": "north_boundary_wall",
+      "position": [
+        0.0,
+        1.7,
+        -6.85
+      ],
+      "size": [
+        14.0,
+        3.4,
+        0.3
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.7
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -6.85
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          1.175,
+          0.01,
+          -2.0875
+        ],
+        "min": [
+          -1.175,
+          0.008,
+          -2.1125
+        ]
+      },
+      "materials": [
+        "dusty_ground"
+      ],
+      "name": "path_seam_00",
+      "position": [
+        0.0,
+        0.009,
+        -2.1
+      ],
+      "size": [
+        2.35,
+        0.002,
+        0.025
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.009
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -2.1
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          1.175,
+          0.01,
+          -0.6875
+        ],
+        "min": [
+          -1.175,
+          0.008,
+          -0.7125
+        ]
+      },
+      "materials": [
+        "dusty_ground"
+      ],
+      "name": "path_seam_01",
+      "position": [
+        0.0,
+        0.009,
+        -0.7
+      ],
+      "size": [
+        2.35,
+        0.002,
+        0.025
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.009
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.7
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          1.175,
+          0.01,
+          0.7125
+        ],
+        "min": [
+          -1.175,
+          0.008,
+          0.6875
+        ]
+      },
+      "materials": [
+        "dusty_ground"
+      ],
+      "name": "path_seam_02",
+      "position": [
+        0.0,
+        0.009,
+        0.7
+      ],
+      "size": [
+        2.35,
+        0.002,
+        0.025
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.009
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.7
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          1.175,
+          0.01,
+          2.1125
+        ],
+        "min": [
+          -1.175,
+          0.008,
+          2.0875
+        ]
+      },
+      "materials": [
+        "dusty_ground"
+      ],
+      "name": "path_seam_03",
+      "position": [
+        0.0,
+        0.009,
+        2.1
+      ],
+      "size": [
+        2.35,
+        0.002,
+        0.025
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.009
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          2.1
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          1.175,
+          0.01,
+          3.5125
+        ],
+        "min": [
+          -1.175,
+          0.008,
+          3.4875
+        ]
+      },
+      "materials": [
+        "dusty_ground"
+      ],
+      "name": "path_seam_04",
+      "position": [
+        0.0,
+        0.009,
+        3.5
+      ],
+      "size": [
+        2.35,
+        0.002,
+        0.025
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.009
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 26,
+      "bounds": {
+        "max": [
+          -5.4,
+          1.13,
+          -3.28
+        ],
+        "min": [
+          -5.74,
+          0.93,
+          -3.52
+        ]
+      },
+      "materials": [
+        "leaves"
+      ],
+      "name": "plant_leaf_0_0",
+      "position": [
+        -5.57,
+        1.03,
+        -3.4
+      ],
+      "size": [
+        0.34,
+        0.2,
+        0.24
+      ],
+      "triangles": 48,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.57
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.03
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.4
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 26,
+      "bounds": {
+        "max": [
+          -5.745,
+          1.19,
+          -3.080814
+        ],
+        "min": [
+          -6.085,
+          0.99,
+          -3.320814
+        ]
+      },
+      "materials": [
+        "leaves"
+      ],
+      "name": "plant_leaf_0_1",
+      "position": [
+        -5.915,
+        1.09,
+        -3.200814
+      ],
+      "size": [
+        0.34,
+        0.2,
+        0.24
+      ],
+      "triangles": 48,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.915
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.09
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.200814
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 26,
+      "bounds": {
+        "max": [
+          -5.745,
+          1.25,
+          -3.479186
+        ],
+        "min": [
+          -6.085,
+          1.05,
+          -3.719186
+        ]
+      },
+      "materials": [
+        "leaves"
+      ],
+      "name": "plant_leaf_0_2",
+      "position": [
+        -5.915,
+        1.15,
+        -3.599186
+      ],
+      "size": [
+        0.34,
+        0.2,
+        0.24
+      ],
+      "triangles": 48,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.915
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.599186
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 26,
+      "bounds": {
+        "max": [
+          6.2,
+          1.13,
+          -3.48
+        ],
+        "min": [
+          5.86,
+          0.93,
+          -3.72
+        ]
+      },
+      "materials": [
+        "leaves"
+      ],
+      "name": "plant_leaf_1_0",
+      "position": [
+        6.03,
+        1.03,
+        -3.6
+      ],
+      "size": [
+        0.34,
+        0.2,
+        0.24
+      ],
+      "triangles": 48,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          6.03
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.03
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.6
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 26,
+      "bounds": {
+        "max": [
+          5.855,
+          1.19,
+          -3.280814
+        ],
+        "min": [
+          5.515,
+          0.99,
+          -3.520814
+        ]
+      },
+      "materials": [
+        "leaves"
+      ],
+      "name": "plant_leaf_1_1",
+      "position": [
+        5.685,
+        1.09,
+        -3.400814
+      ],
+      "size": [
+        0.34,
+        0.2,
+        0.24
+      ],
+      "triangles": 48,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.685
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.09
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.400814
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 26,
+      "bounds": {
+        "max": [
+          5.855,
+          1.25,
+          -3.679186
+        ],
+        "min": [
+          5.515,
+          1.05,
+          -3.919186
+        ]
+      },
+      "materials": [
+        "leaves"
+      ],
+      "name": "plant_leaf_1_2",
+      "position": [
+        5.685,
+        1.15,
+        -3.799186
+      ],
+      "size": [
+        0.34,
+        0.2,
+        0.24
+      ],
+      "triangles": 48,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.685
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.799186
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 12,
+      "bounds": {
+        "max": [
+          -5.555544,
+          1.035833,
+          -3.382
+        ],
+        "min": [
+          -5.814456,
+          0.454167,
+          -3.418
+        ]
+      },
+      "materials": [
+        "leaves"
+      ],
+      "name": "plant_stem_0_0",
+      "position": [
+        -5.685,
+        0.745,
+        -3.4
+      ],
+      "size": [
+        0.258912,
+        0.581666,
+        0.036
+      ],
+      "triangles": 20,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.685
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.745
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.4
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 12,
+      "bounds": {
+        "max": [
+          -5.784643,
+          1.095426,
+          -3.183652
+        ],
+        "min": [
+          -5.930357,
+          0.454574,
+          -3.417163
+        ]
+      },
+      "materials": [
+        "leaves"
+      ],
+      "name": "plant_stem_0_1",
+      "position": [
+        -5.8575,
+        0.775,
+        -3.300407
+      ],
+      "size": [
+        0.145715,
+        0.640853,
+        0.233511
+      ],
+      "triangles": 20,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.8575
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.775
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.300407
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 12,
+      "bounds": {
+        "max": [
+          -5.784608,
+          1.154992,
+          -3.382706
+        ],
+        "min": [
+          -5.930392,
+          0.455008,
+          -3.61648
+        ]
+      },
+      "materials": [
+        "leaves"
+      ],
+      "name": "plant_stem_0_2",
+      "position": [
+        -5.8575,
+        0.805,
+        -3.499593
+      ],
+      "size": [
+        0.145784,
+        0.699985,
+        0.233774
+      ],
+      "triangles": 20,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.8575
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.805
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.499593
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 12,
+      "bounds": {
+        "max": [
+          6.044456,
+          1.035833,
+          -3.582
+        ],
+        "min": [
+          5.785544,
+          0.454167,
+          -3.618
+        ]
+      },
+      "materials": [
+        "leaves"
+      ],
+      "name": "plant_stem_1_0",
+      "position": [
+        5.915,
+        0.745,
+        -3.6
+      ],
+      "size": [
+        0.258912,
+        0.581666,
+        0.036
+      ],
+      "triangles": 20,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.915
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.745
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.6
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 12,
+      "bounds": {
+        "max": [
+          5.815358,
+          1.095426,
+          -3.383651
+        ],
+        "min": [
+          5.669642,
+          0.454574,
+          -3.617162
+        ]
+      },
+      "materials": [
+        "leaves"
+      ],
+      "name": "plant_stem_1_1",
+      "position": [
+        5.7425,
+        0.775,
+        -3.500407
+      ],
+      "size": [
+        0.145715,
+        0.640853,
+        0.233511
+      ],
+      "triangles": 20,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.7425
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.775
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.500407
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 12,
+      "bounds": {
+        "max": [
+          5.815392,
+          1.154992,
+          -3.582706
+        ],
+        "min": [
+          5.669608,
+          0.455008,
+          -3.81648
+        ]
+      },
+      "materials": [
+        "leaves"
+      ],
+      "name": "plant_stem_1_2",
+      "position": [
+        5.7425,
+        0.805,
+        -3.699593
+      ],
+      "size": [
+        0.145785,
+        0.699985,
+        0.233774
+      ],
+      "triangles": 20,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.7425
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.805
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.699593
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          -5.51,
+          0.46,
+          -3.11
+        ],
+        "min": [
+          -6.09,
+          0.0,
+          -3.69
+        ]
+      },
+      "materials": [
+        "terracotta"
+      ],
+      "name": "planter_0",
+      "position": [
+        -5.8,
+        0.23,
+        -3.4
+      ],
+      "size": [
+        0.58,
+        0.46,
+        0.58
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.8
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.23
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.4
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          6.09,
+          0.46,
+          -3.31
+        ],
+        "min": [
+          5.51,
+          0.0,
+          -3.89
+        ]
+      },
+      "materials": [
+        "terracotta"
+      ],
+      "name": "planter_1",
+      "position": [
+        5.8,
+        0.23,
+        -3.6
+      ],
+      "size": [
+        0.58,
+        0.46,
+        0.58
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.8
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.23
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.6
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          -5.49,
+          0.47,
+          -3.09
+        ],
+        "min": [
+          -6.11,
+          0.42,
+          -3.71
+        ]
+      },
+      "materials": [
+        "terracotta"
+      ],
+      "name": "planter_rim_0",
+      "position": [
+        -5.8,
+        0.445,
+        -3.4
+      ],
+      "size": [
+        0.62,
+        0.05,
+        0.62
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.8
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.445
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.4
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          6.11,
+          0.47,
+          -3.29
+        ],
+        "min": [
+          5.49,
+          0.42,
+          -3.91
+        ]
+      },
+      "materials": [
+        "terracotta"
+      ],
+      "name": "planter_rim_1",
+      "position": [
+        5.8,
+        0.445,
+        -3.6
+      ],
+      "size": [
+        0.62,
+        0.05,
+        0.62
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.8
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.445
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.6
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          -5.54,
+          0.47,
+          -3.14
+        ],
+        "min": [
+          -6.06,
+          0.465,
+          -3.66
+        ]
+      },
+      "materials": [
+        "dusty_ground"
+      ],
+      "name": "planter_soil_0",
+      "position": [
+        -5.8,
+        0.4675,
+        -3.4
+      ],
+      "size": [
+        0.52,
+        0.005,
+        0.52
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.8
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.4675
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.4
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          6.06,
+          0.47,
+          -3.34
+        ],
+        "min": [
+          5.54,
+          0.465,
+          -3.86
+        ]
+      },
+      "materials": [
+        "dusty_ground"
+      ],
+      "name": "planter_soil_1",
+      "position": [
+        5.8,
+        0.4675,
+        -3.6
+      ],
+      "size": [
+        0.52,
+        0.005,
+        0.52
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.8
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.4675
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.6
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "radio_anchor",
+      "position": [
+        0.0,
+        1.12,
+        -3.0
+      ],
+      "type": "EMPTY",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.12
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 16,
+      "bounds": {
+        "max": [
+          0.21593,
+          1.580912,
+          -3.014
+        ],
+        "min": [
+          0.15407,
+          1.254088,
+          -3.026
+        ]
+      },
+      "materials": [
+        "worn_metal"
+      ],
+      "name": "radio_antenna",
+      "position": [
+        0.185,
+        1.4175,
+        -3.02
+      ],
+      "size": [
+        0.06186,
+        0.326825,
+        0.012
+      ],
+      "triangles": 28,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.185
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.4175
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.02
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          0.23,
+          1.255,
+          -2.89
+        ],
+        "min": [
+          -0.23,
+          0.985,
+          -3.11
+        ]
+      },
+      "materials": [
+        "radio_dark"
+      ],
+      "name": "radio_body",
+      "position": [
+        0.0,
+        1.12,
+        -3.0
+      ],
+      "size": [
+        0.46,
+        0.27,
+        0.22
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.12
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -0.1555,
+          1.2,
+          -2.873
+        ],
+        "min": [
+          -0.1645,
+          1.04,
+          -2.879
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "radio_grille_0",
+      "position": [
+        -0.16,
+        1.12,
+        -2.876
+      ],
+      "size": [
+        0.009,
+        0.16,
+        0.006
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.16
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.12
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -2.876
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -0.1085,
+          1.2,
+          -2.873
+        ],
+        "min": [
+          -0.1175,
+          1.04,
+          -2.879
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "radio_grille_1",
+      "position": [
+        -0.113,
+        1.12,
+        -2.876
+      ],
+      "size": [
+        0.009,
+        0.16,
+        0.006
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.113
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.12
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -2.876
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -0.0615,
+          1.2,
+          -2.873
+        ],
+        "min": [
+          -0.0705,
+          1.04,
+          -2.879
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "radio_grille_2",
+      "position": [
+        -0.066,
+        1.12,
+        -2.876
+      ],
+      "size": [
+        0.009,
+        0.16,
+        0.006
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.066
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.12
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -2.876
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -0.0145,
+          1.2,
+          -2.873
+        ],
+        "min": [
+          -0.0235,
+          1.04,
+          -2.879
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "radio_grille_3",
+      "position": [
+        -0.019,
+        1.12,
+        -2.876
+      ],
+      "size": [
+        0.009,
+        0.16,
+        0.006
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.019
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.12
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -2.876
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          0.0325,
+          1.2,
+          -2.873
+        ],
+        "min": [
+          0.0235,
+          1.04,
+          -2.879
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "radio_grille_4",
+      "position": [
+        0.028,
+        1.12,
+        -2.876
+      ],
+      "size": [
+        0.009,
+        0.16,
+        0.006
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.028
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.12
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -2.876
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          0.0525,
+          1.205,
+          -2.878
+        ],
+        "min": [
+          -0.1825,
+          1.035,
+          -2.89
+        ]
+      },
+      "materials": [
+        "speaker_cloth"
+      ],
+      "name": "radio_speaker",
+      "position": [
+        -0.065,
+        1.12,
+        -2.884
+      ],
+      "size": [
+        0.235,
+        0.17,
+        0.012
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.065
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.12
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -2.884
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          0.171,
+          1.176,
+          -2.86
+        ],
+        "min": [
+          0.119,
+          1.124,
+          -2.889
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "radio_tuning_dial",
+      "position": [
+        0.145,
+        1.15,
+        -2.8745
+      ],
+      "size": [
+        0.052,
+        0.052,
+        0.029
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.145
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -2.8745
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          0.165,
+          1.085,
+          -2.86
+        ],
+        "min": [
+          0.125,
+          1.045,
+          -2.889
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "radio_volume_dial",
+      "position": [
+        0.145,
+        1.065,
+        -2.8745
+      ],
+      "size": [
+        0.04,
+        0.04,
+        0.029
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.145
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.065
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -2.8745
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 62,
+      "bounds": {
+        "max": [
+          5.3,
+          1.75,
+          1.6
+        ],
+        "min": [
+          5.1,
+          1.53,
+          1.4
+        ]
+      },
+      "materials": [
+        "skin_reference"
+      ],
+      "name": "reference_mannequin_head",
+      "position": [
+        5.2,
+        1.64,
+        1.5
+      ],
+      "size": [
+        0.2,
+        0.22,
+        0.2
+      ],
+      "triangles": 120,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.2
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.64
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          5.355,
+          1.02,
+          1.615
+        ],
+        "min": [
+          5.045,
+          0.86,
+          1.385
+        ]
+      },
+      "materials": [
+        "trousers"
+      ],
+      "name": "reference_mannequin_hips",
+      "position": [
+        5.2,
+        0.94,
+        1.5
+      ],
+      "size": [
+        0.31,
+        0.16,
+        0.23
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.2
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.94
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          5.155,
+          0.08,
+          1.66
+        ],
+        "min": [
+          5.025,
+          0.0,
+          1.41
+        ]
+      },
+      "materials": [
+        "radio_dark"
+      ],
+      "name": "reference_mannequin_left_foot",
+      "position": [
+        5.09,
+        0.04,
+        1.535
+      ],
+      "size": [
+        0.13,
+        0.08,
+        0.25
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.09
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.04
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.535
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          4.942787,
+          1.14477,
+          1.567946
+        ],
+        "min": [
+          4.837213,
+          0.93523,
+          1.472054
+        ]
+      },
+      "materials": [
+        "skin_reference"
+      ],
+      "name": "reference_mannequin_left_forearm",
+      "position": [
+        4.89,
+        1.04,
+        1.52
+      ],
+      "size": [
+        0.105574,
+        0.20954,
+        0.095893
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          4.89
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.04
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.52
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 26,
+      "bounds": {
+        "max": [
+          4.925,
+          0.975,
+          1.568
+        ],
+        "min": [
+          4.835,
+          0.845,
+          1.482
+        ]
+      },
+      "materials": [
+        "skin_reference"
+      ],
+      "name": "reference_mannequin_left_hand",
+      "position": [
+        4.88,
+        0.91,
+        1.525
+      ],
+      "size": [
+        0.09,
+        0.13,
+        0.086
+      ],
+      "triangles": 48,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          4.88
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.91
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.525
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          5.14,
+          0.49,
+          1.55
+        ],
+        "min": [
+          5.04,
+          0.1,
+          1.45
+        ]
+      },
+      "materials": [
+        "trousers"
+      ],
+      "name": "reference_mannequin_left_shin",
+      "position": [
+        5.09,
+        0.295,
+        1.5
+      ],
+      "size": [
+        0.1,
+        0.39,
+        0.1
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.09
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.295
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          5.164982,
+          0.921511,
+          1.565
+        ],
+        "min": [
+          5.025018,
+          0.488489,
+          1.435
+        ]
+      },
+      "materials": [
+        "trousers"
+      ],
+      "name": "reference_mannequin_left_thigh",
+      "position": [
+        5.095,
+        0.705,
+        1.5
+      ],
+      "size": [
+        0.139965,
+        0.433022,
+        0.13
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.095
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.705
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          5.023115,
+          1.414253,
+          1.569909
+        ],
+        "min": [
+          4.846885,
+          1.125747,
+          1.445091
+        ]
+      },
+      "materials": [
+        "shirt"
+      ],
+      "name": "reference_mannequin_left_upper_arm",
+      "position": [
+        4.935,
+        1.27,
+        1.5075
+      ],
+      "size": [
+        0.176229,
+        0.288505,
+        0.124817
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          4.935
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.27
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5075
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          5.245,
+          1.55,
+          1.545
+        ],
+        "min": [
+          5.155,
+          1.45,
+          1.455
+        ]
+      },
+      "materials": [
+        "skin_reference"
+      ],
+      "name": "reference_mannequin_neck",
+      "position": [
+        5.2,
+        1.5,
+        1.5
+      ],
+      "size": [
+        0.09,
+        0.1,
+        0.09
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.2
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          5.375,
+          0.08,
+          1.66
+        ],
+        "min": [
+          5.245,
+          0.0,
+          1.41
+        ]
+      },
+      "materials": [
+        "radio_dark"
+      ],
+      "name": "reference_mannequin_right_foot",
+      "position": [
+        5.31,
+        0.04,
+        1.535
+      ],
+      "size": [
+        0.13,
+        0.08,
+        0.25
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.31
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.04
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.535
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          5.562787,
+          1.14477,
+          1.567946
+        ],
+        "min": [
+          5.457213,
+          0.93523,
+          1.472054
+        ]
+      },
+      "materials": [
+        "skin_reference"
+      ],
+      "name": "reference_mannequin_right_forearm",
+      "position": [
+        5.51,
+        1.04,
+        1.52
+      ],
+      "size": [
+        0.105574,
+        0.20954,
+        0.095893
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.51
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.04
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.52
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 26,
+      "bounds": {
+        "max": [
+          5.565,
+          0.975,
+          1.568
+        ],
+        "min": [
+          5.475,
+          0.845,
+          1.482
+        ]
+      },
+      "materials": [
+        "skin_reference"
+      ],
+      "name": "reference_mannequin_right_hand",
+      "position": [
+        5.52,
+        0.91,
+        1.525
+      ],
+      "size": [
+        0.09,
+        0.13,
+        0.086
+      ],
+      "triangles": 48,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.52
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.91
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.525
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          5.36,
+          0.49,
+          1.55
+        ],
+        "min": [
+          5.26,
+          0.1,
+          1.45
+        ]
+      },
+      "materials": [
+        "trousers"
+      ],
+      "name": "reference_mannequin_right_shin",
+      "position": [
+        5.31,
+        0.295,
+        1.5
+      ],
+      "size": [
+        0.1,
+        0.39,
+        0.1
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.31
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.295
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          5.374982,
+          0.921511,
+          1.565
+        ],
+        "min": [
+          5.235018,
+          0.488489,
+          1.435
+        ]
+      },
+      "materials": [
+        "trousers"
+      ],
+      "name": "reference_mannequin_right_thigh",
+      "position": [
+        5.305,
+        0.705,
+        1.5
+      ],
+      "size": [
+        0.139965,
+        0.433022,
+        0.13
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.305
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.705
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          5.553115,
+          1.414253,
+          1.569909
+        ],
+        "min": [
+          5.376885,
+          1.125747,
+          1.445091
+        ]
+      },
+      "materials": [
+        "shirt"
+      ],
+      "name": "reference_mannequin_right_upper_arm",
+      "position": [
+        5.465,
+        1.27,
+        1.5075
+      ],
+      "size": [
+        0.17623,
+        0.288506,
+        0.124817
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.465
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.27
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5075
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          5.41,
+          1.45,
+          1.62
+        ],
+        "min": [
+          4.99,
+          0.97,
+          1.38
+        ]
+      },
+      "materials": [
+        "shirt"
+      ],
+      "name": "reference_mannequin_torso",
+      "position": [
+        5.2,
+        1.21,
+        1.5
+      ],
+      "size": [
+        0.42,
+        0.48,
+        0.24
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.2
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.21
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          0.75,
+          0.997,
+          -2.82
+        ],
+        "min": [
+          0.47,
+          0.985,
+          -3.06
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "repair_cloth",
+      "position": [
+        0.61,
+        0.991,
+        -2.94
+      ],
+      "size": [
+        0.28,
+        0.012,
+        0.24
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.61
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.991
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -2.94
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -0.5725,
+          1.007,
+          -2.945
+        ],
+        "min": [
+          -0.6475,
+          0.985,
+          -3.095
+        ]
+      },
+      "materials": [
+        "radio_dark"
+      ],
+      "name": "repair_phone",
+      "position": [
+        -0.61,
+        0.996,
+        -3.02
+      ],
+      "size": [
+        0.075,
+        0.022,
+        0.15
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.61
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.996
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.02
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          0.81,
+          0.35,
+          -3.18
+        ],
+        "min": [
+          -0.81,
+          0.25,
+          -3.26
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "repair_workbench_brace",
+      "position": [
+        0.0,
+        0.3,
+        -3.22
+      ],
+      "size": [
+        1.62,
+        0.1,
+        0.08
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.3
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.22
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -0.725,
+          0.885,
+          -3.195
+        ],
+        "min": [
+          -0.815,
+          0.0,
+          -3.285
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "repair_workbench_leg_l_b",
+      "position": [
+        -0.77,
+        0.4425,
+        -3.24
+      ],
+      "size": [
+        0.09,
+        0.885,
+        0.09
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.77
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.4425
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.24
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -0.725,
+          0.885,
+          -2.715
+        ],
+        "min": [
+          -0.815,
+          0.0,
+          -2.805
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "repair_workbench_leg_l_f",
+      "position": [
+        -0.77,
+        0.4425,
+        -2.76
+      ],
+      "size": [
+        0.09,
+        0.885,
+        0.09
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.77
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.4425
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -2.76
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          0.815,
+          0.885,
+          -3.195
+        ],
+        "min": [
+          0.725,
+          0.0,
+          -3.285
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "repair_workbench_leg_r_b",
+      "position": [
+        0.77,
+        0.4425,
+        -3.24
+      ],
+      "size": [
+        0.09,
+        0.885,
+        0.09
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.77
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.4425
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.24
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          0.815,
+          0.885,
+          -2.715
+        ],
+        "min": [
+          0.725,
+          0.0,
+          -2.805
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "repair_workbench_leg_r_f",
+      "position": [
+        0.77,
+        0.4425,
+        -2.76
+      ],
+      "size": [
+        0.09,
+        0.885,
+        0.09
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.77
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.4425
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -2.76
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          0.9,
+          0.985,
+          -2.65
+        ],
+        "min": [
+          -0.9,
+          0.885,
+          -3.35
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "repair_workbench_top",
+      "position": [
+        0.0,
+        0.935,
+        -3.0
+      ],
+      "size": [
+        1.8,
+        0.1,
+        0.7
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.935
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -3.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -4.7,
+          1.0,
+          2.0
+        ],
+        "min": [
+          -5.7,
+          0.0,
+          1.0
+        ]
+      },
+      "materials": [
+        "teal_paint"
+      ],
+      "name": "scale_cube_1m",
+      "position": [
+        -5.2,
+        0.5,
+        1.5
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.2
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -2.775,
+          3.4,
+          -4.675
+        ],
+        "min": [
+          -6.7,
+          0.0,
+          -4.925
+        ]
+      },
+      "materials": [
+        "light_plaster"
+      ],
+      "name": "shop_facade_left",
+      "position": [
+        -4.7375,
+        1.7,
+        -4.8
+      ],
+      "size": [
+        3.925,
+        3.4,
+        0.25
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -4.7375
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.7
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.8
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          6.7,
+          3.4,
+          -4.675
+        ],
+        "min": [
+          -1.825,
+          0.0,
+          -4.925
+        ]
+      },
+      "materials": [
+        "light_plaster"
+      ],
+      "name": "shop_facade_right",
+      "position": [
+        2.4375,
+        1.7,
+        -4.8
+      ],
+      "size": [
+        8.525,
+        3.4,
+        0.25
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          2.4375
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.7
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.8
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          4.275,
+          2.36,
+          -4.6375
+        ],
+        "min": [
+          1.825,
+          0.16,
+          -4.6725
+        ]
+      },
+      "materials": [
+        "teal_paint"
+      ],
+      "name": "shop_shutter",
+      "position": [
+        3.05,
+        1.26,
+        -4.655
+      ],
+      "size": [
+        2.45,
+        2.2,
+        0.035
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.26
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.655
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          4.35,
+          2.985,
+          -4.57
+        ],
+        "min": [
+          1.75,
+          2.515,
+          -4.65
+        ]
+      },
+      "materials": [
+        "teal_paint"
+      ],
+      "name": "shop_sign_board",
+      "position": [
+        3.05,
+        2.75,
+        -4.61
+      ],
+      "size": [
+        2.6,
+        0.47,
+        0.08
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.75
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.61
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          1.69,
+          0.52,
+          -2.64
+        ],
+        "min": [
+          1.27,
+          0.44,
+          -3.06
+        ]
+      },
+      "materials": [
+        "teal_paint"
+      ],
+      "name": "shop_stool_seat",
+      "position": [
+        1.48,
+        0.48,
+        -2.85
+      ],
+      "size": [
+        0.42,
+        0.08,
+        0.42
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.48
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.48
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -2.85
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -4.055,
+          1.7975,
+          -4.5375
+        ],
+        "min": [
+          -5.185,
+          1.7425,
+          -4.5625
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "shop_window_divider_h",
+      "position": [
+        -4.62,
+        1.77,
+        -4.55
+      ],
+      "size": [
+        1.13,
+        0.055,
+        0.025
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -4.62
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.77
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.55
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -4.5925,
+          2.235,
+          -4.5375
+        ],
+        "min": [
+          -4.6475,
+          1.305,
+          -4.5625
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "shop_window_divider_v",
+      "position": [
+        -4.62,
+        1.77,
+        -4.55
+      ],
+      "size": [
+        0.055,
+        0.93,
+        0.025
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -4.62
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.77
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.55
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -3.97,
+          2.32,
+          -4.59
+        ],
+        "min": [
+          -5.27,
+          1.22,
+          -4.68
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "shop_window_frame",
+      "position": [
+        -4.62,
+        1.77,
+        -4.635
+      ],
+      "size": [
+        1.3,
+        1.1,
+        0.09
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -4.62
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.77
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.635
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -4.055,
+          2.235,
+          -4.5675
+        ],
+        "min": [
+          -5.185,
+          1.305,
+          -4.5925
+        ]
+      },
+      "materials": [
+        "radio_dark"
+      ],
+      "name": "shop_window_recess",
+      "position": [
+        -4.62,
+        1.77,
+        -4.58
+      ],
+      "size": [
+        1.13,
+        0.93,
+        0.025
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -4.62
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.77
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.58
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          3.16,
+          1.07,
+          -4.57
+        ],
+        "min": [
+          2.94,
+          1.03,
+          -4.61
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "shutter_handle",
+      "position": [
+        3.05,
+        1.05,
+        -4.59
+      ],
+      "size": [
+        0.22,
+        0.04,
+        0.04
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.05
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.59
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          4.275,
+          0.3025,
+          -4.616
+        ],
+        "min": [
+          1.825,
+          0.2775,
+          -4.638
+        ]
+      },
+      "materials": [
+        "worn_metal"
+      ],
+      "name": "shutter_slat_00",
+      "position": [
+        3.05,
+        0.29,
+        -4.627
+      ],
+      "size": [
+        2.45,
+        0.025,
+        0.022
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.29
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.627
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          4.275,
+          0.4925,
+          -4.616
+        ],
+        "min": [
+          1.825,
+          0.4675,
+          -4.638
+        ]
+      },
+      "materials": [
+        "worn_metal"
+      ],
+      "name": "shutter_slat_01",
+      "position": [
+        3.05,
+        0.48,
+        -4.627
+      ],
+      "size": [
+        2.45,
+        0.025,
+        0.022
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.48
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.627
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          4.275,
+          0.6825,
+          -4.616
+        ],
+        "min": [
+          1.825,
+          0.6575,
+          -4.638
+        ]
+      },
+      "materials": [
+        "worn_metal"
+      ],
+      "name": "shutter_slat_02",
+      "position": [
+        3.05,
+        0.67,
+        -4.627
+      ],
+      "size": [
+        2.45,
+        0.025,
+        0.022
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.67
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.627
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          4.275,
+          0.8725,
+          -4.616
+        ],
+        "min": [
+          1.825,
+          0.8475,
+          -4.638
+        ]
+      },
+      "materials": [
+        "worn_metal"
+      ],
+      "name": "shutter_slat_03",
+      "position": [
+        3.05,
+        0.86,
+        -4.627
+      ],
+      "size": [
+        2.45,
+        0.025,
+        0.022
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.86
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.627
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          4.275,
+          1.0625,
+          -4.616
+        ],
+        "min": [
+          1.825,
+          1.0375,
+          -4.638
+        ]
+      },
+      "materials": [
+        "worn_metal"
+      ],
+      "name": "shutter_slat_04",
+      "position": [
+        3.05,
+        1.05,
+        -4.627
+      ],
+      "size": [
+        2.45,
+        0.025,
+        0.022
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.05
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.627
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          4.275,
+          1.2525,
+          -4.616
+        ],
+        "min": [
+          1.825,
+          1.2275,
+          -4.638
+        ]
+      },
+      "materials": [
+        "worn_metal"
+      ],
+      "name": "shutter_slat_05",
+      "position": [
+        3.05,
+        1.24,
+        -4.627
+      ],
+      "size": [
+        2.45,
+        0.025,
+        0.022
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.24
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.627
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          4.275,
+          1.4425,
+          -4.616
+        ],
+        "min": [
+          1.825,
+          1.4175,
+          -4.638
+        ]
+      },
+      "materials": [
+        "worn_metal"
+      ],
+      "name": "shutter_slat_06",
+      "position": [
+        3.05,
+        1.43,
+        -4.627
+      ],
+      "size": [
+        2.45,
+        0.025,
+        0.022
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.43
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.627
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          4.275,
+          1.6325,
+          -4.616
+        ],
+        "min": [
+          1.825,
+          1.6075,
+          -4.638
+        ]
+      },
+      "materials": [
+        "worn_metal"
+      ],
+      "name": "shutter_slat_07",
+      "position": [
+        3.05,
+        1.62,
+        -4.627
+      ],
+      "size": [
+        2.45,
+        0.025,
+        0.022
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.62
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.627
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          4.275,
+          1.8225,
+          -4.616
+        ],
+        "min": [
+          1.825,
+          1.7975,
+          -4.638
+        ]
+      },
+      "materials": [
+        "worn_metal"
+      ],
+      "name": "shutter_slat_08",
+      "position": [
+        3.05,
+        1.81,
+        -4.627
+      ],
+      "size": [
+        2.45,
+        0.025,
+        0.022
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.81
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.627
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          4.275,
+          2.0125,
+          -4.616
+        ],
+        "min": [
+          1.825,
+          1.9875,
+          -4.638
+        ]
+      },
+      "materials": [
+        "worn_metal"
+      ],
+      "name": "shutter_slat_09",
+      "position": [
+        3.05,
+        2.0,
+        -4.627
+      ],
+      "size": [
+        2.45,
+        0.025,
+        0.022
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.627
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          4.275,
+          2.2025,
+          -4.616
+        ],
+        "min": [
+          1.825,
+          2.1775,
+          -4.638
+        ]
+      },
+      "materials": [
+        "worn_metal"
+      ],
+      "name": "shutter_slat_10",
+      "position": [
+        3.05,
+        2.19,
+        -4.627
+      ],
+      "size": [
+        2.45,
+        0.025,
+        0.022
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.19
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.627
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 24,
+      "bounds": {
+        "max": [
+          3.247,
+          2.797,
+          -4.508
+        ],
+        "min": [
+          3.153,
+          2.703,
+          -4.525
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "sign_radio_dial",
+      "position": [
+        3.2,
+        2.75,
+        -4.5165
+      ],
+      "size": [
+        0.094,
+        0.094,
+        0.017
+      ],
+      "triangles": 44,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.2
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.75
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.5165
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          3.33,
+          2.85,
+          -4.525
+        ],
+        "min": [
+          2.77,
+          2.65,
+          -4.545
+        ]
+      },
+      "materials": [
+        "teal_paint"
+      ],
+      "name": "sign_radio_inset",
+      "position": [
+        3.05,
+        2.75,
+        -4.535
+      ],
+      "size": [
+        0.56,
+        0.2,
+        0.02
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.75
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.535
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          3.085,
+          2.698,
+          -4.514
+        ],
+        "min": [
+          2.835,
+          2.682,
+          -4.526
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "sign_radio_line_0",
+      "position": [
+        2.96,
+        2.69,
+        -4.52
+      ],
+      "size": [
+        0.25,
+        0.016,
+        0.012
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          2.96
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.69
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.52
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          3.085,
+          2.758,
+          -4.514
+        ],
+        "min": [
+          2.835,
+          2.742,
+          -4.526
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "sign_radio_line_1",
+      "position": [
+        2.96,
+        2.75,
+        -4.52
+      ],
+      "size": [
+        0.25,
+        0.016,
+        0.012
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          2.96
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.75
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.52
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          3.085,
+          2.818,
+          -4.514
+        ],
+        "min": [
+          2.835,
+          2.802,
+          -4.526
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "sign_radio_line_2",
+      "position": [
+        2.96,
+        2.81,
+        -4.52
+      ],
+      "size": [
+        0.25,
+        0.016,
+        0.012
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          2.96
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.81
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.52
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          3.37,
+          2.89,
+          -4.5425
+        ],
+        "min": [
+          2.73,
+          2.61,
+          -4.5675
+        ]
+      },
+      "materials": [
+        "cream"
+      ],
+      "name": "sign_radio_outline",
+      "position": [
+        3.05,
+        2.75,
+        -4.555
+      ],
+      "size": [
+        0.64,
+        0.28,
+        0.025
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.75
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.555
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          7.0,
+          0.65,
+          7.0
+        ],
+        "min": [
+          -7.0,
+          0.0,
+          6.7
+        ]
+      },
+      "materials": [
+        "warm_plaster"
+      ],
+      "name": "south_low_wall",
+      "position": [
+        0.0,
+        0.325,
+        6.85
+      ],
+      "size": [
+        14.0,
+        0.65,
+        0.3
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.325
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          6.85
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "spawn_reference",
+      "position": [
+        0.0,
+        0.05,
+        4.0
+      ],
+      "type": "EMPTY",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.05
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          4.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          1.35,
+          0.44,
+          -2.69
+        ],
+        "min": [
+          1.29,
+          0.0,
+          -3.01
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "stool_support_1.32",
+      "position": [
+        1.32,
+        0.22,
+        -2.85
+      ],
+      "size": [
+        0.06,
+        0.44,
+        0.32
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.32
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.22
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -2.85
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          1.67,
+          0.44,
+          -2.69
+        ],
+        "min": [
+          1.61,
+          0.0,
+          -3.01
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "stool_support_1.64",
+      "position": [
+        1.64,
+        0.22,
+        -2.85
+      ],
+      "size": [
+        0.06,
+        0.44,
+        0.32
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.64
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.22
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -2.85
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          5.3,
+          0.45,
+          -0.1
+        ],
+        "min": [
+          4.1,
+          0.0,
+          -1.0
+        ]
+      },
+      "materials": [
+        "stone"
+      ],
+      "name": "stoop_platform",
+      "position": [
+        4.7,
+        0.225,
+        -0.55
+      ],
+      "size": [
+        1.2,
+        0.45,
+        0.9
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          4.7
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.225
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.55
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          5.3,
+          0.15,
+          0.8
+        ],
+        "min": [
+          4.1,
+          0.0,
+          0.5
+        ]
+      },
+      "materials": [
+        "stone"
+      ],
+      "name": "stoop_step_1",
+      "position": [
+        4.7,
+        0.075,
+        0.65
+      ],
+      "size": [
+        1.2,
+        0.15,
+        0.3
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          4.7
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.075
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.65
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          5.3,
+          0.3,
+          0.5
+        ],
+        "min": [
+          4.1,
+          0.0,
+          0.2
+        ]
+      },
+      "materials": [
+        "stone"
+      ],
+      "name": "stoop_step_2",
+      "position": [
+        4.7,
+        0.15,
+        0.35
+      ],
+      "size": [
+        1.2,
+        0.3,
+        0.3
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          4.7
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.35
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          5.3,
+          0.45,
+          0.2
+        ],
+        "min": [
+          4.1,
+          0.0,
+          -0.1
+        ]
+      },
+      "materials": [
+        "stone"
+      ],
+      "name": "stoop_step_3",
+      "position": [
+        4.7,
+        0.225,
+        0.05
+      ],
+      "size": [
+        1.2,
+        0.45,
+        0.3
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          4.7
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.225
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.05
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 12,
+      "bounds": {
+        "max": [
+          -3.4,
+          2.556928,
+          -4.232
+        ],
+        "min": [
+          -5.8,
+          2.543072,
+          -4.248
+        ]
+      },
+      "materials": [
+        "timber"
+      ],
+      "name": "washing_line",
+      "position": [
+        -4.6,
+        2.55,
+        -4.24
+      ],
+      "size": [
+        2.4,
+        0.013856,
+        0.016
+      ],
+      "triangles": 20,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -4.6
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.55
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -4.24
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "authoring_vertices": 8,
+      "bounds": {
+        "max": [
+          -6.7,
+          2.6,
+          6.7
+        ],
+        "min": [
+          -7.0,
+          0.0,
+          -6.7
+        ]
+      },
+      "materials": [
+        "warm_plaster"
+      ],
+      "name": "west_boundary_wall",
+      "position": [
+        -6.85,
+        1.3,
+        -0.0
+      ],
+      "size": [
+        0.3,
+        2.6,
+        13.4
+      ],
+      "triangles": 12,
+      "type": "MESH",
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -6.85
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.3
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "scale_verification": {
+    "cube_dimensions_m": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mannequin_height_m": 1.75,
+    "verified_from": "evaluated source world bounds; inspect Godot import for axis/scale parity"
+  },
+  "schema_version": 1,
+  "walkable_floor_xz": {
+    "max": [
+      6.7,
+      6.7
+    ],
+    "min": [
+      -6.7,
+      -6.7
+    ]
+  }
+}

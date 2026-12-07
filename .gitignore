@@ -1,0 +1,32 @@
+# Godot generated state; retain source .import and .uid metadata.
+.godot/
+
+# Local exports and generated builds.
+/builds/
+/exports/
+/game/builds/
+/game/exports/
+/game/android/build/
+*.apk
+*.aab
+
+# Authoring backups; retain editable masters.
+*.blend1
+*.blend2
+*.kra~
+*.bak
+
+# Credentials and machine-local configuration.
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+export_credentials.cfg
+local.properties
+
+# OS and editor temporary files.
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp

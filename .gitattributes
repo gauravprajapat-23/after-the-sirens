@@ -13,6 +13,9 @@
 *.import text eol=lf
 *.uid text eol=lf
 *.gltf text eol=lf
+*.svg text eol=lf
+*.py text eol=lf
+*.cfg text eol=lf
 
 # LFS must be installed and a clean checkout validated before binary assets.
 *.blend filter=lfs diff=lfs merge=lfs -text
@@ -32,3 +35,8 @@
 *.flac filter=lfs diff=lfs merge=lfs -text
 *.ogg filter=lfs diff=lfs merge=lfs -text
 *.mp3 filter=lfs diff=lfs merge=lfs -text
+
+# Tiny original M0 fixtures are ordinary Git blobs so the first reproducible
+# checkout does not depend on an unverified LFS transfer path. See ADR-013.
+/assets_source/blender/m0_scale_courtyard.blend -filter -diff -merge -text
+/game/assets/models/m0_scale_courtyard.glb -filter -diff -merge -text

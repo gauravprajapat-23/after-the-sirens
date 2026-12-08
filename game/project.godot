@@ -1,0 +1,39 @@
+; After the Sirens: a deliberately small cross-platform M0 validation project.
+config_version=5
+
+[application]
+config/name="After the Sirens — M0 Courtyard"
+config/description="Playable M0 validation courtyard. The full campaign is not implemented."
+config/icon="res://icon.svg"
+run/main_scene="res://scenes/m0/main.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+config/use_custom_user_dir=true
+config/custom_user_dir_name="AfterTheSirensM0"
+config/quit_on_go_back=false
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/size/min_width=800
+window/size/min_height=450
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+
+[input_devices]
+pointing/emulate_touch_from_mouse=false
+pointing/emulate_mouse_from_touch=false
+
+[physics]
+common/physics_ticks_per_second=60
+3d/default_gravity=9.8
+
+[rendering]
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/default_filters/use_nearest_mipmap_filter=false
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.54, 0.66, 0.71, 1)
+

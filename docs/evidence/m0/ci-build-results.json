@@ -1,0 +1,148 @@
+{
+  "result": "passed",
+  "mode": "paired-export",
+  "steps": [
+    {
+      "name": "godot-version",
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.059
+    },
+    {
+      "name": "source-revision",
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.002
+    },
+    {
+      "name": "source-status",
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.007
+    },
+    {
+      "name": "import",
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 4.518
+    },
+    {
+      "name": "state-tests",
+      "exit_code": 0,
+      "passed": true,
+      "evidence": {
+        "failed": 0,
+        "failures": [],
+        "passed": 42,
+        "suite": "m0_state"
+      },
+      "seconds": 0.153
+    },
+    {
+      "name": "save-tests",
+      "exit_code": 0,
+      "passed": true,
+      "evidence": {
+        "failed": 0,
+        "failures": [],
+        "passed": 45,
+        "suite": "m0_save_integration"
+      },
+      "seconds": 0.248
+    },
+    {
+      "name": "scene-smoke",
+      "exit_code": 0,
+      "passed": true,
+      "evidence": {
+        "suite": "m0_scene_smoke",
+        "passed": 21,
+        "failed": 0
+      },
+      "seconds": 0.529
+    },
+    {
+      "name": "android-settings",
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.029
+    },
+    {
+      "name": "windows-export",
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 2.71
+    },
+    {
+      "name": "android-export",
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 8.768
+    },
+    {
+      "name": "android-signature",
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 2.019
+    },
+    {
+      "name": "android-alignment",
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.002
+    },
+    {
+      "name": "android-package",
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.004
+    },
+    {
+      "name": "android-manifest",
+      "exit_code": 0,
+      "passed": true,
+      "evidence": {
+        "package": "com.gauravprajapat.afterthesirens.m0",
+        "min_sdk": 24,
+        "target_sdk": 36,
+        "abis": [
+          "arm64-v8a"
+        ],
+        "internet_permission": false,
+        "provisional_device_test_floor_sdk": 29,
+        "physical_install": "not run"
+      },
+      "seconds": 0.004
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "windows/AfterTheSirens-M0.exe",
+      "bytes": 103308944,
+      "sha256": "c620448f761f23eb88ff435e672ba94eb2164b5c6c08af63225e707b3b35fd41"
+    },
+    {
+      "path": "android/AfterTheSirens-M0.apk",
+      "bytes": 28453374,
+      "sha256": "61e9d5e86be8003e880d5d3d421900e645b11357eddca8bdac8f295eeeff7d7d"
+    }
+  ],
+  "physical_windows_playtest": "not run by this script",
+  "physical_android_playtest": "not run by this script",
+  "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "source_revision": "1fe35d2cf85674014b5f27d70d8ac27cdbaa95ba",
+  "working_tree_dirty": false,
+  "source_manifest_sha256": "8c244e862d692547efcee345381729f286a89126e2813bc93b09d778f828457a",
+  "android_package": {
+    "package": "com.gauravprajapat.afterthesirens.m0",
+    "min_sdk": 24,
+    "target_sdk": 36,
+    "abis": [
+      "arm64-v8a"
+    ],
+    "internet_permission": false,
+    "provisional_device_test_floor_sdk": 29,
+    "physical_install": "not run"
+  }
+}

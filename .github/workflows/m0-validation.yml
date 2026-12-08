@@ -1,0 +1,73 @@
+name: M0 paired builds
+
+on:
+  push:
+    branches: [main, 'feat/m0-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: m0-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Validate and export Windows plus Android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install pinned Godot and Android tools
+        run: python3 tools/install_godot_ci.py --android
+      - name: Run checks and paired exports
+        env:
+          ATS_JAVA_SDK: ${{ github.workspace }}/.toolchain/jdk17
+          ATS_ANDROID_SDK: ${{ github.workspace }}/.toolchain/android-sdk
+        run: python3 tools/build_m0.py --godot .toolchain/godot
+      - name: Install software rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb mesa-vulkan-drivers
+      - name: Capture the actual desktop and touch layouts
+        run: python3 tools/capture_m0_ci.py
+      - name: Retain builds, source manifest, and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: after-the-sirens-m0-${{ github.sha }}
+          path: builds/m0/
+          if-no-files-found: error
+          retention-days: 14
+
+  windows-smoke:
+    name: Execute the exported Windows build
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: after-the-sirens-m0-${{ github.sha }}
+          path: build
+      - name: Run the native Windows headless scene smoke
+        shell: pwsh
+        run: |
+          $exe = (Resolve-Path 'build/windows/AfterTheSirens-M0.exe').Path
+          $stdout = Join-Path $PWD 'windows-smoke.stdout.log'
+          $stderr = Join-Path $PWD 'windows-smoke.stderr.log'
+          $process = Start-Process -FilePath $exe -ArgumentList '--headless','--','--smoke-test' -Wait -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+          Get-Content $stdout
+          Get-Content $stderr
+          if ($process.ExitCode -ne 0) { throw "Windows smoke exited $($process.ExitCode)" }
+          if ((Get-Content $stderr -Raw) -match 'SCRIPT ERROR:|Parse Error:|ERROR:') { throw 'Windows runtime reported an error' }
+          if ((Get-Content $stdout -Raw) -notmatch 'M0_SCENE_SMOKE_OK:') { throw 'Missing scene smoke evidence' }
+      - name: Retain native Windows smoke logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-native-smoke-${{ github.sha }}
+          path: windows-smoke.*.log
+          if-no-files-found: warn
+          retention-days: 14

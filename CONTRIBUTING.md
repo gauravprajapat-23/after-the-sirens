@@ -17,9 +17,9 @@ Implementation reports should state the behavior changed, reason, tests actually
 
 Do not create duplicate definitions of mission outcomes or persistent world state. Follow the ownership boundaries in the architecture document. Prefer small scripts and explicit data over a single campaign script containing every system.
 
-## Git LFS before binary assets
+## Binary assets and Git LFS
 
-The repository's attributes assign selected binary extensions to Git LFS. This preparation does not install LFS or upload any assets. Before the first matching binary commit:
+The repository's attributes assign production binary assets to Git LFS. The two tiny, original M0 fixture files have explicit path exceptions in `.gitattributes` and are ordinary Git blobs; see ADR-013 in [Decisions and risks](docs/DECISIONS_AND_RISKS.md). This exception does not validate LFS transfer. Before the first LFS-managed binary commit:
 
 1. Install and initialize Git LFS in the authoring environment.
 2. Confirm `git lfs version` and the attributes for a representative file.

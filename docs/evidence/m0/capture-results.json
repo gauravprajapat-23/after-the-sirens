@@ -1,0 +1,21 @@
+{
+  "renderer": "Godot Mobile, Vulkan 1.4.305, llvmpipe LLVM19.1.7 software",
+  "host": "Linux; same-process Xvfb TCP; Dummy audio",
+  "physical_device_evidence": false,
+  "captures": [
+    {
+      "name": "windows-layout",
+      "resolution": "1280x720",
+      "exit_code": 0,
+      "passed": true,
+      "sha256": "882867ca747a211269e055e874baf0ebd57e8fa1a8981940d82d48a0fe7ccce9"
+    },
+    {
+      "name": "touch-layout",
+      "resolution": "1440x648",
+      "exit_code": 0,
+      "passed": true,
+      "sha256": "9499e58658f2d4d50516856ce3a8f1b6735d840f7221ec5fd87380736154372f"
+    }
+  ]
+}

@@ -4,20 +4,21 @@
 
 **Project:** After the Sirens.  
 **Platforms:** Windows PC and Android, developed and reviewed together.  
-**Current phase:** Pre-production documentation.  
+**Current phase:** M0 cross-platform foundation, in progress.
 **Schedule:** No launch date is committed. Milestones advance on evidence, not calendar promises.
 
-This is a proposed delivery plan. Writing a task or acceptance criterion does not implement it. The current work prepares documentation; it does not establish that an engine is installed, an engine project exists, Blender models have been created, an executable has been built, or any runtime or device check has passed. No workflow creation or execution is part of this documentation task.
+The pre-production package now has a small implementation: a Godot courtyard, original Blender/GLB fixture, shared input adapters, one radio-repair transaction, and local checkpoints. State/file-persistence suites passed 87 automated checks, and the scene smoke passed 21 assertions. Native exports and workflows are in the current M0 scope; their exact outcomes and physical acceptance are tracked in [M0 validation](M0_VALIDATION.md). The owner selected a mid-range Windows PC and phone as the intended tier; exact machines and minimum specifications remain pending. The original eight-chapter story is unchanged, and later campaign tasks remain planned.
 
 | Area | Current status | Evidence needed to change the status |
 | --- | --- | --- |
 | Pre-production package | Prepared and reviewed | Documents, cross-file consistency, links, and planned-asset records reviewed; repository revision identifies this package |
-| Exact toolchain and reference hardware | Not locked | The M0 decision records below |
-| Game implementation | Not started | Reviewable engine source and a runnable build |
-| Blender production assets | Not started | Editable source files, exported assets, and in-engine review |
-| Windows build and playtest | Not run | Build identity, machine details, and recorded results |
-| Android build and device playtest | Not run | Installable build identity, named physical devices, and recorded results |
-| Save, narrative, accessibility, and performance verification | Not run | Results linked to cases in [QA and acceptance](QA_AND_ACCEPTANCE.md) |
+| Exact toolchain and reference hardware | In progress; final baseline not locked | Godot 4.7.2 and Blender 4.3.2 observed; paired smoke and named reference hardware remain required |
+| M0 game implementation | In progress | Engine source, courtyard, input adapters, repair transaction, and save store exist; final integration/export evidence is in the M0 guide |
+| Blender assets | M0 fixture created; chapter art not started | Editable source and GLB generated; scale/export/rebuild checks passed; physical in-engine review remains open |
+| Windows build and playtest | Export and native Windows headless smoke passed; physical playtest Not run | Build identity, machine details, and results in M0 guide |
+| Android build and device playtest | CI APK export/package checks passed; physical playtest Not run | APK identity, named devices, touch/lifecycle results, and observations in M0 guide |
+| State and file-persistence checks | 87 checks passed | Two M0 automated suites; retain final source revision and logs |
+| Campaign, accessibility, and sustained device performance | Not run | Cases in [QA and acceptance](QA_AND_ACCEPTANCE.md); M0 source tests do not establish these results |
 | Release readiness | Not assessed | All release gates and unresolved defects reviewed |
 
 The story source is [the original game design](After_the_Sirens_Game_Design.md). The production baseline is defined with the [project charter](PROJECT_CHARTER.md), [technical architecture](TECHNICAL_ARCHITECTURE.md), [save and state design](SAVE_DATA_AND_STATE.md), [art pipeline](ART_AND_BLENDER_PIPELINE.md), and [audio and cinematic plan](AUDIO_AND_CINEMATICS.md). Where the original concept contains an intentionally compressed illustration, the explicit refinements in this package govern implementation.
@@ -47,20 +48,20 @@ Expansion into the next content milestone should not conceal a failed shared-sys
 
 | Task ID | Work | Status | Dependencies | Acceptance evidence |
 | --- | --- | --- | --- | --- |
-| ATS-M0-01 | Record exact candidate engine, Blender, export, and platform build versions | Not started | Package review | Record the Godot release and patch, matching export components, Blender release, required add-ons, and required Windows/Android build dependencies. Record the official source checked, installation source, and reproducible version output. No floating `latest` references; final lock follows ATS-M0-06 smoke validation. |
-| ATS-M0-02 | Select physical reference hardware and supported input set | Not started | ATS-M0-01 | Identify a Windows baseline and comparison machine plus two Android devices: the proposed support floor and a second GPU family. Record CPU/SoC, GPU, RAM, OS/API, display, driver/firmware, declared controller models, and testing availability. Do not publish an untested minimum specification. |
-| ATS-M0-03 | Freeze canonical story, route state, and Chapter 1 pacing | Not started | Package review | Review the route and character continuity matrix, distinguish message origin time from receipt time, approve the production pacing below, and map every commitment to a named state transition. |
-| ATS-M0-04 | Lock scene scale, camera, quality tiers, and asset budgets | Not started | ATS-M0-01, ATS-M0-02 | Approve a measured character/environment reference sheet, test-camera specification, Windows and Android quality tiers, and provisional texture, geometry, lighting, crowd, memory, and loading budgets. Budgets must cite the selected hardware and be revised from M1 measurements. |
-| ATS-M0-05 | Specify save ownership, versioning, recovery, and event application | Not started | ATS-M0-03 | Document checkpoint contents, chapter-start retention, atomic replacement strategy, recovery from interrupted/corrupt writes, unsupported-version behavior, and identifiers that prevent a repeated event from applying a choice or cost twice. |
-| ATS-M0-06 | Run minimal export smoke and lock the baseline | Not started | ATS-M0-02 through ATS-M0-05 | Launch a minimal exported golden-asset scene on Windows and Android; verify scale/material import, movement, one interaction, one save/reload, Android suspension, and desktop close/reopen. Record preliminary measurements, then lock validated versions, reference profiles, provisional budgets, test bands, and gate owners. Reusable gameplay and sustained representative profiling follow in M1. |
+| ATS-M0-01 | Record exact candidate engine, Blender, export, and platform build versions | In progress | Package review | Godot 4.7.2 and Blender 4.3.2 are recorded from execution. Record matching templates and completed Android dependency/export logs in the M0 guide. Final lock follows ATS-M0-06. |
+| ATS-M0-02 | Select physical reference hardware and supported input set | In progress | ATS-M0-01 | Mid-range Windows/phone intent is recorded; exact hardware is pending. Identify the Windows profiles and two Android GPU families; record CPU/SoC, GPU, RAM, OS/API, display, drivers, controller models, and availability before declaring minimum support. |
+| ATS-M0-03 | Freeze canonical story, route state, and Chapter 1 pacing | In progress | Package review | Original story is preserved and production pacing documented. Review full continuity and named commitment transitions; M0's ordinary courtyard state is only a limited smoke contract. |
+| ATS-M0-04 | Lock scene scale, camera, quality tiers, and asset budgets | In progress | ATS-M0-01, ATS-M0-02 | Created 14 m courtyard, 1 m cube, 1.75 m mannequin, doorway, and collider manifest. Source/export scale and independent rebuild checks passed. Camera, touch visibility, tiers, and budgets await named-device review. |
+| ATS-M0-05 | Specify save ownership, versioning, recovery, and event application | In progress | ATS-M0-03 | Production design exists; M0 versioned state/file recovery is implemented with 87 passing automated checks across both suites. Complete real-process/mobile lifecycle acceptance; broader chapter/event storage remains future work. |
+| ATS-M0-06 | Run minimal export smoke and lock the baseline | In progress | ATS-M0-02 through ATS-M0-05 | Source scene and paired debug exports passed a clean checkout and CI; the exported Windows EXE passed 21 native headless assertions. Physical Windows/Android runs must verify import, movement, interaction, save/reload, suspension, and reopening. Record hashes/measurements before locking tools, devices, budgets, and gate owners. |
 
-Exact versions and device specifications must be written into the relevant decision record when verified. This plan deliberately does not invent them. Choosing tools does not count as installing them, and recording a proposed device does not count as owning or testing it.
+Versions and devices are recorded as verified. The execution/build environment does not substitute for physical Windows and Android acceptance. See [M0 validation](M0_VALIDATION.md) for the current results and remaining checks.
 
 ### M1 — technical and visual prototype on both platforms
 
 | Task ID | Work | Status | Dependencies | Acceptance evidence |
 | --- | --- | --- | --- | --- |
-| ATS-M1-01 | Extend the validated foundation into the reusable game project | Not started | M0 accepted | Shared modules replace smoke-only scaffolding; the same source revision produces Windows and Android prototype builds using the locked toolchain. Capture reproducible manual build steps and logs. Workflow creation remains separate future work. |
+| ATS-M1-01 | Extend the validated foundation into the reusable game project | Not started | M0 accepted | Shared modules replace smoke-only scaffolding; the same source revision produces Windows and Android prototype builds using the locked toolchain. Capture reproducible manual build steps and logs. The M0 paired-build workflow is the starting point; extend its evidence with M1 behavior. |
 | ATS-M1-02 | Implement civilian movement, camera, and context interaction | Not started | ATS-M1-01, ATS-M0-04 | Walk, short sprint, crouch, short obstacle traversal, and one practical interaction work with keyboard/mouse, controller, and Android touch. A doorway, narrow corner, stairs, and interior camera test establish readable scale and collision. |
 | ATS-M1-03 | Implement authored world states and a small repair interaction | Not started | ATS-M1-02 | An ordinary/disrupted/aftermath test street has matching visuals, collision, interaction, and navigation state. Repair completion and item consumption apply once, including after reload. |
 | ATS-M1-04 | Implement checkpoints and interrupted-session recovery | Not started | ATS-M0-05, ATS-M1-03 | The save cases restore world state, actor state, accepted commitments, supplies, timers, and pending events together. Corruption and app interruption recover to a valid checkpoint with an honest user message. |

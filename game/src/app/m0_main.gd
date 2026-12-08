@@ -1,0 +1,359 @@
+extends Node3D
+## Coordinates a playable M0 fixture. The save store is the only gameplay-state writer.
+
+const StateModel := preload("res://src/domain/m0_state.gd")
+const SaveStore := preload("res://src/persistence/m0_save_store.gd")
+const InputSetup := preload("res://src/app/m0_input_map.gd")
+const Sessions := preload("res://src/app/m0_session.gd")
+const WorldScript := preload("res://src/app/m0_world.gd")
+const PlayerScript := preload("res://src/player/m0_player.gd")
+const HudScript := preload("res://src/ui/m0_hud.gd")
+const InputSmoke := preload("res://src/app/m0_input_smoke.gd")
+
+var _state: Dictionary = {}
+var _store: SaveStore
+var _world: WorldScript
+var _player: PlayerScript
+var _hud: HudScript
+var _session_directory: String
+var _session_read_only: bool = false
+var _selection_locked: bool = false
+var _ready_complete: bool = false
+var _backgrounded: bool = false
+var _smoke_mode: bool = false
+var _capture_path: String = ""
+var _automation_mode: bool = false
+var _startup_input_guard_ok: bool = true
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().auto_accept_quit = false
+	InputSetup.install()
+	_read_arguments()
+	_state = StateModel.fresh()
+	var selection: Dictionary = {"ok": true, "recovered": false, "message": ""} if _automation_mode else Sessions.current_selection()
+	_session_directory = Sessions.new_directory("automation") if _automation_mode else str(selection["directory"])
+	_store = SaveStore.new(_session_directory)
+	_world = WorldScript.new()
+	_world.name = "BlenderValidationFixture"
+	add_child(_world)
+	_player = PlayerScript.new()
+	add_child(_player)
+	_player.place_at(_position_from_state(_state))
+	_hud = HudScript.new()
+	add_child(_hud)
+	Input.joy_connection_changed.connect(_on_controller_connection)
+	if _smoke_mode:
+		# A compatible checkpoint must survive UI input while bootstrap is still loading.
+		var seeded: Dictionary = _store.save_state(StateModel.repair_radio(StateModel.fresh()))
+		var initial_directory := _session_directory
+		_hud.save_requested.emit()
+		_hud.load_requested.emit()
+		_hud.new_session_requested.emit()
+		var after_early_input: Dictionary = _store.load_state()
+		_startup_input_guard_ok = seeded.get("ok", false) and after_early_input.get("ok", false) and after_early_input["state"]["radio_repaired"] and after_early_input["generation"] == seeded["generation"] and _session_directory == initial_directory and not _state["radio_repaired"]
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	if not _automation_mode:
+		if not selection["ok"]:
+			_selection_locked = true
+			_session_read_only = true
+			_hud.set_status(selection["message"], true)
+		else:
+			var initial: Dictionary = _load_game()
+			if not initial.get("ok", false) and initial.get("code", "") == "not_found":
+				_hud.set_status("A fresh M0 session. Reach the workbench to try the radio.")
+			elif initial.get("ok", false) and selection["recovered"]:
+				_hud.set_status(selection["message"], true)
+	else:
+		_hud.set_status("Isolated validation session. Existing saves are untouched.")
+	if not _world.imported_art or not _world.collision_manifest_loaded:
+		_hud.set_status("Fixture import incomplete. This temporary floor is not the finished courtyard.", true)
+	_update_presentation()
+	_connect_interface()
+	_clear_input()
+	_ready_complete = true
+	if _smoke_mode:
+		_run_smoke.call_deferred()
+	elif not _capture_path.is_empty():
+		_capture_and_quit.call_deferred()
+
+func _process(_delta: float) -> void:
+	if _ready_complete:
+		_hud.set_context(_radio_in_range(), bool(_state["radio_repaired"]))
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not _ready_complete or event.is_echo():
+		return
+	if event.is_action_pressed("m0_pause"):
+		_set_paused(not get_tree().paused)
+	elif event.is_action_pressed("m0_save"):
+		_save_game()
+	elif event.is_action_pressed("m0_load"):
+		_load_game()
+	elif event.is_action_pressed("m0_interact") and not get_tree().paused:
+		_try_repair()
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+func _notification(what: int) -> void:
+	if not _ready_complete or _automation_mode:
+		return
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		if not _backgrounded:
+			_backgrounded = true
+			_clear_input()
+			_save_game(false)
+			_set_paused(true)
+	elif what == NOTIFICATION_APPLICATION_RESUMED or what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		_backgrounded = false
+		_clear_input()
+	elif what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_set_paused(not get_tree().paused)
+	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_save_and_exit()
+
+func _connect_interface() -> void:
+	_hud.interact_requested.connect(_try_repair)
+	_hud.save_requested.connect(_save_game)
+	_hud.load_requested.connect(_load_game)
+	_hud.new_session_requested.connect(_new_session)
+	_hud.pause_requested.connect(func() -> void: _set_paused(not get_tree().paused))
+	_hud.quit_requested.connect(_save_and_exit)
+	_hud.exit_without_saving_requested.connect(func() -> void: get_tree().quit())
+	_hud.movement_changed.connect(_player.set_touch_movement)
+	_hud.look_dragged.connect(_player.apply_look)
+	_hud.running_changed.connect(_player.set_touch_running)
+
+func _try_repair() -> bool:
+	if get_tree().paused or not _radio_in_range():
+		_hud.set_status("Move closer to the courtyard radio to repair it.")
+		return false
+	if bool(_state["radio_repaired"]):
+		_hud.set_status("The radio is already repaired. The action is recorded once.")
+		return false
+	var next_state: Dictionary = StateModel.repair_radio(_snapshot())
+	if next_state.is_empty():
+		_hud.set_status("The repair could not be recorded. No resource or action was duplicated.", true)
+		return false
+	_state = next_state
+	_update_presentation()
+	var result: Dictionary = _save_game(false)
+	_hud.set_status("Signal restored. Repair recorded once and checkpoint saved." if result.get("ok", false) else "Radio repaired in this session. " + str(result.get("message", "Saving failed.")), not result.get("ok", false))
+	return true
+
+func _save_game(show_success: bool = true) -> Dictionary:
+	if _session_read_only or _selection_locked:
+		var locked := {"ok": false, "code": "read_only", "message": "Existing save needs recovery or a newer build. Start a separate new session; earlier files stay preserved."}
+		_hud.set_status(locked["message"], true)
+		return locked
+	var candidate: Dictionary = _snapshot()
+	var result: Dictionary = _store.save_state(candidate)
+	if result.get("ok", false):
+		_state = candidate
+		if show_success:
+			_hud.set_status("Checkpoint saved · generation %d · radio %s" % [int(result.get("generation", 0)), "repaired" if _state["radio_repaired"] else "waiting"])
+	else:
+		_hud.set_status(str(result.get("message", "Could not save the checkpoint.")), true)
+	return result
+
+func _load_game(show_success: bool = true) -> Dictionary:
+	if _selection_locked:
+		var unavailable := {"ok": false, "code": "selection_unresolved", "message": "The active session cannot be identified safely. Start a separate new session; earlier checkpoints stay preserved."}
+		_hud.set_status(unavailable["message"], true)
+		return unavailable
+	var result: Dictionary = _store.load_state()
+	if result.get("ok", false):
+		var loaded: Dictionary = result.get("state", {})
+		if not StateModel.validate(loaded):
+			_session_read_only = true
+			_hud.set_status("Loaded data failed validation. Existing save files were preserved.", true)
+			return {"ok": false, "code": "invalid_state", "message": "Loaded state was invalid."}
+		_session_read_only = false
+		_state = StateModel.normalized(loaded)
+		var requested := _position_from_state(_state)
+		var safe := _safe_restore_position(requested)
+		_clear_input()
+		_player.place_at(safe)
+		_update_presentation()
+		if show_success or result.get("recovered", false):
+			var message := str(result.get("message", "Checkpoint loaded."))
+			if safe.distance_to(requested) > 0.1:
+				message += " Position moved to the safe courtyard spawn."
+			_hud.set_status(message, bool(result.get("recovered", false)))
+	else:
+		# An unreadable/future save must never be replaced with an automatic fresh snapshot.
+		_session_read_only = str(result.get("code", "")) != "not_found"
+		if show_success or _session_read_only:
+			_hud.set_status(str(result.get("message", "Checkpoint is unavailable.")), true)
+	return result
+
+func _new_session() -> void:
+	var directory := Sessions.new_directory()
+	var fresh_store := SaveStore.new(directory)
+	var fresh_state: Dictionary = StateModel.fresh()
+	var result: Dictionary = fresh_store.save_state(fresh_state)
+	if not result.get("ok", false):
+		_hud.set_status(str(result.get("message", "Could not create a separate session.")), true)
+		return
+	var select_error: Error = OK if _automation_mode else Sessions.select_directory(directory)
+	if select_error != OK:
+		_hud.set_status("The new session could not be selected. Your current session remains active and earlier files are preserved.", true)
+		return
+	_store = fresh_store
+	_session_directory = directory
+	_state = fresh_state
+	_session_read_only = false
+	_selection_locked = false
+	_player.place_at(_position_from_state(_state))
+	_player.reset_camera()
+	_clear_input()
+	_update_presentation()
+	_hud.set_status("New session started. Earlier save files were kept.")
+	_set_paused(false)
+
+func _snapshot() -> Dictionary:
+	var snapshot := _state.duplicate(true)
+	var at := _player.global_position
+	snapshot["player_position"] = {"x": at.x, "y": maxf(at.y, 0.0), "z": at.z}
+	return snapshot
+
+func _radio_in_range() -> bool:
+	if _player == null or _world == null:
+		return false
+	var radio_ground := Vector3(_world.radio_position.x, _player.global_position.y, _world.radio_position.z)
+	if _player.global_position.distance_to(radio_ground) > 1.9:
+		return false
+	var ray := PhysicsRayQueryParameters3D.create(_player.global_position + Vector3.UP * 1.25, _world.radio_position, 1, [_player.get_rid()])
+	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+
+func _safe_restore_position(requested: Vector3) -> Vector3:
+	var fallback := _position_from_state(StateModel.fresh())
+	var safe_bounds: Rect2 = _world.walkable_bounds.grow(-PlayerScript.RADIUS)
+	if not safe_bounds.has_point(Vector2(requested.x, requested.z)):
+		return fallback
+	var candidate := requested
+	candidate.y = maxf(candidate.y, 0.05)
+	var support_query := PhysicsRayQueryParameters3D.create(candidate + Vector3.UP * 0.25, candidate - Vector3.UP * 0.55, 1, [_player.get_rid()])
+	var support: Dictionary = get_world_3d().direct_space_state.intersect_ray(support_query)
+	if support.is_empty() or not (support["collider"] as Node).get_meta("m0_walkable_support", false):
+		return fallback
+	if (support["normal"] as Vector3).dot(Vector3.UP) < cos(deg_to_rad(48.0)):
+		return fallback
+	candidate.y = float((support["position"] as Vector3).y) + 0.05
+	var capsule := CapsuleShape3D.new()
+	capsule.height = PlayerScript.HEIGHT
+	capsule.radius = PlayerScript.RADIUS
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = capsule
+	query.transform = Transform3D(Basis.IDENTITY, candidate + Vector3.UP * PlayerScript.HEIGHT * 0.5)
+	query.collision_mask = 5
+	query.exclude = [_player.get_rid()]
+	if get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty():
+		return candidate
+	return fallback
+
+func _update_presentation() -> void:
+	_world.set_radio_repaired(bool(_state["radio_repaired"]))
+	_hud.set_objective(bool(_state["radio_repaired"]))
+
+func _set_paused(value: bool) -> void:
+	_clear_input()
+	get_tree().paused = value
+	_hud.set_paused(value)
+
+func _clear_input() -> void:
+	InputSetup.clear_held_actions()
+	if _player != null:
+		_player.clear_held_input()
+	if _hud != null:
+		_hud.clear_held_input()
+
+func _save_and_exit() -> void:
+	var result: Dictionary = _save_game()
+	if result.get("ok", false):
+		get_tree().quit()
+	else:
+		_set_paused(true)
+		_hud.set_status("Exit paused because saving failed. " + str(result.get("message", "Existing files are preserved.")), true)
+
+func _on_controller_connection(_device: int, connected: bool) -> void:
+	if not connected and _ready_complete:
+		_set_paused(true)
+		_hud.set_status("Controller disconnected. Reconnect or resume with another supported input.")
+
+func _read_arguments() -> void:
+	for argument: String in OS.get_cmdline_user_args():
+		if argument == "--smoke-test":
+			_smoke_mode = true
+		elif argument.begins_with("--capture-path="):
+			_capture_path = argument.trim_prefix("--capture-path=")
+	_automation_mode = _smoke_mode or not _capture_path.is_empty()
+
+func _run_smoke() -> void:
+	var failures: Array[String] = []
+	_check(_startup_input_guard_ok, "Early HUD input cannot overwrite or replace a checkpoint during startup", failures)
+	_check(_world.imported_art, "Imported Blender courtyard exists", failures)
+	_check(_world.collision_manifest_loaded, "Runtime collision manifest loaded", failures)
+	_check(StateModel.validate(_snapshot()), "Initial actor state validates", failures)
+	var spawn := _position_from_state(StateModel.fresh())
+	_check(_safe_restore_position(Vector3(7.4, 4.0, 0.0)) == spawn, "Outside-floor elevated restore returns to safe spawn", failures)
+	_check(_safe_restore_position(Vector3(0.0, 4.0, 0.0)) == spawn, "Unsupported elevated restore returns to safe spawn", failures)
+	_check(_safe_restore_position(Vector3(4.7, 0.5, -0.55)).distance_to(Vector3(4.7, 0.5, -0.55)) < 0.03, "Supported platform restore preserves placement", failures)
+	_check(not _try_repair() and not _state["radio_repaired"], "Repair unavailable outside radio range", failures)
+	_player.place_at(Vector3(0.0, 0.05, -1.55))
+	await get_tree().physics_frame
+	_check(_try_repair(), "Nearby contextual repair succeeds", failures)
+	_check(not _try_repair() and _state["interaction_count"] == 1, "Repeated repair is idempotent", failures)
+	var save_result: Dictionary = _save_game(false)
+	_check(save_result.get("ok", false), "Checkpoint saves through M0SaveStore", failures)
+	_player.place_at(Vector3(3.0, 0.05, 3.0))
+	var load_result: Dictionary = _load_game(false)
+	_check(load_result.get("ok", false) and bool(_state["radio_repaired"]) and _player.position.z < -1.0, "Checkpoint restores position and repaired state", failures)
+	_set_paused(true)
+	_check(get_tree().paused and _player.velocity == Vector3.ZERO, "Pause clears movement", failures)
+	_set_paused(false)
+	_check(StateModel.validate(_snapshot()), "Post-resume checkpoint remains valid", failures)
+	_selection_locked = true
+	var blocked_load: Dictionary = _load_game(false)
+	var blocked_save: Dictionary = _save_game(false)
+	_check(not blocked_load.get("ok", false) and blocked_load.get("code", "") == "selection_unresolved" and not blocked_save.get("ok", false), "Unresolved session selection blocks load and save until a new selection is committed", failures)
+	_selection_locked = false
+	await InputSmoke.run(self, failures)
+	if not _capture_path.is_empty():
+		_check(await _capture_viewport(_capture_path), "Rendered viewport capture written", failures)
+	if failures.is_empty():
+		print("M0_SCENE_SMOKE_OK: imported fixture, interaction, save/load, and pause checks passed. This is not device/GPU certification.")
+	else:
+		for failure: String in failures:
+			push_error("M0_SCENE_SMOKE_FAIL: " + failure)
+	get_tree().quit(0 if failures.is_empty() else 1)
+
+func _capture_and_quit() -> void:
+	await get_tree().create_timer(0.8, true).timeout
+	var captured: bool = await _capture_viewport(_capture_path)
+	get_tree().quit(0 if captured else 1)
+
+func _capture_viewport(path: String) -> bool:
+	if DisplayServer.get_name() == "headless" or not _world.imported_art or not _world.collision_manifest_loaded:
+		push_error("Viewport capture requires a display and the imported Blender fixture with its collider manifest.")
+		return false
+	await RenderingServer.frame_post_draw
+	var image: Image = get_viewport().get_texture().get_image()
+	if image == null or image.is_empty():
+		return false
+	var result: Error = image.save_png(path)
+	if result == OK:
+		print("M0_CAPTURE_SAVED: " + path)
+	return result == OK
+
+static func _position_from_state(payload: Dictionary) -> Vector3:
+	var at: Dictionary = payload["player_position"]
+	return Vector3(float(at["x"]), float(at["y"]), float(at["z"]))
+
+static func _check(condition: bool, label: String, failures: Array[String]) -> void:
+	if condition:
+		print("M0_CHECK_OK: " + label)
+	else:
+		failures.append(label)

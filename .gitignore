@@ -30,3 +30,8 @@ local.properties
 Thumbs.db
 *.tmp
 *.swp
+
+# Local toolchain and Python caches.
+/.toolchain/
+__pycache__/
+*.pyc

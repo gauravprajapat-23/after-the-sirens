@@ -36,7 +36,7 @@ Apply object rotation and scale before rigging. Do not indiscriminately apply tr
 
 ## 4. Chapter 1 asset package
 
-The manifest is [ASSET_REGISTER.csv](ASSET_REGISTER.csv). Every entry is **planned**; authorship and rights remain pending.
+The manifest is [ASSET_REGISTER.csv](ASSET_REGISTER.csv). The original production entries remain **planned**. The appended M0 fixture entries identify actual original source, runtime export, and generator files; their provenance and measured geometry are recorded in [the M0 asset recipe](M0_ASSET_RECIPE.md). In-engine device approval remains a separate gate.
 
 | Package | Concrete first delivery |
 | --- | --- |

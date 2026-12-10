@@ -26,3 +26,7 @@ Then inspect standing clearance under overhead geometry and crouch-touch behavio
 Implemented a read-only, stable-ID selector in `game/src/interaction/m1_target_selector.gd`. The radio now uses the selector for reach, while the existing physics raycast still enforces line-of-sight. It does not mutate the radio repair transaction, save format or story state. Added nine new pure selector assertions.
 
 **Validation pending:** Godot is unavailable in the current execution environment; tests and builds have not run. Execute `godot --headless --path game --script res://tests/test_m1_target_selector.gd` followed by the earlier M0 and M1 tests, then review Windows and Android controls on actual hardware. A full registry of interactions, traversal, production animations and device acceptance remain outstanding.
+
+## M1-03 import and phase smoke assertions
+
+The runtime smoke suite now requires all three GLB street packages to import and verifies ordinary-to-disrupted-to-aftermath transitions, presentation and checkpoint restoration. These assertions have been added but **not executed** in this environment. `M1-03` remains In progress until Godot imports, Blender source regeneration and both physical platform checks pass. No CI has been triggered.

@@ -353,6 +353,13 @@ func _run_smoke() -> void:
 	_check(not blocked_load.get("ok", false) and blocked_load.get("code", "") == "selection_unresolved" and not blocked_save.get("ok", false), "Unresolved session selection blocks load and save until a new selection is committed", failures)
 	_selection_locked = false
 	await InputSmoke.run(self, failures)
+	_check(_world.street_asset_loaded, "M1 street shared, intact and damaged GLB scenes imported", failures)
+	_check(_world.preview_phase() == "ordinary", "M1 fresh checkpoint begins ordinary", failures)
+	_check(_advance_phase(), "M1 ordinary to disrupted transition commits", failures)
+	_check(_state["scene_phase"] == "disrupted" and _world.preview_phase() == "disrupted", "M1 disrupted visual package projected", failures)
+	_check(_advance_phase(), "M1 disrupted to aftermath transition commits", failures)
+	_check(_state["scene_phase"] == "aftermath" and _world.preview_phase() == "aftermath", "M1 aftermath world projection", failures)
+	_check(_load_game(false).get("ok", false) and _state["scene_phase"] == "aftermath", "M1 aftermath checkpoint survives reload", failures)
 	if not _capture_path.is_empty():
 		_check(await _capture_viewport(_capture_path), "Rendered viewport capture written", failures)
 	if failures.is_empty():

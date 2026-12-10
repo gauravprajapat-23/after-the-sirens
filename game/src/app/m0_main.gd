@@ -9,6 +9,7 @@ const WorldScript := preload("res://src/app/m0_world.gd")
 const PlayerScript := preload("res://src/player/m0_player.gd")
 const HudScript := preload("res://src/ui/m0_hud.gd")
 const InputSmoke := preload("res://src/app/m0_input_smoke.gd")
+const InteractionTargets := preload("res://src/interaction/m1_target_selector.gd")
 
 var _state: Dictionary = {}
 var _store: SaveStore
@@ -223,8 +224,11 @@ func _snapshot() -> Dictionary:
 func _radio_in_range() -> bool:
 	if _player == null or _world == null:
 		return false
-	var radio_ground := Vector3(_world.radio_position.x, _player.global_position.y, _world.radio_position.z)
-	if _player.global_position.distance_to(radio_ground) > 1.9:
+	var selected: Dictionary = InteractionTargets.select_nearest(_player.global_position, [{
+		"id": "ch01.neral.shop.radio", "position": _world.radio_position,
+		"range": 1.9, "enabled": true
+	}])
+	if InteractionTargets.target_id(selected) != "ch01.neral.shop.radio":
 		return false
 	var ray := PhysicsRayQueryParameters3D.create(_player.global_position + Vector3.UP * 1.25, _world.radio_position, 1, [_player.get_rid()])
 	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()

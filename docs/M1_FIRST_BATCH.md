@@ -20,3 +20,9 @@ godot --headless --path game --script res://tests/test_m0_integration.gd
 godot --headless --path game -- --smoke-test
 ```
 Then inspect standing clearance under overhead geometry and crouch-touch behavior on a real Android phone. Do not merge until the M0 suites and paired device smoke checks pass. No Actions run, deployment, or main-branch modification was requested or performed.
+
+## ATS-M1-02 continuation — contextual selection (10 December 2026)
+
+Implemented a read-only, stable-ID selector in `game/src/interaction/m1_target_selector.gd`. The radio now uses the selector for reach, while the existing physics raycast still enforces line-of-sight. It does not mutate the radio repair transaction, save format or story state. Added nine new pure selector assertions.
+
+**Validation pending:** Godot is unavailable in the current execution environment; tests and builds have not run. Execute `godot --headless --path game --script res://tests/test_m1_target_selector.gd` followed by the earlier M0 and M1 tests, then review Windows and Android controls on actual hardware. A full registry of interactions, traversal, production animations and device acceptance remain outstanding.

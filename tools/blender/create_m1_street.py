@@ -36,6 +36,26 @@ BASE = [
     ("street_planter",(-5.35,.25,-1.1),(.85,.5,.85),"concrete"),
     ("planter_leaves",(-5.35,.85,-1.1),(.95,.75,.75),"leaf"),
 ]
+# Authored visual kit added for the next Blender rebuild. It deliberately
+# does not change the saved/collision gameplay footprint.
+BASE.extend([
+    ("shop_corner_trim_left",(-4.91,1.8,-4.32),(.12,3.6,.12),"wood"),
+    ("shop_corner_trim_right",(-.65,1.8,-4.32),(.12,3.6,.12),"wood"),
+    ("shop_door_lintel",(-2.55,2.2,-4.29),(1.65,.16,.16),"wood"),
+    ("shop_doorframe_left",(-3.37,1.08,-4.29),(.12,2.16,.13),"wood"),
+    ("shop_doorframe_right",(-1.73,1.08,-4.29),(.12,2.16,.13),"wood"),
+    ("balcony_upper_rail",(-2.6,4.84,-3.52),(4.15,.07,.07),"steel"),
+    ("balcony_lower_rail",(-2.6,4.06,-3.52),(4.15,.07,.07),"steel"),
+    ("rain_gutter",(-2.6,6.42,-4.05),(5.1,.13,.18),"steel"),
+    ("shop_awning_stripe",(-2.6,2.51,-3.95),(3.44,.024,.24),"cream"),
+    ("apartment_pilaster_left",(.41,3.1,-4.25),(.15,6.15,.12),"cream"),
+    ("apartment_pilaster_right",(4.09,3.1,-4.25),(.15,6.15,.12),"cream"),
+    ("upper_shop_wall_crack_guide",(-4.1,5.7,-4.32),(.07,.75,.03),"dust"),
+    ("window_sill_shop",(-2.6,4.63,-4.2),(1.25,.13,.30),"concrete"),
+    ("shop_entry_step",(-2.55,.08,-3.72),(1.7,.16,.45),"concrete"),
+])
+for i in range(5):
+    BASE.append((f"balcony_spindle_{i}",(-4.4+i*.90,4.46,-3.52),(.06,.74,.06),"steel"))
 for number in range(6):
     BASE.append((f"shop_shutter_groove_{number}",(-.95,.55+number*.31,-4.32),(1.15,.025,.07),"steel"))
 for number in range(4):
@@ -55,6 +75,8 @@ DAMAGED = [
     ("rubble_fragment_b",(4.73,.13,-2.4),(.42,.26,.34),"dust"),
     ("dusty_curb",(4.65,.13,-2.25),(2.5,.26,.26),"dust"),
     ("scorched_shop_panel",(-2.6,3.16,-4.25),(.65,.30,.05),"dark"),
+    ("dislodged_balcony_rail",(-1.4,3.85,-3.78),(1.45,.09,.09),"steel"),
+    ("cracked_plaster_patch",(-3.9,5.12,-4.32),(.31,.85,.045),"dust"),
 ]
 
 def make_material(name, rgb):
@@ -74,10 +96,35 @@ def add_box(collection, item, materials):
     obj.dimensions = dimensions
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     obj.data.materials.append(materials[material])
+    # Small edge highlights make modular street pieces read as physical objects
+    # rather than harsh cuboids. Keep low-end mobile geometry bounded.
+    if min(dimensions) >= 0.08:
+        bevel = obj.modifiers.new("M1_subtle_worn_edge", "BEVEL")
+        bevel.width = min(0.055, min(dimensions) * 0.17)
+        bevel.segments = 2
+        bevel.affect = "EDGES"
+        normal = obj.modifiers.new("M1_weighted_normals", "WEIGHTED_NORMAL")
+        normal.keep_sharp = True
     for parent in list(obj.users_collection):
         parent.objects.unlink(obj)
     collection.objects.link(obj)
     return obj
+
+def add_rubble_chunk(collection, name, position, dimensions, material):
+    # Organic-looking fallen masonry; distinct from the authored gameplay
+    # collider, which intentionally retains a conservative AABB.
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=1.0, location=position)
+    obj = bpy.context.object
+    obj.name = name
+    obj.scale = tuple(d / 2 for d in dimensions)
+    obj.rotation_euler = (0.18, 0.34, -0.23)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    for parent in list(obj.users_collection):
+        parent.objects.unlink(obj)
+    collection.objects.link(obj)
+    obj.data.materials.append(material)
+    return obj
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -99,7 +146,11 @@ def main():
         bpy.context.scene.collection.children.link(collection)
         packages[suffix] = collection
         for part in parts:
-            add_box(collection,part,mats)
+            if suffix == "damaged" and part[0].startswith("rubble_"):
+                add_rubble_chunk(collection, part[0], part[1], part[2], mats[part[3]])
+            else:
+                add_box(collection, part, mats)
+    # Save the editable master with named variant collections and modifiers.
     bpy.ops.wm.save_as_mainfile(filepath=str(editable / "m1_neral_street.blend"))
     for suffix, collection in packages.items():
         bpy.ops.object.select_all(action="DESELECT")

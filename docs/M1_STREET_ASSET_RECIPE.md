@@ -32,3 +32,7 @@ Run `res://tests/test_m1_route_graph.gd` and `--smoke-test` in the engine. The r
 ## Restore safety for changed geometry
 
 The M1 route graph now owns the same measured primary rubble footprint as the visible GLB and collision body. Before a loaded player is positioned, and before committing a phase transition, the session checks whether their saved position overlaps the new obstruction and requests a safe authored waypoint. This avoids relying solely on the timing of deferred physics collision changes. The scene still validates ground support and clearance before moving the character. This is a prototype safety layer; compound obstacles and detailed NavMesh validation are pending.
+
+## Blender authoring refinement (source changes only)
+
+The editable Blender recipe now defines additional shop door framing, facade trims, apartment pilasters, roof drainage, balcony spindles, shutter details, step details, bounded two-segment bevels and more natural icosphere-style fallen masonry. A Blender run would produce a master with independent shared/intact/damaged collections. **These additions are not yet present in the checked-in runtime GLBs**; they must be rebuilt from the source on a machine with Blender, imported in Godot, and compared against collision before acceptance. The conservative primary debris collision box remains intentionally distinct from irregular fragment display geometry. Do not claim the environment is photorealistic; this is a detailed modular low-poly prototype.

@@ -4,6 +4,7 @@ extends Control
 signal movement_changed(value: Vector2)
 signal look_dragged(value: Vector2)
 signal running_changed(value: bool)
+signal crouching_changed(value: bool)
 signal interaction_requested
 
 var active: bool = true
@@ -16,6 +17,8 @@ var _interact_pointer: int = -1
 var _origin := Vector2.ZERO
 var _movement := Vector2.ZERO
 var _running: bool = false
+var _crouching: bool = false
+var _crouch_pointer: int = -1
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -37,9 +40,12 @@ func clear_held_input() -> void:
 	_move_pointer = -1
 	_look_pointer = -1
 	_run_pointer = -1
+	_crouch_pointer = -1
 	_interact_pointer = -1
 	_movement = Vector2.ZERO
 	_running = false
+	_crouching = false
+	crouching_changed.emit(false)
 	movement_changed.emit(Vector2.ZERO)
 	running_changed.emit(false)
 	queue_redraw()
@@ -65,7 +71,11 @@ func _input(event: InputEvent) -> void:
 
 func _handle_touch(event: InputEventScreenTouch) -> void:
 	if event.pressed and not event.canceled:
-		if _interact_rect().has_point(event.position) and _interact_pointer < 0:
+		if _crouch_rect().has_point(event.position) and _crouch_pointer < 0:
+			_crouch_pointer = event.index
+			_crouching = true
+			crouching_changed.emit(true)
+		elif _interact_rect().has_point(event.position) and _interact_pointer < 0:
 			_interact_pointer = event.index
 		elif _run_rect().has_point(event.position) and _run_pointer < 0:
 			_run_pointer = event.index
@@ -91,6 +101,10 @@ func _handle_touch(event: InputEventScreenTouch) -> void:
 			_run_pointer = -1
 			_running = false
 			running_changed.emit(false)
+		elif event.index == _crouch_pointer:
+			_crouch_pointer = -1
+			_crouching = false
+			crouching_changed.emit(false)
 		elif event.index == _interact_pointer:
 			_interact_pointer = -1
 			if not event.canceled and interaction_available and _interact_rect().has_point(event.position):
@@ -109,6 +123,7 @@ func _draw() -> void:
 	draw_circle(base + _movement * 44.0, 25.0, Color(0.94, 0.92, 0.84, 0.75))
 	_text("MOVE", base + Vector2(-22.0, 91.0), 14, Color("213b3a"))
 	_button(_run_rect(), "RUN", _running, true)
+	_button(_crouch_rect(), "CROUCH", _crouching, true)
 	var interaction_text := "REPAIRED" if interaction_finished else "INTERACT"
 	_button(_interact_rect(), interaction_text, _interact_pointer >= 0, interaction_available)
 	_text("DRAG TO LOOK", Vector2(size.x - 244.0, size.y - 144.0), 14, Color("213b3a"))
@@ -132,6 +147,9 @@ func _text(value: String, at: Vector2, size_value: int, color: Color) -> void:
 
 func _run_rect() -> Rect2:
 	return Rect2(size.x - 328.0, size.y - 100.0, 120.0, 56.0)
+
+func _crouch_rect() -> Rect2:
+	return Rect2(size.x - 328.0, size.y - 165.0, 120.0, 56.0)
 
 func _interact_rect() -> Rect2:
 	return Rect2(size.x - 188.0, size.y - 116.0, 164.0, 72.0)

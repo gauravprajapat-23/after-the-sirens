@@ -11,6 +11,7 @@ signal exit_without_saving_requested
 signal movement_changed(value: Vector2)
 signal look_dragged(value: Vector2)
 signal running_changed(value: bool)
+signal crouching_changed(value: bool)
 
 const TouchScript := preload("res://src/ui/m0_touch_controls.gd")
 
@@ -47,6 +48,7 @@ func _ready() -> void:
 	_touch.movement_changed.connect(func(value: Vector2) -> void: movement_changed.emit(value))
 	_touch.look_dragged.connect(func(value: Vector2) -> void: look_dragged.emit(value))
 	_touch.running_changed.connect(func(value: bool) -> void: running_changed.emit(value))
+	_touch.crouching_changed.connect(func(value: bool) -> void: crouching_changed.emit(value))
 	_touch.interaction_requested.connect(func() -> void: interact_requested.emit())
 	_root.resized.connect(_layout)
 	_layout()
@@ -80,7 +82,7 @@ func set_paused(value: bool) -> void:
 func set_touch_enabled(value: bool) -> void:
 	_touch_enabled = value
 	_touch.visible = value
-	_footer.text = "Playable scale proxy · shared Windows / Android scene" if value else "WASD move  ·  Shift run  ·  Right-drag / arrows look  ·  E repair  ·  F5 save  ·  F9 load  ·  Esc pause"
+	_footer.text = "Playable scale proxy · shared Windows / Android scene" if value else "WASD move  ·  Shift run  ·  C crouch  ·  Right-drag / arrows look  ·  E repair  ·  F5 save  ·  F9 load  ·  Esc pause"
 	_layout()
 
 func clear_held_input() -> void:

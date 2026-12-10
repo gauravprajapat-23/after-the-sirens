@@ -1,15 +1,18 @@
 extends CharacterBody3D
 ## A 1.75 m playable scale proxy, not a finished Ayan character asset.
 
+const Motion := preload("res://src/player/m1_locomotion.gd")
 const HEIGHT := 1.75
 const RADIUS := 0.28
-const WALK_SPEED := 2.6
-const RUN_SPEED := 4.5
-const ACCELERATION := 12.0
+const WALK_SPEED := Motion.WALK_SPEED
+const RUN_SPEED := Motion.RUN_SPEED
 const LOOK_SENSITIVITY := 0.003
 
 var _touch_move := Vector2.ZERO
 var _touch_run: bool = false
+var _touch_crouch: bool = false
+var _crouched: bool = false
+var _body_collider: CollisionShape3D
 var _mouse_look: bool = false
 var _wait_for_neutral: bool = false
 var _yaw: float = 0.0
@@ -34,6 +37,7 @@ func _ready() -> void:
 	capsule.height = HEIGHT
 	var collider := CollisionShape3D.new()
 	collider.shape = capsule
+	_body_collider = collider
 	collider.position.y = HEIGHT * 0.5
 	add_child(collider)
 	_build_scale_proxy()
@@ -50,11 +54,11 @@ func _physics_process(delta: float) -> void:
 	if _touch_move.length() > move_input.length():
 		move_input = _touch_move
 	apply_look(look_input * delta * 480.0)
-	var direction := Basis(Vector3.UP, _yaw) * Vector3(move_input.x, 0.0, move_input.y)
-	var running := _touch_run or Input.is_action_pressed("m0_run")
-	var speed := RUN_SPEED if running else WALK_SPEED
-	velocity.x = move_toward(velocity.x, direction.x * speed, ACCELERATION * delta)
-	velocity.z = move_toward(velocity.z, direction.z * speed, ACCELERATION * delta)
+	var direction: Vector3 = Motion.planar_direction(move_input, _yaw)
+	var crouch_requested := _touch_crouch or Input.is_action_pressed("m0_crouch")
+	_set_crouched(crouch_requested)
+	var running := (_touch_run or Input.is_action_pressed("m0_run")) and not _crouched
+	velocity = Motion.approach_velocity(velocity, direction, running, _crouched, delta)
 	if is_on_floor():
 		velocity.y = -0.1
 	else:
@@ -77,6 +81,38 @@ func set_touch_movement(value: Vector2) -> void:
 func set_touch_running(value: bool) -> void:
 	_touch_run = value
 
+func set_touch_crouching(value: bool) -> void:
+	_touch_crouch = value
+
+func is_crouched() -> bool:
+	return _crouched
+
+func _set_crouched(value: bool) -> void:
+	if value == _crouched or _body_collider == null:
+		return
+	if not value and not _can_stand():
+		return
+	_crouched = value
+	var height_value: float = Motion.CROUCH_HEIGHT if value else HEIGHT
+	var capsule := _body_collider.shape as CapsuleShape3D
+	capsule.height = height_value
+	_body_collider.position.y = height_value * 0.5
+	if _visual != null:
+		_visual.scale.y = height_value / HEIGHT
+	if _camera_pivot != null:
+		_camera_pivot.position.y = 0.92 if value else 1.35
+
+func _can_stand() -> bool:
+	var standing_shape := CapsuleShape3D.new()
+	standing_shape.radius = RADIUS
+	standing_shape.height = HEIGHT
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = standing_shape
+	query.transform = Transform3D(global_transform.basis, global_position + Vector3.UP * HEIGHT * 0.5)
+	query.collision_mask = collision_mask
+	query.exclude = [get_rid()]
+	return get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
+
 func apply_look(delta_pixels: Vector2) -> void:
 	_yaw -= delta_pixels.x * LOOK_SENSITIVITY
 	_pitch = clampf(_pitch - delta_pixels.y * LOOK_SENSITIVITY, -0.88, 0.25)
@@ -86,6 +122,7 @@ func apply_look(delta_pixels: Vector2) -> void:
 func clear_held_input() -> void:
 	_touch_move = Vector2.ZERO
 	_touch_run = false
+	_touch_crouch = false
 	_mouse_look = false
 	_wait_for_neutral = true
 	velocity = Vector3.ZERO
@@ -172,7 +209,7 @@ func _arm(x_value: float, sleeve: StandardMaterial3D, skin: StandardMaterial3D) 
 func _animate_proxy(direction: Vector3, running: bool, delta: float) -> void:
 	var speed := Vector2(velocity.x, velocity.z).length()
 	var weight := clampf(speed / WALK_SPEED, 0.0, 1.0)
-	_walk_phase += delta * (11.0 if running else 7.0) * weight
+	_walk_phase += delta * (11.0 if running else (4.0 if _crouched else 7.0)) * weight
 	if direction.length_squared() > 0.01:
 		var facing := atan2(-direction.x, -direction.z)
 		_visual.rotation.y = lerp_angle(_visual.rotation.y, facing, minf(12.0 * delta, 1.0))

@@ -125,6 +125,7 @@ func _connect_interface() -> void:
 	_hud.movement_changed.connect(_player.set_touch_movement)
 	_hud.look_dragged.connect(_player.apply_look)
 	_hud.running_changed.connect(_player.set_touch_running)
+	_hud.crouching_changed.connect(_player.set_touch_crouching)
 
 func _try_repair() -> bool:
 	if get_tree().paused or not _radio_in_range():

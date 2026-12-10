@@ -95,6 +95,13 @@ func _physics_process(delta: float) -> void:
 	if _mode == Policy.WAIT or NavigationServer3D.map_get_iteration_id(get_world_3d().navigation_map) == 0:
 		velocity = Vector3.ZERO
 		return
+	# In ordinary streets a companion can infer the chosen east corridor
+	# from the leader's location; a later destruction phase revokes it.
+	if _phase == "ordinary":
+		if _leader.global_position.x > 3.5:
+			_route = Graph.EAST_ROUTE
+		elif _leader.global_position.x < 1.0:
+			_route = Graph.SAFE_ROUTE
 	_target_elapsed += delta
 	if _target_elapsed >= 0.45:
 		_target_elapsed = 0.0

@@ -143,7 +143,7 @@ func _draw() -> void:
 	_button(_run_rect(), "RUN", _running, true)
 	_button(_crouch_rect(), "CROUCH", _crouching, true)
 	_button(_hop_rect(), "HOP", _hop_pointer >= 0, true)
-	_button(_companion_rect(), "WAIT/FOLLOW", _companion_pointer >= 0, true)
+	_button(_companion_rect(), "COMPANION", _companion_pointer >= 0, true)
 	var interaction_text := "REPAIRED" if interaction_finished else "INTERACT"
 	_button(_interact_rect(), interaction_text, _interact_pointer >= 0, interaction_available)
 	_text("DRAG TO LOOK", Vector2(size.x - 244.0, size.y - 144.0), 14, Color("213b3a"))

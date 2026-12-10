@@ -375,6 +375,8 @@ func _run_smoke() -> void:
 	_selection_locked = false
 	await InputSmoke.run(self, failures)
 	_check(_world.street_asset_loaded, "M1 street shared, intact and damaged GLB scenes imported", failures)
+	_check(_world.navigation_ready(), "M1 phase-specific navigation region is initialized", failures)
+	_check(_companion != null and _companion.mode() == "follow", "M1 companion starts following with navigation agent", failures)
 	var rubble: StaticBody3D = _world.get_node_or_null("M1_PhasePreview_NotProductionArt/DamagedDebris") as StaticBody3D
 	_check(rubble != null and rubble.position.distance_to(Vector3(5.25, 0.325, -3.12)) < 0.01, "M1 damaged blocker center matches authored rubble", failures)
 	if rubble != null:
@@ -383,13 +385,19 @@ func _run_smoke() -> void:
 
 	_check(_world.preview_phase() == "ordinary", "M1 fresh checkpoint begins ordinary", failures)
 	_check(_world.route_is_open("courtyard_east_passage"), "M1 ordinary east route available", failures)
+	_check(_companion.set_route_choice("courtyard_east_passage"), "M1 companion can select ordinary east route", failures)
 	_check(_advance_phase(), "M1 ordinary to disrupted transition commits", failures)
 	_check(_state["scene_phase"] == "disrupted" and _world.preview_phase() == "disrupted", "M1 disrupted visual package projected", failures)
 	_check(not _world.route_is_open("courtyard_east_passage") and _world.route_is_open("courtyard_west_shelter"), "M1 damaged route graph closes east but preserves west", failures)
+	_check(_companion.route_id() == "courtyard_west_shelter" and _companion.mode() == "regroup", "M1 companion reroutes rather than crosses debris", failures)
 	_check(_advance_phase(), "M1 disrupted to aftermath transition commits", failures)
 	_check(_state["scene_phase"] == "aftermath" and _world.preview_phase() == "aftermath", "M1 aftermath world projection", failures)
 	_check(_load_game(false).get("ok", false) and _state["scene_phase"] == "aftermath", "M1 aftermath checkpoint survives reload", failures)
 	_check(not _world.route_is_open("courtyard_east_passage") and _world.route_points("courtyard_east_passage").is_empty(), "M1 restored aftermath has no blocked route points", failures)
+	_companion.set_waiting(true)
+	_check(_companion.mode() == "wait", "M1 companion wait order stops following", failures)
+	_companion.set_waiting(false)
+	_check(_companion.mode() == "follow", "M1 companion follow order restores movement intent", failures)
 	if not _capture_path.is_empty():
 		_check(await _capture_viewport(_capture_path), "Rendered viewport capture written", failures)
 	if failures.is_empty():

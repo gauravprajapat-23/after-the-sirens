@@ -92,6 +92,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_save_game()
 	elif event.is_action_pressed("m0_load"):
 		_load_game()
+	elif event.is_action_pressed("m1_hop") and not get_tree().paused:
+		_player.request_hop()
 	elif event.is_action_pressed("m0_interact") and not get_tree().paused:
 		_try_repair()
 	else:
@@ -127,6 +129,7 @@ func _connect_interface() -> void:
 	_hud.look_dragged.connect(_player.apply_look)
 	_hud.running_changed.connect(_player.set_touch_running)
 	_hud.crouching_changed.connect(_player.set_touch_crouching)
+	_hud.hop_requested.connect(_player.request_hop)
 
 func _try_repair() -> bool:
 	if get_tree().paused or not _radio_in_range():

@@ -8,6 +8,7 @@ static func install() -> void:
 	_key("m0_back", KEY_S)
 	_key("m0_run", KEY_SHIFT)
 	_key("m0_crouch", KEY_C)
+	_key("m1_hop", KEY_SPACE)
 	_key("m0_look_left", KEY_LEFT)
 	_key("m0_look_right", KEY_RIGHT)
 	_key("m0_look_up", KEY_UP)
@@ -27,11 +28,12 @@ static func install() -> void:
 	_button("m0_interact", JOY_BUTTON_A)
 	_button("m0_run", JOY_BUTTON_LEFT_SHOULDER)
 	_button("m0_crouch", JOY_BUTTON_B)
+	_button("m1_hop", JOY_BUTTON_Y)
 	_button("m0_pause", JOY_BUTTON_START)
 
 static func clear_held_actions() -> void:
 	for action: StringName in InputMap.get_actions():
-		if String(action).begins_with("m0_"):
+		if String(action).begins_with("m0_") or String(action).begins_with("m1_"):
 			Input.action_release(action)
 
 static func _ensure(action: String) -> void:

@@ -6,6 +6,7 @@ var failed: int = 0
 
 func _initialize() -> void:
 	_check(is_equal_approx(Motion.speed_for(false, false), 2.6), "civilian walk")
+	_check(Motion.HOP_SPEED > 0.0 and Motion.HOP_SPEED < 4.5, "small civilian obstacle hop only")
 	_check(is_equal_approx(Motion.speed_for(true, false), 4.5), "limited sprint")
 	_check(is_equal_approx(Motion.speed_for(true, true), 1.35), "crouch always overrides sprint")
 	_check(Motion.planar_direction(Vector2(0, -1), 0).is_equal_approx(Vector3(0, 0, -1)), "camera-relative forward")

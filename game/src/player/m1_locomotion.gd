@@ -3,6 +3,7 @@ extends RefCounted
 const WALK_SPEED: float = 2.6
 const RUN_SPEED: float = 4.5
 const CROUCH_SPEED: float = 1.35
+const HOP_SPEED: float = 3.35 # ~0.57 m maximum rise at standard 9.8 m/s² gravity
 const ACCELERATION: float = 12.0
 const CROUCH_HEIGHT: float = 1.15
 const STANDING_HEIGHT: float = 1.75

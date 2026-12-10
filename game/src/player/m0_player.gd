@@ -11,6 +11,7 @@ const LOOK_SENSITIVITY := 0.003
 var _touch_move := Vector2.ZERO
 var _touch_run: bool = false
 var _touch_crouch: bool = false
+var _hop_queued: bool = false
 var _crouched: bool = false
 var _body_collider: CollisionShape3D
 var _mouse_look: bool = false
@@ -60,9 +61,10 @@ func _physics_process(delta: float) -> void:
 	var running := (_touch_run or Input.is_action_pressed("m0_run")) and not _crouched
 	velocity = Motion.approach_velocity(velocity, direction, running, _crouched, delta)
 	if is_on_floor():
-		velocity.y = -0.1
+		velocity.y = Motion.HOP_SPEED if _hop_queued and not _crouched else -0.1
 	else:
 		velocity.y -= 9.8 * delta
+	_hop_queued = false
 	move_and_slide()
 	_animate_proxy(direction, running, delta)
 
@@ -80,6 +82,9 @@ func set_touch_movement(value: Vector2) -> void:
 
 func set_touch_running(value: bool) -> void:
 	_touch_run = value
+
+func request_hop() -> void:
+	_hop_queued = true
 
 func set_touch_crouching(value: bool) -> void:
 	_touch_crouch = value
@@ -123,6 +128,7 @@ func clear_held_input() -> void:
 	_touch_move = Vector2.ZERO
 	_touch_run = false
 	_touch_crouch = false
+	_hop_queued = false
 	_mouse_look = false
 	_wait_for_neutral = true
 	velocity = Vector3.ZERO

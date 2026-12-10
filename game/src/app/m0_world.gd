@@ -3,6 +3,7 @@ extends Node3D
 
 const MODEL_PATH := "res://assets/models/m0_scale_courtyard.glb"
 const MANIFEST_PATH := "res://assets/models/m0_scale_courtyard.metadata.json"
+const PhaseRules := preload("res://src/world/m1_phase_manifest.gd")
 
 var imported_art: bool = false
 var collision_manifest_loaded: bool = false
@@ -10,6 +11,8 @@ var radio_position := Vector3(0.0, 1.12, -3.0)
 var walkable_bounds := Rect2(-6.7, -6.7, 13.4, 13.4)
 var _radio_label: Label3D
 var _radio_light: OmniLight3D
+var _phase_preview: Node3D
+var _current_phase: String = "ordinary"
 
 func _ready() -> void:
 	_build_lighting()
@@ -33,6 +36,63 @@ func _ready() -> void:
 	_box_collider("ValidationLimitNorth", Vector3(0.0, 1.5, -7.15), Vector3(14.5, 3.0, 0.2), 4)
 	_box_collider("ValidationLimitSouth", Vector3(0.0, 1.5, 7.15), Vector3(14.5, 3.0, 0.2), 4)
 	_build_radio_marker()
+	_build_phase_preview()
+	set_preview_phase("ordinary")
+
+func set_preview_phase(phase: String) -> bool:
+	if not PhaseRules.valid(phase) or _phase_preview == null:
+		return false
+	_current_phase = phase
+	var blocked: bool = not PhaseRules.transit_allowed(phase, "courtyard_east_passage")
+	for item: Node in _phase_preview.get_children():
+		if item.name == "DamagedDebris":
+			item.visible = blocked
+			var collider: CollisionShape3D = item.get_node_or_null("CollisionShape3D") as CollisionShape3D
+			if collider != null:
+				collider.set_deferred("disabled", not blocked)
+		elif item.name == "IntactSign":
+			item.visible = not blocked
+		elif item.name == "DamagedSign":
+			item.visible = blocked
+	return true
+
+func preview_phase() -> String:
+	return _current_phase
+
+func _build_phase_preview() -> void:
+	# Procedural validation fixtures only. Blender production geometry is not yet authored.
+	_phase_preview = Node3D.new()
+	_phase_preview.name = "M1_PhasePreview_NotProductionArt"
+	add_child(_phase_preview)
+	for variant: String in ["IntactSign", "DamagedSign"]:
+		var mesh_instance := MeshInstance3D.new()
+		mesh_instance.name = variant
+		var mesh := BoxMesh.new()
+		mesh.size = Vector3(1.4, 0.25, 0.12)
+		mesh_instance.mesh = mesh
+		mesh_instance.position = Vector3(3.0, 2.3, -4.2)
+		var material := StandardMaterial3D.new()
+		material.albedo_color = Color("498e7e") if variant == "IntactSign" else Color("76514a")
+		mesh_instance.material_override = material
+		_phase_preview.add_child(mesh_instance)
+	var debris := StaticBody3D.new()
+	debris.name = "DamagedDebris"
+	debris.collision_layer = 1
+	debris.position = Vector3(5.3, 0.24, -4.1)
+	var box := BoxShape3D.new()
+	box.size = Vector3(1.2, 0.48, 0.65)
+	var shape := CollisionShape3D.new()
+	shape.shape = box
+	debris.add_child(shape)
+	var visual := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = box.size
+	visual.mesh = mesh
+	var rubble := StandardMaterial3D.new()
+	rubble.albedo_color = Color("85776b")
+	visual.material_override = rubble
+	debris.add_child(visual)
+	_phase_preview.add_child(debris)
 
 func set_radio_repaired(repaired: bool) -> void:
 	if _radio_label == null:

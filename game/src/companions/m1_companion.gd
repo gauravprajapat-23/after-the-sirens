@@ -1,0 +1,125 @@
+extends CharacterBody3D
+## ATS-M1-06 temporary civilian proxy; never commits story or inventory changes.
+const Policy := preload("res://src/companions/m1_companion_policy.gd")
+const Graph := preload("res://src/world/m1_route_graph.gd")
+const SPEED := 2.15
+const STOP_DISTANCE := 1.75
+var _leader: CharacterBody3D
+var _world: Node3D
+var _agent: NavigationAgent3D
+var _mode: String = Policy.FOLLOW
+var _phase: String = "ordinary"
+var _route: String = Graph.SAFE_ROUTE
+var _destination: Vector3 = Vector3.ZERO
+var _target_elapsed: float = 0.0
+
+func configure(leader: CharacterBody3D, scene_world: Node3D) -> void:
+	_leader = leader
+	_world = scene_world
+
+func _ready() -> void:
+	name = "TemporaryCompanion_Proxy"
+	collision_layer = 2
+	collision_mask = 1
+	floor_snap_length = 0.3
+	var shape := CapsuleShape3D.new()
+	shape.radius = 0.26
+	shape.height = 1.66
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	collider.position.y = 0.83
+	add_child(collider)
+	var mesh := CapsuleMesh.new()
+	mesh.radius = 0.26
+	mesh.height = 1.66
+	var visual := MeshInstance3D.new()
+	visual.name = "TemporaryCompanionVisual_NotFinalArt"
+	visual.mesh = mesh
+	visual.position.y = 0.83
+	var cloth := StandardMaterial3D.new()
+	cloth.albedo_color = Color("957c62")
+	visual.material_override = cloth
+	add_child(visual)
+	var label := Label3D.new()
+	label.text = "CIVILIAN - TEST COMPANION"
+	label.position.y = 2.05
+	label.font_size = 26
+	label.pixel_size = 0.0028
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	add_child(label)
+	_agent = NavigationAgent3D.new()
+	_agent.name = "CompanionNavigator"
+	_agent.navigation_layers = 1
+	_agent.path_desired_distance = 0.6
+	_agent.target_desired_distance = 1.3
+	_agent.avoidance_enabled = false
+	add_child(_agent)
+
+func mode() -> String:
+	return _mode
+
+func route_id() -> String:
+	return _route
+
+func set_waiting(waiting: bool) -> void:
+	_mode = Policy.WAIT if waiting else Policy.FOLLOW
+	velocity = Vector3.ZERO
+
+func toggle_waiting() -> String:
+	set_waiting(_mode != Policy.WAIT)
+	return _mode
+
+func on_world_phase(phase: String) -> void:
+	_phase = phase
+	var selected: String = Policy.route_for_phase(phase, _route)
+	if selected.is_empty():
+		_mode = Policy.WAIT
+		velocity = Vector3.ZERO
+		return
+	if selected != _route:
+		_route = selected
+		_mode = Policy.REGROUP
+		_target_elapsed = 1.0
+
+func set_route_choice(route: String) -> bool:
+	if not Graph.can_use(_phase, route):
+		return false
+	_route = route
+	if _mode == Policy.REGROUP:
+		_mode = Policy.FOLLOW
+	return true
+
+func _physics_process(delta: float) -> void:
+	if _leader == null or _world == null or _agent == null:
+		return
+	if _mode == Policy.WAIT or NavigationServer3D.map_get_iteration_id(get_world_3d().navigation_map) == 0:
+		velocity = Vector3.ZERO
+		return
+	_target_elapsed += delta
+	if _target_elapsed >= 0.45:
+		_target_elapsed = 0.0
+		_destination = Policy.target_for_player(_leader.global_position, _phase)
+		_agent.target_position = _destination
+	var destination: Vector3 = _destination
+	if global_position.distance_to(destination) <= STOP_DISTANCE:
+		if _mode == Policy.REGROUP:
+			_mode = Policy.FOLLOW
+		velocity.x = move_toward(velocity.x, 0.0, delta * 8.0)
+		velocity.z = move_toward(velocity.z, 0.0, delta * 8.0)
+	elif not _agent.is_navigation_finished():
+		var next_point: Vector3 = _agent.get_next_path_position()
+		var vector: Vector3 = next_point - global_position
+		vector.y = 0.0
+		if vector.length_squared() > 0.01:
+			var heading: Vector3 = vector.normalized() * SPEED
+			velocity.x = move_toward(velocity.x, heading.x, delta * 8.0)
+			velocity.z = move_toward(velocity.z, heading.z, delta * 8.0)
+	else:
+		# No route: stop. Do not teleport across destroyed geometry.
+		velocity.x = move_toward(velocity.x, 0.0, delta * 8.0)
+		velocity.z = move_toward(velocity.z, 0.0, delta * 8.0)
+	if is_on_floor():
+		velocity.y = -0.1
+	else:
+		velocity.y -= 9.8 * delta
+	move_and_slide()

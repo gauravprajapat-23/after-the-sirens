@@ -9,6 +9,7 @@ static func install() -> void:
 	_key("m0_run", KEY_SHIFT)
 	_key("m0_crouch", KEY_C)
 	_key("m1_hop", KEY_SPACE)
+	_key("m1_companion", KEY_G)
 	_key("m0_look_left", KEY_LEFT)
 	_key("m0_look_right", KEY_RIGHT)
 	_key("m0_look_up", KEY_UP)
@@ -30,6 +31,7 @@ static func install() -> void:
 	_button("m0_run", JOY_BUTTON_LEFT_SHOULDER)
 	_button("m0_crouch", JOY_BUTTON_B)
 	_button("m1_hop", JOY_BUTTON_Y)
+	_button("m1_companion", JOY_BUTTON_X)
 	_button("m0_pause", JOY_BUTTON_START)
 
 static func clear_held_actions() -> void:

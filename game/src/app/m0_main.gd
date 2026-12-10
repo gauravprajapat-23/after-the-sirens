@@ -7,6 +7,7 @@ const InputSetup := preload("res://src/app/m0_input_map.gd")
 const Sessions := preload("res://src/app/m0_session.gd")
 const WorldScript := preload("res://src/app/m0_world.gd")
 const PlayerScript := preload("res://src/player/m0_player.gd")
+const CompanionScript := preload("res://src/companions/m1_companion.gd")
 const HudScript := preload("res://src/ui/m0_hud.gd")
 const InputSmoke := preload("res://src/app/m0_input_smoke.gd")
 const InteractionTargets := preload("res://src/interaction/m1_target_selector.gd")
@@ -15,6 +16,7 @@ var _state: Dictionary = {}
 var _store: SaveStore
 var _world: WorldScript
 var _player: PlayerScript
+var _companion: CompanionScript
 var _hud: HudScript
 var _session_directory: String
 var _session_read_only: bool = false
@@ -41,6 +43,10 @@ func _ready() -> void:
 	_player = PlayerScript.new()
 	add_child(_player)
 	_player.place_at(_position_from_state(_state))
+	_companion = CompanionScript.new()
+	_companion.position = Vector3(-1.1, 0.05, 3.7)
+	_companion.configure(_player, _world)
+	add_child(_companion)
 	_hud = HudScript.new()
 	add_child(_hud)
 	Input.joy_connection_changed.connect(_on_controller_connection)
@@ -94,6 +100,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_advance_phase()
 	elif event.is_action_pressed("m0_load"):
 		_load_game()
+	elif event.is_action_pressed("m1_companion") and not get_tree().paused:
+		_toggle_companion()
 	elif event.is_action_pressed("m1_hop") and not get_tree().paused:
 		_player.request_hop()
 	elif event.is_action_pressed("m0_interact") and not get_tree().paused:
@@ -132,6 +140,7 @@ func _connect_interface() -> void:
 	_hud.running_changed.connect(_player.set_touch_running)
 	_hud.crouching_changed.connect(_player.set_touch_crouching)
 	_hud.hop_requested.connect(_player.request_hop)
+	_hud.companion_requested.connect(_toggle_companion)
 
 func _try_repair() -> bool:
 	if get_tree().paused or not _radio_in_range():
@@ -245,6 +254,12 @@ func _advance_phase() -> bool:
 	_hud.set_status("Neighborhood phase: %s. Saved: %s" % [str(_state["scene_phase"]), str(saved.get("ok", false))], not saved.get("ok", false))
 	return true
 
+func _toggle_companion() -> void:
+	if _companion == null or get_tree().paused:
+		return
+	var next_mode: String = _companion.toggle_waiting()
+	_hud.set_status("Civilian companion: %s (prototype; not part of campaign save yet)." % next_mode)
+
 func _snapshot() -> Dictionary:
 	var snapshot := _state.duplicate(true)
 	var at := _player.global_position
@@ -291,6 +306,8 @@ func _safe_restore_position(requested: Vector3) -> Vector3:
 
 func _update_presentation() -> void:
 	_world.set_preview_phase(str(_state["scene_phase"]))
+	if _companion != null:
+		_companion.on_world_phase(str(_state["scene_phase"]))
 	_world.set_radio_repaired(bool(_state["radio_repaired"]))
 	_hud.set_objective(bool(_state["radio_repaired"]))
 

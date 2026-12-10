@@ -27,6 +27,12 @@ static func run(app: Node, failures: Array[String]) -> void:
 	_touch(0, move_at, false)
 	_touch(1, Vector2(size_value.x - 335.0, 360.0), false)
 	_touch(2, Vector2(size_value.x - 268.0, size_value.y - 72.0), false)
+	# M1: verify native crouch is independent and clears on release.
+	var crouch_at := Vector2(size_value.x - 268.0, size_value.y - 137.0)
+	_touch(5, crouch_at, true)
+	app.call("_check", bool(player.get("_touch_crouch")), "Native touch crouch reaches the player controller", failures)
+	_touch(5, crouch_at, false)
+	app.call("_check", not bool(player.get("_touch_crouch")), "Native touch crouch releases independently", failures)
 	var store: RefCounted = app.get("_store")
 	var before: Dictionary = store.call("load_state")
 	var buttons: Array = hud.get("_buttons")

@@ -358,6 +358,12 @@ func _run_smoke() -> void:
 	_selection_locked = false
 	await InputSmoke.run(self, failures)
 	_check(_world.street_asset_loaded, "M1 street shared, intact and damaged GLB scenes imported", failures)
+	var rubble: StaticBody3D = _world.get_node_or_null("M1_PhasePreview_NotProductionArt/DamagedDebris") as StaticBody3D
+	_check(rubble != null and rubble.position.distance_to(Vector3(5.25, 0.325, -3.12)) < 0.01, "M1 damaged blocker center matches authored rubble", failures)
+	if rubble != null:
+		var shape: CollisionShape3D = rubble.get_node_or_null("CollisionShape3D") as CollisionShape3D
+		_check(shape != null and shape.shape is BoxShape3D and (shape.shape as BoxShape3D).size.distance_to(Vector3(1.55, 0.65, 0.75)) < 0.01, "M1 damaged blocker dimensions match rubble asset", failures)
+
 	_check(_world.preview_phase() == "ordinary", "M1 fresh checkpoint begins ordinary", failures)
 	_check(_world.route_is_open("courtyard_east_passage"), "M1 ordinary east route available", failures)
 	_check(_advance_phase(), "M1 ordinary to disrupted transition commits", failures)

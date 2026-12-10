@@ -28,3 +28,7 @@ The temporary damaged debris collision now uses the same center and box extents 
 A deterministic route graph (`game/src/world/m1_route_graph.gd`) now exposes authored west shelter and east passage routes. `ordinary` opens both; `disrupted` and `aftermath` close east but preserve the west fallback. The graph is projected when `set_preview_phase` runs and restored from checkpoints. These are **gameplay navigation route contracts**, not a baked Godot NavigationMesh. NPC NavigationAgent3D, dynamic navigation map updates and paired-device traversal verification are still pending.
 
 Run `res://tests/test_m1_route_graph.gd` and `--smoke-test` in the engine. The route graph is testable without Blender. Exact collision alignment still requires import and in-engine review.
+
+## Restore safety for changed geometry
+
+The M1 route graph now owns the same measured primary rubble footprint as the visible GLB and collision body. Before a loaded player is positioned, and before committing a phase transition, the session checks whether their saved position overlaps the new obstruction and requests a safe authored waypoint. This avoids relying solely on the timing of deferred physics collision changes. The scene still validates ground support and clearance before moving the character. This is a prototype safety layer; compound obstacles and detailed NavMesh validation are pending.

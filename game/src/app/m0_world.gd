@@ -73,6 +73,12 @@ func set_preview_phase(phase: String) -> bool:
 func preview_phase() -> String:
 	return _current_phase
 
+func position_overlaps_phase_obstacle(at: Vector3, radius: float) -> bool:
+	return RouteRules.position_blocked(at, _current_phase, radius)
+
+func phase_safe_anchor(at: Vector3) -> Vector3:
+	return RouteRules.closest_safe_anchor(at, _current_phase)
+
 func active_route_ids() -> Array[String]:
 	var result: Array[String] = []
 	for key: String in _active_routes.keys():

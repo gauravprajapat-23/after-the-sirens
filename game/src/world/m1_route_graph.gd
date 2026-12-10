@@ -51,3 +51,18 @@ static func closest_safe_anchor(location: Vector3, phase: String) -> Vector3:
 			best = at
 			best_distance = distance
 	return best
+
+## Footprint for primary damaged obstruction (shared by GLB and collider).
+const RUBBLE_CENTER := Vector3(5.25, 0.325, -3.12)
+const RUBBLE_SIZE := Vector3(1.55, 0.65, 0.75)
+
+static func position_blocked(location: Vector3, phase: String, body_radius: float = 0.28) -> bool:
+	if not location.is_finite() or not is_finite(body_radius) or body_radius < 0.0:
+		return true
+	if phase == "ordinary":
+		return false
+	if phase != "disrupted" and phase != "aftermath":
+		return true
+	# Conservative horizontal footprint: protects checkpoint recovery while
+	# CollisionShape3D enable/disable is queued for the next physics flush.
+	return absf(location.x - RUBBLE_CENTER.x) <= RUBBLE_SIZE.x * 0.5 + body_radius and absf(location.z - RUBBLE_CENTER.z) <= RUBBLE_SIZE.z * 0.5 + body_radius

@@ -181,7 +181,9 @@ func _load_game(show_success: bool = true) -> Dictionary:
 		_state = StateModel.normalized(loaded)
 		_world.set_preview_phase(str(_state["scene_phase"]))
 		var requested := _position_from_state(_state)
-		var safe := _safe_restore_position(requested)
+		var safe: Vector3 = _safe_restore_position(requested)
+		if _world.position_overlaps_phase_obstacle(requested, PlayerScript.RADIUS):
+			safe = _safe_restore_position(_world.phase_safe_anchor(requested))
 		_clear_input()
 		_player.place_at(safe)
 		_update_presentation()
@@ -234,6 +236,8 @@ func _advance_phase() -> bool:
 	_state = candidate
 	_world.set_preview_phase(str(_state["scene_phase"]))
 	var safe: Vector3 = _safe_restore_position(_player.global_position)
+	if _world.position_overlaps_phase_obstacle(_player.global_position, PlayerScript.RADIUS):
+		safe = _safe_restore_position(_world.phase_safe_anchor(_player.global_position))
 	if safe.distance_to(_player.global_position) > 0.1:
 		_player.place_at(safe)
 	var saved: Dictionary = _save_game(false)

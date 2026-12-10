@@ -16,6 +16,7 @@ static func install() -> void:
 	_key("m0_interact", KEY_E)
 	_key("m0_save", KEY_F5)
 	_key("m0_load", KEY_F9)
+	_key("m1_advance_phase", KEY_F6)
 	_key("m0_pause", KEY_ESCAPE)
 	_axis("m0_left", JOY_AXIS_LEFT_X, -1.0)
 	_axis("m0_right", JOY_AXIS_LEFT_X, 1.0)

@@ -90,6 +90,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_set_paused(not get_tree().paused)
 	elif event.is_action_pressed("m0_save"):
 		_save_game()
+	elif event.is_action_pressed("m1_advance_phase") and not get_tree().paused:
+		_advance_phase()
 	elif event.is_action_pressed("m0_load"):
 		_load_game()
 	elif event.is_action_pressed("m1_hop") and not get_tree().paused:
@@ -177,6 +179,7 @@ func _load_game(show_success: bool = true) -> Dictionary:
 			return {"ok": false, "code": "invalid_state", "message": "Loaded state was invalid."}
 		_session_read_only = false
 		_state = StateModel.normalized(loaded)
+		_world.set_preview_phase(str(_state["scene_phase"]))
 		var requested := _position_from_state(_state)
 		var safe := _safe_restore_position(requested)
 		_clear_input()
@@ -217,6 +220,26 @@ func _new_session() -> void:
 	_update_presentation()
 	_hud.set_status("New session started. Earlier save files were kept.")
 	_set_paused(false)
+
+## Temporary authored-preview command; full campaign triggers arrive in M2.
+func _advance_phase() -> bool:
+	if get_tree().paused or _session_read_only or _selection_locked:
+		return false
+	var index: int = StateModel.PHASES.find(str(_state["scene_phase"]))
+	if index < 0 or index >= StateModel.PHASES.size() - 1:
+		return false
+	var candidate: Dictionary = StateModel.advance_phase(_snapshot(), StateModel.PHASES[index + 1])
+	if candidate.is_empty():
+		return false
+	_state = candidate
+	_world.set_preview_phase(str(_state["scene_phase"]))
+	var safe: Vector3 = _safe_restore_position(_player.global_position)
+	if safe.distance_to(_player.global_position) > 0.1:
+		_player.place_at(safe)
+	var saved: Dictionary = _save_game(false)
+	_update_presentation()
+	_hud.set_status("Neighborhood phase: %s. Saved: %s" % [str(_state["scene_phase"]), str(saved.get("ok", false))], not saved.get("ok", false))
+	return true
 
 func _snapshot() -> Dictionary:
 	var snapshot := _state.duplicate(true)
@@ -263,6 +286,7 @@ func _safe_restore_position(requested: Vector3) -> Vector3:
 	return fallback
 
 func _update_presentation() -> void:
+	_world.set_preview_phase(str(_state["scene_phase"]))
 	_world.set_radio_repaired(bool(_state["radio_repaired"]))
 	_hud.set_objective(bool(_state["radio_repaired"]))
 

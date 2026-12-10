@@ -105,7 +105,7 @@ func _test_valid_checksum_invalid_state() -> void:
 		elif kind == "type":
 			state["radio_repaired"] = "false"
 		elif kind == "phase":
-			state["scene_phase"] = "aftermath"
+			state["scene_phase"] = "invalid_phase"
 		else:
 			state["interaction_count"] = 1
 		var envelope: Dictionary = good_envelope.duplicate(true)

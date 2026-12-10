@@ -61,7 +61,7 @@ func _initialize() -> void:
 	invalid["state_revision"] = 0
 	_check(not State.validate(invalid), "repair cannot exist before its revision")
 	invalid = State.fresh()
-	invalid["scene_phase"] = "aftermath"
+	invalid["scene_phase"] = "invalid_phase"
 	_check(not State.validate(invalid), "M0 rejects unimplemented world phases")
 	_check(State.repair_radio(invalid).is_empty(), "invalid input cannot be repaired into a trusted snapshot")
 	var near_limit: Dictionary = State.fresh()

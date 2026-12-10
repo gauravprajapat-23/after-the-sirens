@@ -4,6 +4,9 @@ extends Node3D
 const MODEL_PATH := "res://assets/models/m0_scale_courtyard.glb"
 const MANIFEST_PATH := "res://assets/models/m0_scale_courtyard.metadata.json"
 const PhaseRules := preload("res://src/world/m1_phase_manifest.gd")
+const STREET_COMMON := "res://assets/models/m1_neral_street_shared.glb"
+const STREET_INTACT := "res://assets/models/m1_neral_street_intact.glb"
+const STREET_DAMAGED := "res://assets/models/m1_neral_street_damaged.glb"
 
 var imported_art: bool = false
 var collision_manifest_loaded: bool = false
@@ -13,6 +16,9 @@ var _radio_label: Label3D
 var _radio_light: OmniLight3D
 var _phase_preview: Node3D
 var _current_phase: String = "ordinary"
+var _street_intact: Node3D
+var _street_damaged: Node3D
+var street_asset_loaded: bool = false
 
 func _ready() -> void:
 	_build_lighting()
@@ -37,27 +43,61 @@ func _ready() -> void:
 	_box_collider("ValidationLimitSouth", Vector3(0.0, 1.5, 7.15), Vector3(14.5, 3.0, 0.2), 4)
 	_build_radio_marker()
 	_build_phase_preview()
+	_load_street_package()
 	set_preview_phase("ordinary")
 
 func set_preview_phase(phase: String) -> bool:
 	if not PhaseRules.valid(phase) or _phase_preview == null:
 		return false
 	_current_phase = phase
+	if _street_intact != null:
+		_street_intact.visible = phase == "ordinary"
+	if _street_damaged != null:
+		_street_damaged.visible = phase != "ordinary"
 	var blocked: bool = not PhaseRules.transit_allowed(phase, "courtyard_east_passage")
 	for item: Node in _phase_preview.get_children():
 		if item.name == "DamagedDebris":
 			item.visible = blocked
 			var collider: CollisionShape3D = item.get_node_or_null("CollisionShape3D") as CollisionShape3D
 			if collider != null:
-				collider.set_deferred("disabled", not blocked)
+				collider.disabled = not blocked
 		elif item.name == "IntactSign":
-			item.visible = not blocked
+			item.visible = not blocked and not street_asset_loaded
 		elif item.name == "DamagedSign":
-			item.visible = blocked
+			item.visible = blocked and not street_asset_loaded
 	return true
 
 func preview_phase() -> String:
 	return _current_phase
+
+func _load_street_package() -> void:
+	# The imported meshes own visuals; physics remains explicitly authored below.
+	var shared: Node3D = _load_street_scene(STREET_COMMON)
+	_street_intact = _load_street_scene(STREET_INTACT)
+	_street_damaged = _load_street_scene(STREET_DAMAGED)
+	street_asset_loaded = shared != null and _street_intact != null and _street_damaged != null
+	if street_asset_loaded:
+		# Hide only obsolete procedural signage and placeholder debris visual.
+		for item: Node in _phase_preview.get_children():
+			if item.name == "IntactSign" or item.name == "DamagedSign":
+				item.visible = false
+			elif item.name == "DamagedDebris":
+				var mesh: MeshInstance3D = item.get_node_or_null("MeshInstance3D") as MeshInstance3D
+				if mesh != null:
+					mesh.visible = false
+
+func _load_street_scene(path: String) -> Node3D:
+	if not ResourceLoader.exists(path):
+		return null
+	var resource: Resource = load(path)
+	if not resource is PackedScene:
+		return null
+	var root: Node3D = (resource as PackedScene).instantiate() as Node3D
+	if root == null:
+		return null
+	root.name = path.get_file().get_basename()
+	add_child(root)
+	return root
 
 func _build_phase_preview() -> void:
 	# Procedural validation fixtures only. Blender production geometry is not yet authored.

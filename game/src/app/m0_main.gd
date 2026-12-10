@@ -355,11 +355,14 @@ func _run_smoke() -> void:
 	await InputSmoke.run(self, failures)
 	_check(_world.street_asset_loaded, "M1 street shared, intact and damaged GLB scenes imported", failures)
 	_check(_world.preview_phase() == "ordinary", "M1 fresh checkpoint begins ordinary", failures)
+	_check(_world.route_is_open("courtyard_east_passage"), "M1 ordinary east route available", failures)
 	_check(_advance_phase(), "M1 ordinary to disrupted transition commits", failures)
 	_check(_state["scene_phase"] == "disrupted" and _world.preview_phase() == "disrupted", "M1 disrupted visual package projected", failures)
+	_check(not _world.route_is_open("courtyard_east_passage") and _world.route_is_open("courtyard_west_shelter"), "M1 damaged route graph closes east but preserves west", failures)
 	_check(_advance_phase(), "M1 disrupted to aftermath transition commits", failures)
 	_check(_state["scene_phase"] == "aftermath" and _world.preview_phase() == "aftermath", "M1 aftermath world projection", failures)
 	_check(_load_game(false).get("ok", false) and _state["scene_phase"] == "aftermath", "M1 aftermath checkpoint survives reload", failures)
+	_check(not _world.route_is_open("courtyard_east_passage") and _world.route_points("courtyard_east_passage").is_empty(), "M1 restored aftermath has no blocked route points", failures)
 	if not _capture_path.is_empty():
 		_check(await _capture_viewport(_capture_path), "Rendered viewport capture written", failures)
 	if failures.is_empty():

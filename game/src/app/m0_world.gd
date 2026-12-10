@@ -4,6 +4,7 @@ extends Node3D
 const MODEL_PATH := "res://assets/models/m0_scale_courtyard.glb"
 const MANIFEST_PATH := "res://assets/models/m0_scale_courtyard.metadata.json"
 const PhaseRules := preload("res://src/world/m1_phase_manifest.gd")
+const RouteRules := preload("res://src/world/m1_route_graph.gd")
 const STREET_COMMON := "res://assets/models/m1_neral_street_shared.glb"
 const STREET_INTACT := "res://assets/models/m1_neral_street_intact.glb"
 const STREET_DAMAGED := "res://assets/models/m1_neral_street_damaged.glb"
@@ -19,6 +20,7 @@ var _current_phase: String = "ordinary"
 var _street_intact: Node3D
 var _street_damaged: Node3D
 var street_asset_loaded: bool = false
+var _active_routes: Dictionary = {}
 
 func _ready() -> void:
 	_build_lighting()
@@ -50,6 +52,7 @@ func set_preview_phase(phase: String) -> bool:
 	if not PhaseRules.valid(phase) or _phase_preview == null:
 		return false
 	_current_phase = phase
+	_active_routes = RouteRules.routes_for_phase(phase)
 	if _street_intact != null:
 		_street_intact.visible = phase == "ordinary"
 	if _street_damaged != null:
@@ -60,7 +63,7 @@ func set_preview_phase(phase: String) -> bool:
 			item.visible = blocked
 			var collider: CollisionShape3D = item.get_node_or_null("CollisionShape3D") as CollisionShape3D
 			if collider != null:
-				collider.disabled = not blocked
+				collider.set_deferred("disabled", not blocked)
 		elif item.name == "IntactSign":
 			item.visible = not blocked and not street_asset_loaded
 		elif item.name == "DamagedSign":
@@ -69,6 +72,21 @@ func set_preview_phase(phase: String) -> bool:
 
 func preview_phase() -> String:
 	return _current_phase
+
+func active_route_ids() -> Array[String]:
+	var result: Array[String] = []
+	for key: String in _active_routes.keys():
+		result.append(key)
+	result.sort()
+	return result
+
+func route_points(route_id: String) -> PackedVector3Array:
+	if not _active_routes.has(route_id):
+		return PackedVector3Array()
+	return RouteRules.path_points(_active_routes[route_id])
+
+func route_is_open(route_id: String) -> bool:
+	return _active_routes.has(route_id)
 
 func _load_street_package() -> void:
 	# The imported meshes own visuals; physics remains explicitly authored below.
@@ -118,9 +136,9 @@ func _build_phase_preview() -> void:
 	var debris := StaticBody3D.new()
 	debris.name = "DamagedDebris"
 	debris.collision_layer = 1
-	debris.position = Vector3(5.3, 0.24, -4.1)
+	debris.position = Vector3(5.25, 0.325, -3.12)
 	var box := BoxShape3D.new()
-	box.size = Vector3(1.2, 0.48, 0.65)
+	box.size = Vector3(1.55, 0.65, 0.75)
 	var shape := CollisionShape3D.new()
 	shape.shape = box
 	debris.add_child(shape)

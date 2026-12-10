@@ -20,3 +20,11 @@ blender --background --python tools/blender/create_m1_street.py -- --output .
 Open `game/project.godot` in Godot 4.7.2 to import GLBs; use **F6** to advance `ordinary -> disrupted -> aftermath` and F9 to restore a checkpoint. Input is a prototype authoring shortcut, not an authored story trigger. Run `test_m1_phase_persistence.gd` and the M0 regression tests. Inspect camera occlusion, scale, imported materials and obstacles on Windows/Android. No device or Blender runtime checks have yet passed for this batch.
 
 Follow-up: replace cuboid blockout with authored bevels, facade trims, UVs, readable signs, believable irregular rubble meshes, original texture work, and coherent collision/navigation packages. Confirm unchanged M0 radio and player spawn, and correct phase persistence across app restart.
+
+## Collision and route-graph continuation
+
+The temporary damaged debris collision now uses the same center and box extents as the `rubble_main` GLB mesh: center `(5.25, 0.325, -3.12)`, dimensions `(1.55, 0.65, 0.75)` in meters. This aligns the dominant obstruction but **does not** supply mesh-accurate collision for smaller fragments. The blocker is disabled and enabled on the physics frame boundary while a phase transition is requested.
+
+A deterministic route graph (`game/src/world/m1_route_graph.gd`) now exposes authored west shelter and east passage routes. `ordinary` opens both; `disrupted` and `aftermath` close east but preserve the west fallback. The graph is projected when `set_preview_phase` runs and restored from checkpoints. These are **gameplay navigation route contracts**, not a baked Godot NavigationMesh. NPC NavigationAgent3D, dynamic navigation map updates and paired-device traversal verification are still pending.
+
+Run `res://tests/test_m1_route_graph.gd` and `--smoke-test` in the engine. The route graph is testable without Blender. Exact collision alignment still requires import and in-engine review.

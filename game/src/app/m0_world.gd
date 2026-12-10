@@ -5,6 +5,7 @@ const MODEL_PATH := "res://assets/models/m0_scale_courtyard.glb"
 const MANIFEST_PATH := "res://assets/models/m0_scale_courtyard.metadata.json"
 const PhaseRules := preload("res://src/world/m1_phase_manifest.gd")
 const RouteRules := preload("res://src/world/m1_route_graph.gd")
+const NavigationBuilder := preload("res://src/world/m1_navigation_surface.gd")
 const STREET_COMMON := "res://assets/models/m1_neral_street_shared.glb"
 const STREET_INTACT := "res://assets/models/m1_neral_street_intact.glb"
 const STREET_DAMAGED := "res://assets/models/m1_neral_street_damaged.glb"
@@ -21,6 +22,7 @@ var _street_intact: Node3D
 var _street_damaged: Node3D
 var street_asset_loaded: bool = false
 var _active_routes: Dictionary = {}
+var _navigation_region: NavigationRegion3D
 
 func _ready() -> void:
 	_build_lighting()
@@ -45,6 +47,7 @@ func _ready() -> void:
 	_box_collider("ValidationLimitSouth", Vector3(0.0, 1.5, 7.15), Vector3(14.5, 3.0, 0.2), 4)
 	_build_radio_marker()
 	_build_phase_preview()
+	_build_navigation_region()
 	_load_street_package()
 	set_preview_phase("ordinary")
 
@@ -53,6 +56,8 @@ func set_preview_phase(phase: String) -> bool:
 		return false
 	_current_phase = phase
 	_active_routes = RouteRules.routes_for_phase(phase)
+	if _navigation_region != null:
+		_navigation_region.navigation_mesh = NavigationBuilder.create_mesh(phase)
 	if _street_intact != null:
 		_street_intact.visible = phase == "ordinary"
 	if _street_damaged != null:
@@ -69,6 +74,15 @@ func set_preview_phase(phase: String) -> bool:
 		elif item.name == "DamagedSign":
 			item.visible = blocked and not street_asset_loaded
 	return true
+
+func _build_navigation_region() -> void:
+	_navigation_region = NavigationRegion3D.new()
+	_navigation_region.name = "M1_AuthoredNavigationSurface"
+	_navigation_region.navigation_layers = 1
+	add_child(_navigation_region)
+
+func navigation_ready() -> bool:
+	return _navigation_region != null and _navigation_region.navigation_mesh != null
 
 func preview_phase() -> String:
 	return _current_phase

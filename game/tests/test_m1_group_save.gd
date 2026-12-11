@@ -18,6 +18,11 @@ func _initialize() -> void:
 	var applied: Dictionary = State.set_companion(fresh, waiting)
 	_check(State.validate(applied) and applied["state_revision"] == 1, "wait and position transaction increments revision")
 	_check(State.set_companion(applied, waiting) == applied, "same command does not duplicate revision")
+	var following: Dictionary = waiting.duplicate(true)
+	following["mode"] = "follow"
+	var reordered: Dictionary = State.set_companion(applied, following)
+	_check(reordered["state_revision"] == 2 and reordered["companion"]["mode"] == "follow", "follow/wait change commits a new revision")
+	_check(State.set_companion(reordered, following) == reordered, "replaying identical order has no new revision")
 	var invalid: Dictionary = waiting.duplicate(true)
 	invalid["position"]["x"] = INF
 	_check(State.set_companion(applied, invalid).is_empty(), "non-finite actor position rejected")

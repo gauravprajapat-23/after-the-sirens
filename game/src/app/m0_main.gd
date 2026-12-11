@@ -264,6 +264,11 @@ func _toggle_companion() -> void:
 	if _companion == null or get_tree().paused:
 		return
 	var next_mode: String = _companion.toggle_waiting()
+	var updated: Dictionary = StateModel.set_companion(_state, _companion.checkpoint_state())
+	if updated.is_empty():
+		_hud.set_status("Companion order could not be recorded.", true)
+		return
+	_state = updated
 	var saved: Dictionary = _save_game(false)
 	_hud.set_status("Civilian companion: %s; checkpoint %s." % [next_mode, "saved" if saved.get("ok", false) else "not saved"], not saved.get("ok", false))
 

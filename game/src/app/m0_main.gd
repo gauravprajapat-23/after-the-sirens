@@ -196,7 +196,7 @@ func _load_game(show_success: bool = true) -> Dictionary:
 		_clear_input()
 		_player.place_at(safe)
 		if _companion != null:
-			_companion.restore_checkpoint(_state["companion"], str(_state["scene_phase"]))
+			_companion.restore_checkpoint(_safe_companion_snapshot(_state["companion"]), str(_state["scene_phase"]))
 		_update_presentation()
 		if show_success or result.get("recovered", false):
 			var message := str(result.get("message", "Checkpoint loaded."))
@@ -229,7 +229,7 @@ func _new_session() -> void:
 	_selection_locked = false
 	_player.place_at(_position_from_state(_state))
 	if _companion != null:
-		_companion.restore_checkpoint(_state["companion"], "ordinary")
+		_companion.restore_checkpoint(_safe_companion_snapshot(_state["companion"]), "ordinary")
 	_player.reset_camera()
 	_clear_input()
 	_update_presentation()
@@ -249,7 +249,7 @@ func _advance_phase() -> bool:
 	_state = candidate
 	_world.set_preview_phase(str(_state["scene_phase"]))
 	if _companion != null:
-		_companion.restore_checkpoint(_state["companion"], str(_state["scene_phase"]))
+		_companion.restore_checkpoint(_safe_companion_snapshot(_state["companion"]), str(_state["scene_phase"]))
 	var safe: Vector3 = _safe_restore_position(_player.global_position)
 	if _world.position_overlaps_phase_obstacle(_player.global_position, PlayerScript.RADIUS):
 		safe = _safe_restore_position(_world.phase_safe_anchor(_player.global_position))
@@ -271,6 +271,18 @@ func _toggle_companion() -> void:
 	_state = updated
 	var saved: Dictionary = _save_game(false)
 	_hud.set_status("Civilian companion: %s; checkpoint %s." % [next_mode, "saved" if saved.get("ok", false) else "not saved"], not saved.get("ok", false))
+
+## Resolve a companion pose using exactly the same authored support and blocker rules
+## used for the player; never mutate the validated saved snapshot during projection.
+func _safe_companion_snapshot(data: Dictionary) -> Dictionary:
+	var safe_data: Dictionary = data.duplicate(true)
+	var at: Dictionary = safe_data["position"]
+	var requested := Vector3(float(at["x"]), float(at["y"]), float(at["z"]))
+	var safe: Vector3 = _safe_restore_position(requested)
+	if _world.position_overlaps_phase_obstacle(requested, 0.26):
+		safe = _safe_restore_position(_world.phase_safe_anchor(requested))
+	safe_data["position"] = {"x": safe.x, "y": safe.y, "z": safe.z}
+	return safe_data
 
 func _snapshot() -> Dictionary:
 	var snapshot := _state.duplicate(true)

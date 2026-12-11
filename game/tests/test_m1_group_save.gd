@@ -9,6 +9,9 @@ func _initialize() -> void:
 	var legacy: Dictionary = State.fresh()
 	legacy.erase("companion")
 	_check(State.validate(legacy), "six-field M0 snapshot validates")
+	var forged: Dictionary = legacy.duplicate(true)
+	forged["unrecognized"] = "extra"
+	_check(not State.validate(forged), "legacy migration still rejects unknown fields")
 	var upgraded: Dictionary = State.normalized(legacy)
 	_check(State.validate(upgraded) and upgraded["companion"] == State.default_companion(), "old snapshot receives safe companion default")
 	var fresh: Dictionary = State.fresh()

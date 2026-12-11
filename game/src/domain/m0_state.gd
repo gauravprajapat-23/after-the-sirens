@@ -59,6 +59,9 @@ static func validate(payload: Dictionary) -> bool:
 			continue
 		if not payload.has(field):
 			return false
+	for field: Variant in payload.keys():
+		if not FIELDS.has(str(field)):
+			return false
 	if not integer_in_range(payload["domain_version"], DOMAIN_VERSION, DOMAIN_VERSION):
 		return false
 	if typeof(payload["radio_repaired"]) != TYPE_BOOL:

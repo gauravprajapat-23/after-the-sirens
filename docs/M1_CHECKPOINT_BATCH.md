@@ -1,0 +1,19 @@
+# ATS-M1-04 — Group checkpoint integration
+
+Based on `docs/SAVE_DATA_AND_STATE.md`, `docs/TECHNICAL_ARCHITECTURE.md` and `docs/QA_AND_ACCEPTANCE.md`.
+
+**Scope committed:** the existing checksum-verified, versioned, generation-retaining save store now accepts a strictly validated additive `companion` subobject in the snapshot. The original six-field M0 snapshot remains readable; on load it receives a known, explicitly identified test companion with an authored safe spawn. The companion state saves a stable ID, following/waiting/regroup intent, valid route and bounded position. It does not serialize a NavigationAgent or live node.
+
+Route transitions revise the world state and group route together, preserving wait intent and converting blocked east routes to the west corridor. G/controller X/touch companion commands request an immediate checkpoint, and app focus-loss keeps the existing best-effort snapshot path. New-session and load restore the saved companion intent, not the last visible proxy. Unsafe debris positions are redirected to the phase's safe anchor.
+
+**Limitations:** this remains an M1 prototype additive domain schema rather than the full future campaign's explicit migration system. It has one mandatory temporary test companion; it does not yet persist optional group membership, supplies, timers, pending events, chapter-start recovery, story commitments or cinematic handoff. Corrupt/newer-version recovery protections remain in the existing store. It cannot be marked ATS-M1-04 Accepted.
+
+**Unexecuted local checks:**
+```sh
+godot --headless --path game --script res://tests/test_m1_group_save.gd
+godot --headless --path game --script res://tests/test_m0_state.gd
+godot --headless --path game --script res://tests/test_m0_integration.gd
+godot --headless --path game --script res://tests/test_m1_phase_persistence.gd
+godot --headless --path game -- --smoke-test
+```
+Run these and a full physical Windows/Android interruption/restart test before acceptance. No CI, merge or deployment.

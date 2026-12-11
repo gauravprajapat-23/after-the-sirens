@@ -195,6 +195,8 @@ func _load_game(show_success: bool = true) -> Dictionary:
 			safe = _safe_restore_position(_world.phase_safe_anchor(requested))
 		_clear_input()
 		_player.place_at(safe)
+		if _companion != null:
+			_companion.restore_checkpoint(_state["companion"], str(_state["scene_phase"]))
 		_update_presentation()
 		if show_success or result.get("recovered", false):
 			var message := str(result.get("message", "Checkpoint loaded."))
@@ -226,6 +228,8 @@ func _new_session() -> void:
 	_session_read_only = false
 	_selection_locked = false
 	_player.place_at(_position_from_state(_state))
+	if _companion != null:
+		_companion.restore_checkpoint(_state["companion"], "ordinary")
 	_player.reset_camera()
 	_clear_input()
 	_update_presentation()
@@ -244,6 +248,8 @@ func _advance_phase() -> bool:
 		return false
 	_state = candidate
 	_world.set_preview_phase(str(_state["scene_phase"]))
+	if _companion != null:
+		_companion.restore_checkpoint(_state["companion"], str(_state["scene_phase"]))
 	var safe: Vector3 = _safe_restore_position(_player.global_position)
 	if _world.position_overlaps_phase_obstacle(_player.global_position, PlayerScript.RADIUS):
 		safe = _safe_restore_position(_world.phase_safe_anchor(_player.global_position))
@@ -258,12 +264,17 @@ func _toggle_companion() -> void:
 	if _companion == null or get_tree().paused:
 		return
 	var next_mode: String = _companion.toggle_waiting()
-	_hud.set_status("Civilian companion: %s (prototype; not part of campaign save yet)." % next_mode)
+	var saved: Dictionary = _save_game(false)
+	_hud.set_status("Civilian companion: %s; checkpoint %s." % [next_mode, "saved" if saved.get("ok", false) else "not saved"], not saved.get("ok", false))
 
 func _snapshot() -> Dictionary:
 	var snapshot := _state.duplicate(true)
 	var at := _player.global_position
 	snapshot["player_position"] = {"x": at.x, "y": maxf(at.y, 0.0), "z": at.z}
+	if _companion != null:
+		var companion_data: Dictionary = _companion.checkpoint_state()
+		if StateModel.valid_companion(companion_data, str(snapshot["scene_phase"])):
+			snapshot["companion"] = companion_data
 	return snapshot
 
 func _radio_in_range() -> bool:

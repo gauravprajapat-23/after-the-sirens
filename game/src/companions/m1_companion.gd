@@ -55,6 +55,29 @@ func _ready() -> void:
 	_agent.avoidance_enabled = false
 	add_child(_agent)
 
+func checkpoint_state() -> Dictionary:
+	return {"id": "civilian_trial_01", "mode": _mode, "route": _route, "position": {"x": global_position.x, "y": maxf(global_position.y, 0.0), "z": global_position.z}}
+
+func restore_checkpoint(payload: Dictionary, phase: String) -> bool:
+	if not payload.has_all(["id", "mode", "route", "position"]) or payload["id"] != "civilian_trial_01":
+		return false
+	_phase = phase
+	var chosen: String = Policy.route_for_phase(phase, str(payload["route"]))
+	if chosen.is_empty():
+		return false
+	_route = chosen
+	_mode = str(payload["mode"])
+	if _route != str(payload["route"]) and _mode != Policy.WAIT:
+		_mode = Policy.REGROUP
+	var at: Dictionary = payload["position"]
+	var requested := Vector3(float(at["x"]), float(at["y"]), float(at["z"]))
+	var safe: Vector3 = Policy.target_for_player(requested, phase)
+	global_position = safe
+	velocity = Vector3.ZERO
+	_target_elapsed = 1.0
+	reset_physics_interpolation()
+	return true
+
 func mode() -> String:
 	return _mode
 

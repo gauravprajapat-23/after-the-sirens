@@ -7,9 +7,12 @@ const PHASES: Array[String] = ["ordinary", "disrupted", "aftermath"]
 const MAX_REVISION: int = 2147483647
 const POSITION_LIMIT: float = 7.5
 const MAX_HEIGHT: float = 4.0
+const COMPANION_ID: String = "civilian_trial_01"
+const COMPANION_MODES: Array[String] = ["follow", "wait", "regroup"]
+const COMPANION_ROUTES: Array[String] = ["courtyard_west_shelter", "courtyard_east_passage"]
 const FIELDS: Array[String] = [
 	"domain_version", "state_revision", "radio_repaired", "interaction_count",
-	"player_position", "scene_phase",
+	"player_position", "scene_phase", "companion",
 ]
 
 
@@ -21,13 +24,39 @@ static func fresh() -> Dictionary:
 		"interaction_count": 0,
 		"player_position": {"x": 0.0, "y": 0.05, "z": 4.0},
 		"scene_phase": "ordinary",
+		"companion": default_companion(),
 	}
 
 
+static func default_companion() -> Dictionary:
+	return {"id": COMPANION_ID, "mode": "follow", "route": "courtyard_west_shelter", "position": {"x": -1.1, "y": 0.05, "z": 3.7}}
+
+static func valid_companion(item: Variant, phase: String) -> bool:
+	if typeof(item) != TYPE_DICTIONARY:
+		return false
+	var companion: Dictionary = item
+	if companion.size() != 4 or not companion.has_all(["id", "mode", "route", "position"]):
+		return false
+	if typeof(companion["id"]) != TYPE_STRING or companion["id"] != COMPANION_ID:
+		return false
+	if typeof(companion["mode"]) != TYPE_STRING or not companion["mode"] in COMPANION_MODES:
+		return false
+	if typeof(companion["route"]) != TYPE_STRING or not companion["route"] in COMPANION_ROUTES:
+		return false
+	if phase != "ordinary" and companion["route"] == "courtyard_east_passage":
+		return false
+	if typeof(companion["position"]) != TYPE_DICTIONARY:
+		return false
+	var at: Dictionary = companion["position"]
+	return at.size() == 3 and at.has_all(["x", "y", "z"]) and _number_in_range(at["x"], -POSITION_LIMIT, POSITION_LIMIT) and _number_in_range(at["y"], 0.0, MAX_HEIGHT) and _number_in_range(at["z"], -POSITION_LIMIT, POSITION_LIMIT)
+
 static func validate(payload: Dictionary) -> bool:
-	if payload.size() != FIELDS.size():
+	# Legacy M0 snapshots had six fields; only their missing companion is upgraded.
+	if payload.size() != FIELDS.size() and payload.size() != FIELDS.size() - 1:
 		return false
 	for field: String in FIELDS:
+		if field == "companion" and not payload.has(field):
+			continue
 		if not payload.has(field):
 			return false
 	if not integer_in_range(payload["domain_version"], DOMAIN_VERSION, DOMAIN_VERSION):
@@ -35,6 +64,8 @@ static func validate(payload: Dictionary) -> bool:
 	if typeof(payload["radio_repaired"]) != TYPE_BOOL:
 		return false
 	if typeof(payload["scene_phase"]) != TYPE_STRING or not payload["scene_phase"] in PHASES:
+		return false
+	if payload.has("companion") and not valid_companion(payload["companion"], str(payload["scene_phase"])):
 		return false
 	if not integer_in_range(payload["interaction_count"], 0, 1):
 		return false
@@ -70,8 +101,27 @@ static func normalized(payload: Dictionary) -> Dictionary:
 			"x": float(position["x"]), "y": float(position["y"]), "z": float(position["z"]),
 		},
 		"scene_phase": payload["scene_phase"],
+		"companion": normalized_companion(payload.get("companion", default_companion())),
 	}
 
+
+static func normalized_companion(item: Variant) -> Dictionary:
+	var value: Dictionary = item
+	var at: Dictionary = value["position"]
+	return {"id": value["id"], "mode": value["mode"], "route": value["route"], "position": {"x": float(at["x"]), "y": float(at["y"]), "z": float(at["z"])}}
+
+static func set_companion(payload: Dictionary, candidate: Dictionary) -> Dictionary:
+	var state: Dictionary = normalized(payload)
+	if state.is_empty() or not valid_companion(candidate, str(state["scene_phase"])):
+		return {}
+	var updated: Dictionary = normalized_companion(candidate)
+	if updated == state["companion"]:
+		return state
+	if int(state["state_revision"]) >= MAX_REVISION:
+		return {}
+	state["companion"] = updated
+	state["state_revision"] = int(state["state_revision"]) + 1
+	return state
 
 static func repair_radio(payload: Dictionary) -> Dictionary:
 	var next_state: Dictionary = normalized(payload)
@@ -95,6 +145,10 @@ static func advance_phase(payload: Dictionary, phase: String) -> Dictionary:
 	if next_index != old_index + 1 or int(state["state_revision"]) >= MAX_REVISION:
 		return {}
 	state["scene_phase"] = phase
+	if phase != "ordinary" and state["companion"]["route"] == "courtyard_east_passage":
+		state["companion"]["route"] = "courtyard_west_shelter"
+		if state["companion"]["mode"] != "wait":
+			state["companion"]["mode"] = "regroup"
 	state["state_revision"] = int(state["state_revision"]) + 1
 	return state
 

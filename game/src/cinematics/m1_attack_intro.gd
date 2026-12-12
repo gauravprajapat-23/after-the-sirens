@@ -209,6 +209,9 @@ func clear_save_failure() -> void:
 	if _skip != null:
 		_skip.visible = true
 
+func has_save_failure() -> bool:
+	return _save_notice != null and _save_notice.visible
+
 func is_running() -> bool:
 	return _running
 

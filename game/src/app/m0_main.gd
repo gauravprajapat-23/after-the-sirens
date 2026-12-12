@@ -182,6 +182,10 @@ func _try_repair() -> bool:
 	return true
 
 func _save_game(show_success: bool = true) -> Dictionary:
+	if _cinematic != null and _cinematic.is_running():
+		# Only the cinematic transaction may publish a pending or completed
+		# event. Never overwrite it with the live pre-handoff actor position.
+		return {"ok": false, "code": "cinematic_in_progress", "message": "Cinematic progress is protected; complete or reload the intro before saving."}
 	if _session_read_only or _selection_locked:
 		var locked := {"ok": false, "code": "read_only", "message": "Existing save needs recovery or a newer build. Start a separate new session; earlier files stay preserved."}
 		_hud.set_status(locked["message"], true)
@@ -212,6 +216,10 @@ func _load_game(show_success: bool = true, chapter_start: bool = false) -> Dicti
 			_session_read_only = false
 		_state = StateModel.normalized(loaded)
 		_resume_after_cinematic()
+		# A pause menu can initiate Load. Restore the verified checkpoint,
+		# then resume a pending cinematic from its safe beginning.
+		if _state["progress"]["pending_event"] == "attack_intro" and get_tree().paused:
+			_set_paused(false)
 		_world.set_preview_phase(str(_state["scene_phase"]))
 		var requested := _position_from_state(_state)
 		var safe: Vector3 = _safe_restore_position(requested)
@@ -223,7 +231,8 @@ func _load_game(show_success: bool = true, chapter_start: bool = false) -> Dicti
 			_companion.restore_checkpoint(_safe_companion_snapshot(_state["companion"]), str(_state["scene_phase"]))
 		_update_presentation()
 		if _state["progress"]["pending_event"] == "attack_intro" and not _session_read_only and not _selection_locked:
-			_start_attack_intro()
+			if not _start_attack_intro():
+				_hud.set_status("Pending cinematic could not resume. No progress was changed.", true)
 		if show_success or result.get("recovered", false):
 			var message := "Chapter-start recovery loaded (not yet saved as current progress)." if chapter_start else str(result.get("message", "Checkpoint loaded."))
 			if safe.distance_to(requested) > 0.1:
@@ -318,6 +327,7 @@ func _start_attack_intro() -> bool:
 	_companion.set_physics_process(false)
 	_hud.visible = false
 	_cinematic.start()
+	_cinematic.set_paused(get_tree().paused)
 	return true
 
 func _finish_attack_intro() -> void:
@@ -430,9 +440,11 @@ func _update_presentation() -> void:
 func _set_paused(value: bool) -> void:
 	_clear_input()
 	get_tree().paused = value
-	_hud.set_paused(value)
 	if _cinematic != null and _cinematic.is_running():
+		# The HUD is hidden for cinematics: never focus its invisible pause menu.
 		_cinematic.set_paused(value)
+	else:
+		_hud.set_paused(value)
 
 func _clear_input() -> void:
 	InputSetup.clear_held_actions()
@@ -442,6 +454,12 @@ func _clear_input() -> void:
 		_hud.clear_held_input()
 
 func _save_and_exit() -> void:
+	if _cinematic != null and _cinematic.is_running():
+		# A pending-event checkpoint already exists. Do not synthesize an
+		# ordinary-world checkpoint or silently discard the transition.
+		_set_paused(true)
+		_cinematic.show_save_failure("The intro is pending. Resume and complete it, or exit without saving through your system controls; the verified pending checkpoint remains available on restart.")
+		return
 	var result: Dictionary = _save_game()
 	if result.get("ok", false):
 		get_tree().quit()

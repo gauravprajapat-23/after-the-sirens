@@ -23,3 +23,9 @@ When completion cannot be committed, the cinematic remains active with player an
 ## Automated scene-level lifecycle suite
 
 `game/tests/test_m1_cinematic_lifecycle.gd` constructs an actual CanvasLayer, Camera3D and Node3D world; it asserts accessible defaults, camera takeover/release, pause freezing, exactly-once completion, checkpoint-failure retry and restart from zero. Run with Godot headless and retain stdout/stderr as test evidence. It does not replace device touch, GUI layout or Android kill/restart testing.
+
+## ATS-M1-05 save/load and focus isolation
+
+Normal Save calls now explicitly decline while the cinematic is active, avoiding a corrupted logical timeline from a live actor snapshot. The only valid persistent transitions remain the pending-start transaction and the atomic final completion. A pending cinematic loaded while the pause menu is open unpauses and replays from the beginning; normal rendering/camera controls are restored before replay. Cinematic pause uses its visible own controls instead of focusing the hidden HUD pause layer. Save-and-exit during an active cinematic reports the protected pending checkpoint instead of writing inconsistent state. Added assertions that failure feedback clears at handoff.
+
+These are source-level changes awaiting a Godot parser and lifecycle run. Device suspension/force termination and real input tests are still required for acceptance.

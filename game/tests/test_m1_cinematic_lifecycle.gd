@@ -46,12 +46,14 @@ func _exercise() -> void:
 	_check(completed_count == 1, "repeated tick cannot duplicate completion")
 	cinematic.show_save_failure("Storage unavailable")
 	_check(cinematic.is_running(), "failed final checkpoint keeps cinematic active")
+	_check(cinematic.has_save_failure(), "save failure is visible and recoverable")
 	var retry: Button = cinematic.find_child("RetryCheckpointButton", true, false) as Button
 	_check(retry != null and retry.visible and not retry.disabled, "retry remains actionable")
 	if retry != null:
 		retry.pressed.emit()
 	_check(skip_count == 1, "retry requests the same completion callback")
 	cinematic.stop()
+	_check(not cinematic.has_save_failure(), "handoff clears stale failure notice")
 	_check(not cinematic.is_running() and not cinematic.visible, "handoff hides overlay")
 	_check(player_camera.current, "handoff restores player camera")
 	cinematic.start()

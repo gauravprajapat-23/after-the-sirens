@@ -34,6 +34,21 @@ func _initialize() -> void:
 	var other: Dictionary = fresh.duplicate(true)
 	other["player_position"]["x"] = 1.5
 	_check(store.save_chapter_start(other).get("code", "") == "already_exists", "anchor immutable after corruption elsewhere")
+	# A corrupt protected copy is evidence, not a slot we can silently reset.
+	var guard_dir: String = "user://m1_chapter_recovery/corrupt_%d_%d" % [OS.get_process_id(), Time.get_ticks_usec()]
+	var guarded = Store.new(guard_dir)
+	_check(guarded.save_chapter_start(fresh).get("ok", false), "corrupt-fixture anchor created")
+	var anchor_path: String = guard_dir.path_join("chapter_start").path_join("generation_0000000001.json")
+	var anchor_file: FileAccess = FileAccess.open(anchor_path, FileAccess.WRITE)
+	if anchor_file != null:
+		anchor_file.store_string("{bad data")
+		anchor_file.close()
+	_check(guarded.load_chapter_start().get("code", "") == "corrupt", "corrupt protected copy reported explicitly")
+	_check(guarded.save_chapter_start(changed).get("code", "") == "protected_unavailable", "corrupt protected copy cannot be overwritten")
+	var reread: FileAccess = FileAccess.open(anchor_path, FileAccess.READ)
+	_check(reread != null and reread.get_as_text() == "{bad data", "corrupt evidence bytes preserved")
+	if reread != null:
+		reread.close()
 	print("M1_CHAPTER_RECOVERY: %d passed %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)
 

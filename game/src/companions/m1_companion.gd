@@ -2,6 +2,7 @@ extends CharacterBody3D
 ## ATS-M1-06 temporary civilian proxy; never commits story or inventory changes.
 const Policy := preload("res://src/companions/m1_companion_policy.gd")
 const Graph := preload("res://src/world/m1_route_graph.gd")
+const Representative := preload("res://src/art/m1_representative_civilian.gd")
 const SPEED := 2.15
 const STOP_DISTANCE := 1.75
 const REGROUP_DISTANCE := 0.62
@@ -9,6 +10,7 @@ const STALL_TIMEOUT := 3.0
 var _leader: CharacterBody3D
 var _world: Node3D
 var _agent: NavigationAgent3D
+var _art: Node3D
 var _mode: String = Policy.FOLLOW
 var _phase: String = "ordinary"
 var _route: String = Graph.SAFE_ROUTE
@@ -35,17 +37,8 @@ func _ready() -> void:
 	collider.shape = shape
 	collider.position.y = 0.83
 	add_child(collider)
-	var mesh := CapsuleMesh.new()
-	mesh.radius = 0.26
-	mesh.height = 1.66
-	var visual := MeshInstance3D.new()
-	visual.name = "TemporaryCompanionVisual_NotFinalArt"
-	visual.mesh = mesh
-	visual.position.y = 0.83
-	var cloth := StandardMaterial3D.new()
-	cloth.albedo_color = Color("957c62")
-	visual.material_override = cloth
-	add_child(visual)
+	_art = Representative.new()
+	add_child(_art)
 	var label := Label3D.new()
 	label.text = "CIVILIAN - TEST COMPANION"
 	label.position.y = 2.05
@@ -240,3 +233,5 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y -= 9.8 * delta
 	move_and_slide()
+	if _art != null:
+		_art.set_walking(Vector2(velocity.x, velocity.z).length() > 0.24, delta)

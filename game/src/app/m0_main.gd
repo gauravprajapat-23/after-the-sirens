@@ -12,6 +12,7 @@ const CinematicScript := preload("res://src/cinematics/m1_attack_intro.gd")
 const HudScript := preload("res://src/ui/m0_hud.gd")
 const InputSmoke := preload("res://src/app/m0_input_smoke.gd")
 const InteractionTargets := preload("res://src/interaction/m1_target_selector.gd")
+const PerfSampler := preload("res://src/performance/m1_perf_sampler.gd")
 
 var _state: Dictionary = {}
 var _store: SaveStore
@@ -29,6 +30,8 @@ var _smoke_mode: bool = false
 var _capture_path: String = ""
 var _automation_mode: bool = false
 var _startup_input_guard_ok: bool = true
+var _perf_sampler: Node
+var _profile_requested: bool = false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -57,6 +60,14 @@ func _ready() -> void:
 	_cinematic.completed.connect(_finish_attack_intro)
 	_cinematic.skip_requested.connect(_finish_attack_intro)
 	_cinematic.pause_requested.connect(func() -> void: _set_paused(not get_tree().paused))
+	if _profile_requested:
+		_perf_sampler = PerfSampler.new()
+		_perf_sampler.name = "M1_PerformanceSampler"
+		add_child(_perf_sampler)
+		_perf_sampler.finished.connect(func(_report: Dictionary) -> void:
+			var ok: bool = _perf_sampler.write_report()
+			_hud.set_status("M1 performance report: user://m1_performance_report.json" if ok else "M1 performance report failed to write.", not ok)
+		)
 	Input.joy_connection_changed.connect(_on_controller_connection)
 	if _smoke_mode:
 		# A compatible checkpoint must survive UI input while bootstrap is still loading.
@@ -92,6 +103,8 @@ func _ready() -> void:
 	_connect_interface()
 	_clear_input()
 	_ready_complete = true
+	if _perf_sampler != null:
+		_perf_sampler.begin("M1 art + cinematic + companion")
 	if _smoke_mode:
 		_run_smoke.call_deferred()
 	elif not _capture_path.is_empty():
@@ -495,6 +508,8 @@ func _read_arguments() -> void:
 	for argument: String in OS.get_cmdline_user_args():
 		if argument == "--smoke-test":
 			_smoke_mode = true
+		elif argument == "--profile-m1":
+			_profile_requested = true
 		elif argument.begins_with("--capture-path="):
 			_capture_path = argument.trim_prefix("--capture-path=")
 	_automation_mode = _smoke_mode or not _capture_path.is_empty()

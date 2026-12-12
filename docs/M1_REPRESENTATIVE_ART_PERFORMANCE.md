@@ -1,0 +1,25 @@
+# ATS-M1-07 — representative artwork and performance baseline
+
+Status **In progress**; M1-05/M1-06 Windows and Android acceptance **not run**. No accepted asset or sustained performance measurements are claimed.
+
+## Implemented
+
+- `game/src/art/m1_representative_civilian.gd` builds an original, lightweight character silhouette with torso, head, clothing, backpack and articulated arms/legs from basic meshes. Used by the temporary M1 companion instead of its original capsule visual. Collision remains unchanged. The procedural model is a **representative placeholder**, not Blender-authored final art, rig or animation.
+- `game/src/performance/m1_perf_sampler.gd` collects 120 active half-second samples (approximately 60 seconds of unpaused scene time) of Godot's main-thread process/physics monitors and static memory. Stores only local report `user://m1_performance_report.json` when explicitly started by `--profile-m1`. It does not measure GPU total frame time or phone temperature; record those separately.
+- `game/tests/test_m1_representative_art.gd` asserts parts, movement, sample percentile, and absence of invented data.
+
+## Test locally (Windows)
+
+```powershell
+godot --headless --editor --path game --quit
+godot --headless --path game --script res://tests/test_m1_representative_art.gd
+godot --headless --path game --script res://tests/test_m1_companion_lifecycle.gd
+godot --headless --path game --script res://tests/test_m1_cinematic_lifecycle.gd
+godot --path game -- --profile-m1
+```
+
+In the final run, move around, open the destroyed phase and trigger the cinematic; retain the report and record actual Windows hardware/GPU and FPS/frame-time observations. On Android use a locally exported debug APK, check CPU/GPU capture via Android Profiler or platform tools, record phone model, temperature trend, touch and visual observations. Repeat a longer 10–15 minute stress session; the opt-in 60s sampler is not a substitute for a sustained thermal test. Never delete or overwrite live user save data for performance tests.
+
+## Remaining acceptance gaps
+
+Representative Blender source model; actual authored modular environment review; headless engine parser/import; physical Windows and Android character/camera/collider inspection; GPU frame time, heap memory, sustained thermal trends, device input tests. See `docs/M1_CINEMATIC_ACCEPTANCE.md`. Task cannot be accepted without evidence.

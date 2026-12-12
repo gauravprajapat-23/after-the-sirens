@@ -8,6 +8,7 @@ const Sessions := preload("res://src/app/m0_session.gd")
 const WorldScript := preload("res://src/app/m0_world.gd")
 const PlayerScript := preload("res://src/player/m0_player.gd")
 const CompanionScript := preload("res://src/companions/m1_companion.gd")
+const CinematicScript := preload("res://src/cinematics/m1_attack_intro.gd")
 const HudScript := preload("res://src/ui/m0_hud.gd")
 const InputSmoke := preload("res://src/app/m0_input_smoke.gd")
 const InteractionTargets := preload("res://src/interaction/m1_target_selector.gd")
@@ -17,6 +18,7 @@ var _store: SaveStore
 var _world: WorldScript
 var _player: PlayerScript
 var _companion: CompanionScript
+var _cinematic: CinematicScript
 var _hud: HudScript
 var _session_directory: String
 var _session_read_only: bool = false
@@ -49,6 +51,10 @@ func _ready() -> void:
 	add_child(_companion)
 	_hud = HudScript.new()
 	add_child(_hud)
+	_cinematic = CinematicScript.new()
+	add_child(_cinematic)
+	_cinematic.completed.connect(_finish_attack_intro)
+	_cinematic.skip_requested.connect(_finish_attack_intro)
 	Input.joy_connection_changed.connect(_on_controller_connection)
 	if _smoke_mode:
 		# A compatible checkpoint must survive UI input while bootstrap is still loading.
@@ -98,6 +104,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("m0_pause"):
 		_set_paused(not get_tree().paused)
+	elif _cinematic != null and _cinematic.is_running():
+		if event.is_action_pressed("m1_cinematic_skip"):
+			_finish_attack_intro()
+		else:
+			return
+	elif event.is_action_pressed("m1_cinematic_start") and not get_tree().paused:
+		_start_attack_intro()
 	elif event.is_action_pressed("m0_save"):
 		_save_game()
 	elif event.is_action_pressed("m1_advance_phase") and not get_tree().paused:
@@ -195,6 +208,7 @@ func _load_game(show_success: bool = true, chapter_start: bool = false) -> Dicti
 		if not chapter_start:
 			_session_read_only = false
 		_state = StateModel.normalized(loaded)
+		_resume_after_cinematic()
 		_world.set_preview_phase(str(_state["scene_phase"]))
 		var requested := _position_from_state(_state)
 		var safe: Vector3 = _safe_restore_position(requested)
@@ -205,6 +219,8 @@ func _load_game(show_success: bool = true, chapter_start: bool = false) -> Dicti
 		if _companion != null:
 			_companion.restore_checkpoint(_safe_companion_snapshot(_state["companion"]), str(_state["scene_phase"]))
 		_update_presentation()
+		if _state["progress"]["pending_event"] == "attack_intro":
+			_start_attack_intro()
 		if show_success or result.get("recovered", false):
 			var message := "Chapter-start recovery loaded (not yet saved as current progress)." if chapter_start else str(result.get("message", "Checkpoint loaded."))
 			if safe.distance_to(requested) > 0.1:
@@ -238,6 +254,7 @@ func _new_session() -> void:
 	_store = fresh_store
 	_session_directory = directory
 	_state = fresh_state
+	_resume_after_cinematic()
 	_session_read_only = false
 	_selection_locked = false
 	_player.place_at(_position_from_state(_state))
@@ -272,6 +289,58 @@ func _advance_phase() -> bool:
 	_update_presentation()
 	_hud.set_status("Neighborhood phase: %s. Saved: %s" % [str(_state["scene_phase"]), str(saved.get("ok", false))], not saved.get("ok", false))
 	return true
+
+func _start_attack_intro() -> bool:
+	if get_tree().paused or _selection_locked or _session_read_only:
+		return false
+	if _state["progress"]["applied_events"].has("attack_intro") or _state["scene_phase"] != "ordinary":
+		_hud.set_status("Intro already completed or unavailable for this district.")
+		return false
+	var pending: Dictionary = StateModel.start_event(_snapshot(), "attack_intro")
+	if pending.is_empty():
+		return false
+	# Persist pending before removing control; never run unsaved irreversible events.
+	var result: Dictionary = _store.save_state(pending)
+	if not result.get("ok", false):
+		_hud.set_status("Cannot start intro without a safe checkpoint.", true)
+		return false
+	_state = pending
+	_clear_input()
+	_player.set_physics_process(false)
+	_companion.set_physics_process(false)
+	_hud.visible = false
+	_cinematic.start()
+	return true
+
+func _finish_attack_intro() -> void:
+	if _cinematic == null or not _cinematic.is_running():
+		return
+	# Completion state is one transaction across event receipt, route and phase.
+	var completed: Dictionary = StateModel.complete_attack_intro(_state)
+	if completed.is_empty():
+		_hud.set_status("Cinematic completion could not be validated.", true)
+		_resume_after_cinematic()
+		return
+	var result: Dictionary = _store.save_state(completed)
+	if not result.get("ok", false):
+		_hud.set_status("Cinematic result not saved; replay pending transition on load.", true)
+		_resume_after_cinematic()
+		return
+	_state = completed
+	_resume_after_cinematic()
+	_world.set_preview_phase(str(_state["scene_phase"]))
+	_player.place_at(_safe_restore_position(_world.phase_safe_anchor(_player.global_position)))
+	_companion.restore_checkpoint(_safe_companion_snapshot(_state["companion"]), str(_state["scene_phase"]))
+	_update_presentation()
+	_hud.set_status("After the Sirens: find the shelter. Outcome checkpoint saved.")
+
+func _resume_after_cinematic() -> void:
+	if _cinematic != null:
+		_cinematic.stop()
+	_player.set_physics_process(true)
+	_companion.set_physics_process(true)
+	_hud.visible = true
+	_clear_input()
 
 func _toggle_companion() -> void:
 	if _companion == null or get_tree().paused:

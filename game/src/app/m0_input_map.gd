@@ -10,6 +10,8 @@ static func install() -> void:
 	_key("m0_crouch", KEY_C)
 	_key("m1_hop", KEY_SPACE)
 	_key("m1_companion", KEY_G)
+	_key("m1_cinematic_start", KEY_F7)
+	_key("m1_cinematic_skip", KEY_SPACE)
 	_key("m0_look_left", KEY_LEFT)
 	_key("m0_look_right", KEY_RIGHT)
 	_key("m0_look_up", KEY_UP)

@@ -159,6 +159,28 @@ static func finish_event(payload: Dictionary, event_id: String) -> Dictionary:
 	progress["applied_events"].append(event_id)
 	return _commit_progress(state, progress)
 
+## Watch and skip share a single atomic completion; phase and group route move
+## with the event receipt, never in separately saved intermediate states.
+static func complete_attack_intro(payload: Dictionary) -> Dictionary:
+	var state: Dictionary = normalized(payload)
+	if state.is_empty():
+		return {}
+	if state["progress"]["applied_events"].has("attack_intro"):
+		return state
+	if state["progress"]["pending_event"] != "attack_intro" or state["scene_phase"] != "ordinary":
+		return {}
+	if int(state["state_revision"]) >= MAX_REVISION:
+		return {}
+	state["progress"]["pending_event"] = ""
+	state["progress"]["applied_events"].append("attack_intro")
+	state["scene_phase"] = "disrupted"
+	if state["companion"]["route"] == "courtyard_east_passage":
+		state["companion"]["route"] = "courtyard_west_shelter"
+		if state["companion"]["mode"] != "wait":
+			state["companion"]["mode"] = "regroup"
+	state["state_revision"] = int(state["state_revision"]) + 1
+	return state
+
 static func validate(payload: Dictionary) -> bool:
 	# Prior M0/M1 snapshots had six or seven fields; only known additive fields migrate.
 	if payload.size() < FIELDS.size() - 2 or payload.size() > FIELDS.size():

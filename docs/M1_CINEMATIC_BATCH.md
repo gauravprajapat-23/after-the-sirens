@@ -1,0 +1,7 @@
+# ATS-M1-05 — Attack intro cinematic test slice
+
+Implemented a short original title-card/subtitle sequence triggered with F7 and skippable with Space or a touch/click Skip button. It deliberately uses low-cost fade/title visuals rather than pretending final attack art, animation or voice assets exist.
+
+The main controller saves a pending event before disabling movement, and watch/skip both call a single completion domain transaction that marks the receipt, switches the district to disrupted and closes the east companion route. Only a successfully saved completion is projected into the scene. On load, an unfinished pending event replays from the beginning; an applied receipt never replays. Pause holds the sequence timer, and the handoff restores the player's validated safe position and normal UI/control. Ordinary-world time does not tick during the sequence.
+
+Still pending before milestone acceptance: authored camera shots and impact VFX, full controller/touch accessibility and back/pause test, interruption recovery under native Android process termination, Windows/Android device runs, subtitle accessibility/reduced-flash settings, measured frame pacing and a passing full regression run. The sequence is a **functional prototype**, not production cinematics.

@@ -23,3 +23,9 @@ In the final run, move around, open the destroyed phase and trigger the cinemati
 ## Remaining acceptance gaps
 
 Representative Blender source model; actual authored modular environment review; headless engine parser/import; physical Windows and Android character/camera/collider inspection; GPU frame time, heap memory, sustained thermal trends, device input tests. See `docs/M1_CINEMATIC_ACCEPTANCE.md`. Task cannot be accepted without evidence.
+
+## Modular environment and staged effects
+
+Added a procedural storefront (walls, window, door, awning, rubble) as a lightweight representative scene, instantiated only when the existing Blender street package is missing. It does not duplicate authored art or alter collision/navigation. The cinematic drives its bounded ambient glow and dust from the deterministic timeline and resets the effects on handoff. This remains placeholder art.
+
+Run `godot --headless --path game --script res://tests/test_m1_modular_environment.gd` then existing M1 suites. Visual overlap, performance, original Blender assets, mobile GPU and thermal results remain unverified.

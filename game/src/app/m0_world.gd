@@ -6,6 +6,7 @@ const MANIFEST_PATH := "res://assets/models/m0_scale_courtyard.metadata.json"
 const PhaseRules := preload("res://src/world/m1_phase_manifest.gd")
 const RouteRules := preload("res://src/world/m1_route_graph.gd")
 const NavigationBuilder := preload("res://src/world/m1_navigation_surface.gd")
+const RepresentativeStore := preload("res://src/art/m1_representative_storefront.gd")
 const STREET_COMMON := "res://assets/models/m1_neral_street_shared.glb"
 const STREET_INTACT := "res://assets/models/m1_neral_street_intact.glb"
 const STREET_DAMAGED := "res://assets/models/m1_neral_street_damaged.glb"
@@ -23,6 +24,7 @@ var _street_damaged: Node3D
 var street_asset_loaded: bool = false
 var _active_routes: Dictionary = {}
 var _navigation_region: NavigationRegion3D
+var _representative_store: Node3D
 
 func _ready() -> void:
 	_build_lighting()
@@ -49,12 +51,15 @@ func _ready() -> void:
 	_build_phase_preview()
 	_build_navigation_region()
 	_load_street_package()
+	_build_representative_module()
 	set_preview_phase("ordinary")
 
 func set_preview_phase(phase: String) -> bool:
 	if not PhaseRules.valid(phase) or _phase_preview == null:
 		return false
 	_current_phase = phase
+	if _representative_store != null:
+		_representative_store.set_phase(phase)
 	_active_routes = RouteRules.routes_for_phase(phase)
 	if _navigation_region != null:
 		_navigation_region.navigation_mesh = NavigationBuilder.create_mesh(phase)
@@ -74,6 +79,21 @@ func set_preview_phase(phase: String) -> bool:
 		elif item.name == "DamagedSign":
 			item.visible = blocked and not street_asset_loaded
 	return true
+
+func _build_representative_module() -> void:
+	# Only shown when the existing Blender street package is unavailable.
+	if street_asset_loaded:
+		return
+	_representative_store = RepresentativeStore.new()
+	_representative_store.position = Vector3(-4.5, 0.0, -4.0)
+	add_child(_representative_store)
+
+func set_cinematic_effect_intensity(value: float) -> void:
+	if _representative_store != null:
+		_representative_store.set_effect_intensity(value)
+
+func representative_module_active() -> bool:
+	return _representative_store != null
 
 func _build_navigation_region() -> void:
 	_navigation_region = NavigationRegion3D.new()

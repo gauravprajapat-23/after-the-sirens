@@ -113,6 +113,11 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _ready_complete:
 		_hud.set_context(_radio_in_range(), bool(_state["radio_repaired"]))
+		if _cinematic != null and _cinematic.is_running():
+			var intensity: float = CinematicScript.impact_strength(_cinematic.elapsed(), _cinematic.reduced_effects())
+			_world.set_cinematic_effect_intensity(intensity * 4.0)
+		else:
+			_world.set_cinematic_effect_intensity(0.0)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not _ready_complete or event.is_echo():
@@ -375,6 +380,7 @@ func _resume_after_cinematic() -> void:
 	_player.set_physics_process(true)
 	_companion.set_physics_process(true)
 	_hud.visible = true
+	_world.set_cinematic_effect_intensity(0.0)
 	_clear_input()
 
 func _order_companion_help() -> void:

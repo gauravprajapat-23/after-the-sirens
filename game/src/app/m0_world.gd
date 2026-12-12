@@ -7,6 +7,7 @@ const PhaseRules := preload("res://src/world/m1_phase_manifest.gd")
 const RouteRules := preload("res://src/world/m1_route_graph.gd")
 const NavigationBuilder := preload("res://src/world/m1_navigation_surface.gd")
 const RepresentativeStore := preload("res://src/art/m1_representative_storefront.gd")
+const AmbientImpact := preload("res://src/art/m1_ambient_impact.gd")
 const STREET_COMMON := "res://assets/models/m1_neral_street_shared.glb"
 const STREET_INTACT := "res://assets/models/m1_neral_street_intact.glb"
 const STREET_DAMAGED := "res://assets/models/m1_neral_street_damaged.glb"
@@ -25,6 +26,7 @@ var street_asset_loaded: bool = false
 var _active_routes: Dictionary = {}
 var _navigation_region: NavigationRegion3D
 var _representative_store: RepresentativeStore
+var _ambient_impact: AmbientImpact
 
 func _ready() -> void:
 	_build_lighting()
@@ -52,6 +54,7 @@ func _ready() -> void:
 	_build_navigation_region()
 	_load_street_package()
 	_build_representative_module()
+	_build_ambient_impact()
 	set_preview_phase("ordinary")
 
 func set_preview_phase(phase: String) -> bool:
@@ -88,9 +91,21 @@ func _build_representative_module() -> void:
 	_representative_store.position = Vector3(-4.5, 0.0, -4.0)
 	add_child(_representative_store)
 
-func set_cinematic_effect_intensity(value: float) -> void:
+func _build_ambient_impact() -> void:
+	_ambient_impact = AmbientImpact.new()
+	_ambient_impact.position = Vector3(0.0, 0.0, -4.1)
+	add_child(_ambient_impact)
+
+func set_cinematic_effect_intensity(value: float, reduced: bool = true) -> void:
+	# Independent of full/partial/missing Blender street imports.
+	if _ambient_impact != null:
+		_ambient_impact.set_intensity(value, reduced)
+	# The shared effect supersedes the fallback's original planes.
 	if _representative_store != null:
-		_representative_store.set_effect_intensity(value)
+		_representative_store.set_effect_intensity(0.0)
+
+func ambient_effect_available() -> bool:
+	return _ambient_impact != null
 
 func representative_module_active() -> bool:
 	return _representative_store != null

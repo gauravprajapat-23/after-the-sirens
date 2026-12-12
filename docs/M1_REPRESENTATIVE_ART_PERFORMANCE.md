@@ -33,3 +33,7 @@ Run `godot --headless --path game --script res://tests/test_m1_modular_environme
 ## M1-07 validation fixes
 
 The imported Blender street now renders only when all three required fragments load. Partial packages are hidden before the fallback storefront is added, avoiding duplicate meshes in the preview. This affects visuals only, not physics or navigation. The opt-in performance report now also includes observed frame-interval peaks per 0.5-second sample, separate from Godot's CPU process/physics monitor. These values can reveal stutter but do not constitute true GPU frame time, FPS percentile, Android temperature, or a sustained performance acceptance result. Re-run an engine import and visual inspection before marking the batch verified.
+
+## Shared lightweight ambient effects, full import parity
+
+`m1_ambient_impact.gd` now provides the same original 2-quad, no-strobe impact layer regardless of whether the Blender street package is complete, partial, or absent. The renderer uses explicitly alpha-transparent unshaded materials and reduced-effects opacity limits; setting intensity to zero hides both quads. Existing collision and navigation remain untouched. The older fallback-specific glow/dust are kept disabled to avoid double-rendering. `test_m1_ambient_impact.gd` checks opacity bounds, invalid inputs, visibility reset, and standalone operation. Art review and both physical device gate results remain Not run.

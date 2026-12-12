@@ -115,7 +115,7 @@ func _process(_delta: float) -> void:
 		_hud.set_context(_radio_in_range(), bool(_state["radio_repaired"]))
 		if _cinematic != null and _cinematic.is_running():
 			var intensity: float = CinematicScript.impact_strength(_cinematic.elapsed(), _cinematic.reduced_effects())
-			_world.set_cinematic_effect_intensity(intensity * 4.0)
+			_world.set_cinematic_effect_intensity(intensity * 4.0, _cinematic.reduced_effects())
 		else:
 			_world.set_cinematic_effect_intensity(0.0)
 

@@ -178,6 +178,10 @@ func _try_repair() -> bool:
 		_hud.set_status("The repair could not be recorded. No resource or action was duplicated.", true)
 		return false
 	_state = next_state
+	# The repair transaction may complete a companion help order. Project that
+	# committed mode to the live proxy before _snapshot captures it again.
+	if _companion != null:
+		_companion.restore_checkpoint(_safe_companion_snapshot(_state["companion"]), str(_state["scene_phase"]))
 	_update_presentation()
 	var result: Dictionary = _save_game(false)
 	_hud.set_status("Signal restored. Repair recorded once and checkpoint saved." if result.get("ok", false) else "Radio repaired in this session. " + str(result.get("message", "Saving failed.")), not result.get("ok", false))

@@ -19,3 +19,7 @@ A pending intro loaded from a validated checkpoint now reuses that receipt witho
 ## Save-failure hardening and lifecycle behavior
 
 When completion cannot be committed, the cinematic remains active with player and companion movement disabled, retaining the verified pending receipt and presenting a retry button; successful retry completes the same event once. Focus/background changes during playback pause and clear inputs but do not write new mid-cinematic actor snapshots. A later load still replays the saved pending event. The UI needs physical touch and controller verification, particularly the retry button under failed I/O. This behavior deliberately prevents gameplay from continuing in the ordinary phase after an unsaved destruction handoff.
+
+## Automated scene-level lifecycle suite
+
+`game/tests/test_m1_cinematic_lifecycle.gd` constructs an actual CanvasLayer, Camera3D and Node3D world; it asserts accessible defaults, camera takeover/release, pause freezing, exactly-once completion, checkpoint-failure retry and restart from zero. Run with Godot headless and retain stdout/stderr as test evidence. It does not replace device touch, GUI layout or Android kill/restart testing.

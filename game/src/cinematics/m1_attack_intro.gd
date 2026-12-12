@@ -105,6 +105,7 @@ func _ready() -> void:
 	_save_notice.visible = false
 	_backdrop.add_child(_save_notice)
 	_retry_button = _button("RETRY CHECKPOINT", Vector2(-236, 90), Vector2(-24, 144))
+	_retry_button.name = "RetryCheckpointButton"
 	_retry_button.pressed.connect(func() -> void:
 		if _running and not get_tree().paused:
 			skip_requested.emit()

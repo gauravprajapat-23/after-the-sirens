@@ -4,6 +4,8 @@ const Policy := preload("res://src/companions/m1_companion_policy.gd")
 const Graph := preload("res://src/world/m1_route_graph.gd")
 const SPEED := 2.15
 const STOP_DISTANCE := 1.75
+const REGROUP_DISTANCE := 0.62
+const STALL_TIMEOUT := 3.0
 var _leader: CharacterBody3D
 var _world: Node3D
 var _agent: NavigationAgent3D
@@ -14,6 +16,8 @@ var _destination: Vector3 = Vector3.ZERO
 var _target_elapsed: float = 0.0
 var _stuck_elapsed: float = 0.0
 var _last_sample_position: Vector3 = Vector3.ZERO
+var _fallback_active: bool = false
+var _fallback_stalls: int = 0
 
 func configure(leader: CharacterBody3D, scene_world: Node3D) -> void:
 	_leader = leader
@@ -76,9 +80,31 @@ func restore_checkpoint(payload: Dictionary, phase: String) -> bool:
 	var safe: Vector3 = Policy.target_for_player(requested, phase)
 	global_position = safe
 	velocity = Vector3.ZERO
+	_stuck_elapsed = 0.0
+	_fallback_stalls = 0
+	_fallback_active = (_mode == Policy.REGROUP)
+	_destination = Policy.regroup_target(global_position, phase) if _fallback_active else Vector3.ZERO
+	_last_sample_position = global_position
 	_target_elapsed = 1.0
 	reset_physics_interpolation()
 	return true
+
+func fallback_active() -> bool:
+	return _fallback_active
+
+func target_position() -> Vector3:
+	return _destination
+
+## Keep the fallback target pinned until arrival; no automatic teleport.
+func begin_safe_regroup() -> void:
+	_mode = Policy.REGROUP
+	_route = Graph.SAFE_ROUTE
+	_fallback_active = true
+	_destination = Policy.regroup_target(global_position, _phase)
+	_stuck_elapsed = 0.0
+	_target_elapsed = 0.0
+	if _agent != null:
+		_agent.target_position = _destination
 
 func mode() -> String:
 	return _mode
@@ -91,6 +117,8 @@ func order_help(radio_repaired: bool) -> bool:
 		return false
 	_mode = Policy.HELP
 	_route = Graph.SAFE_ROUTE
+	_fallback_active = false
+	_fallback_stalls = 0
 	_stuck_elapsed = 0.0
 	_target_elapsed = 1.0
 	return true
@@ -107,6 +135,8 @@ func cycle_order(radio_repaired: bool) -> String:
 
 func set_waiting(waiting: bool) -> void:
 	_mode = Policy.WAIT if waiting else Policy.FOLLOW
+	_fallback_active = false
+	_fallback_stalls = 0
 	_stuck_elapsed = 0.0
 	velocity = Vector3.ZERO
 
@@ -122,12 +152,11 @@ func on_world_phase(phase: String) -> void:
 		velocity = Vector3.ZERO
 		return
 	if _mode == Policy.HELP and phase != "ordinary":
-		_mode = Policy.REGROUP
+		begin_safe_regroup()
 	if selected != _route:
-		_route = selected
-		_mode = Policy.REGROUP
-		_stuck_elapsed = 0.0
-		_target_elapsed = 1.0
+		begin_safe_regroup()
+	elif _mode == Policy.REGROUP:
+		begin_safe_regroup()
 
 func set_route_choice(route: String) -> bool:
 	if not Graph.can_use(_phase, route):
@@ -135,6 +164,9 @@ func set_route_choice(route: String) -> bool:
 	_route = route
 	if _mode == Policy.REGROUP:
 		_mode = Policy.FOLLOW
+	_fallback_active = false
+	_fallback_stalls = 0
+	_stuck_elapsed = 0.0
 	return true
 
 func _physics_process(delta: float) -> void:
@@ -145,7 +177,7 @@ func _physics_process(delta: float) -> void:
 		return
 	# In ordinary streets a companion can infer the chosen east corridor
 	# from the leader's location; a later destruction phase revokes it.
-	if _phase == "ordinary":
+	if _phase == "ordinary" and not _fallback_active and _mode == Policy.FOLLOW:
 		if _leader.global_position.x > 3.5:
 			_route = Graph.EAST_ROUTE
 		elif _leader.global_position.x < 1.0:
@@ -153,14 +185,21 @@ func _physics_process(delta: float) -> void:
 	_target_elapsed += delta
 	if _target_elapsed >= 0.45:
 		_target_elapsed = 0.0
-		_destination = Policy.help_target(_phase) if _mode == Policy.HELP else Policy.target_for_player(_leader.global_position, _phase)
+		if not _fallback_active:
+			_destination = Policy.help_target(_phase) if _mode == Policy.HELP else Policy.target_for_player(_leader.global_position, _phase)
 		_agent.target_position = _destination
 	var destination: Vector3 = _destination
-	if global_position.distance_to(destination) <= STOP_DISTANCE:
+	var arrival_distance: float = REGROUP_DISTANCE if _fallback_active else STOP_DISTANCE
+	if global_position.distance_to(destination) <= arrival_distance:
 		if _mode == Policy.HELP:
 			velocity.x = 0.0
 			velocity.z = 0.0
 			_stuck_elapsed = 0.0
+		if _fallback_active:
+			_fallback_active = false
+			_fallback_stalls = 0
+			_stuck_elapsed = 0.0
+			_target_elapsed = 1.0
 		if _mode == Policy.REGROUP:
 			_mode = Policy.FOLLOW
 		velocity.x = move_toward(velocity.x, 0.0, delta * 8.0)
@@ -181,16 +220,20 @@ func _physics_process(delta: float) -> void:
 	# fallback, never teleporting and never changing story or inventory.
 	if _mode == Policy.FOLLOW or _mode == Policy.REGROUP or _mode == Policy.HELP:
 		var moved: float = Vector2(global_position.x - _last_sample_position.x, global_position.z - _last_sample_position.z).length()
-		if global_position.distance_to(destination) > STOP_DISTANCE and moved < 0.012:
+		if global_position.distance_to(destination) > arrival_distance and moved < 0.012:
 			_stuck_elapsed += delta
 		else:
 			_stuck_elapsed = 0.0
-		if _stuck_elapsed >= 3.0:
-			_mode = Policy.REGROUP
-			_route = Graph.SAFE_ROUTE
-			_destination = Graph.closest_safe_anchor(global_position, _phase)
-			_agent.target_position = _destination
-			_stuck_elapsed = 0.0
+		if _stuck_elapsed >= STALL_TIMEOUT:
+			if _fallback_active:
+				# A second blocked path is not a reason to repeatedly retry.
+				_fallback_stalls += 1
+				_mode = Policy.WAIT
+				_fallback_active = false
+				velocity = Vector3.ZERO
+				_stuck_elapsed = 0.0
+			else:
+				begin_safe_regroup()
 	_last_sample_position = global_position
 	if is_on_floor():
 		velocity.y = -0.1

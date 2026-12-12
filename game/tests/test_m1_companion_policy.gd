@@ -15,6 +15,7 @@ func _initialize() -> void:
 	_check(Policy.target_for_player(Vector3(0, 0.05, 4), "ordinary") == Vector3(0, 0.05, 4), "valid leader target preserved")
 	_check(Policy.next_order(Policy.FOLLOW) == Policy.WAIT and Policy.next_order(Policy.WAIT) == Policy.HELP, "follow wait help rotation")
 	_check(Policy.next_order(Policy.HELP) == Policy.FOLLOW, "help cycles back to follow")
+	_check(Policy.regroup_target(Vector3(5.2, 0.05, -3.1), "disrupted") == Graph.closest_safe_anchor(Vector3(5.2, 0.05, -3.1), "disrupted"), "regroup uses stable authored safe anchor")
 	_check(Policy.help_available("ordinary", false), "radio assistance can be requested before repair")
 	_check(not Policy.help_available("disrupted", false) and not Policy.help_available("ordinary", true), "assistance cannot bypass chapter prerequisites")
 	_check(Policy.next_mode(Policy.HELP, "disrupted", Graph.SAFE_ROUTE) == Policy.REGROUP, "damage revokes help intent")

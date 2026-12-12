@@ -39,6 +39,15 @@ func _exercise() -> void:
 	_check(damaged["companion"]["mode"] == "regroup", "domain atomic phase transition matches runtime")
 	_check(proxy.restore_checkpoint(damaged["companion"], "disrupted"), "restores saved group intent")
 	_check(proxy.mode() == "regroup", "regroup persists through restoration")
+	_check(proxy.fallback_active(), "restored regroup retains a dedicated safe waypoint")
+	var initial_waypoint: Vector3 = proxy.target_position()
+	_check(Graph.routes_for_phase("disrupted").has(Graph.SAFE_ROUTE), "fallback waypoint comes from valid west route")
+	_check(initial_waypoint == Graph.closest_safe_anchor(proxy.global_position, "disrupted"), "regroup waypoint is an authored safe anchor")
+	# A leader movement must not override the active fallback waypoint.
+	leader.global_position = Vector3(5.3, 0.05, -3.12)
+	proxy._target_elapsed = 1.0
+	proxy._physics_process(0.016)
+	_check(proxy.target_position() == initial_waypoint or not proxy.fallback_active(), "leader movement cannot immediately replace safe regroup target")
 	_check(not proxy.set_route_choice(Graph.EAST_ROUTE), "blocked east route cannot be selected")
 	_check(proxy.set_route_choice(Graph.SAFE_ROUTE), "west route remains selectable")
 	_check(proxy.mode() == "follow", "successful regroup route choice resumes follow")

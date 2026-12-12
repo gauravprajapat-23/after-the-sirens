@@ -36,6 +36,10 @@ static func next_mode(mode: String, phase: String, requested_route: String) -> S
 		return REGROUP
 	return mode
 
+## Select an authored safe waypoint, without immediately restoring leader pursuit.
+static func regroup_target(at: Vector3, phase: String) -> Vector3:
+	return RouteGraph.closest_safe_anchor(at, phase)
+
 static func target_for_player(player_at: Vector3, phase: String) -> Vector3:
 	if not player_at.is_finite():
 		return RouteGraph.closest_safe_anchor(Vector3(INF, 0, 0), phase)

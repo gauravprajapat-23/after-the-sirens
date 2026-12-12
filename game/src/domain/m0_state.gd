@@ -174,6 +174,8 @@ static func complete_attack_intro(payload: Dictionary) -> Dictionary:
 	state["progress"]["pending_event"] = ""
 	state["progress"]["applied_events"].append("attack_intro")
 	state["scene_phase"] = "disrupted"
+	if state["companion"]["mode"] == "help":
+		state["companion"]["mode"] = "regroup"
 	if state["companion"]["route"] == "courtyard_east_passage":
 		state["companion"]["route"] = "courtyard_west_shelter"
 		if state["companion"]["mode"] != "wait":

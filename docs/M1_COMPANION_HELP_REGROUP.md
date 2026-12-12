@@ -9,3 +9,7 @@ Run `test_m1_companion_policy.gd`, `test_m1_group_save.gd`, `test_m1_route_graph
 ## Scene-level lifecycle exercise
 
 `game/tests/test_m1_companion_lifecycle.gd` instantiates an actual CharacterBody3D companion with its NavigationAgent3D and runs follow/wait/help, destroyed route regroup, checkpoint restore, route validation and unchanged radio transaction assertions. The test intentionally does not certify that an agent reaches a target in a baked production navigation scene. Run it with the rest of the M1 suites before Android/Windows manual acceptance.
+
+## Pinned fallback and repeated obstruction guard
+
+Once a follow/help route stalls, the companion enters Regroup with a fixed authored safe waypoint. Periodic follow updates no longer replace that waypoint until arrival. Arriving near the waypoint resumes Follow; if fallback itself stalls, the companion switches to Wait rather than repeatedly attempting the same blocked path. Regroup checkpoint restoration reconstructs the safe waypoint from a stable route ID instead of storing a live NavigationAgent path. Cinematic completion now atomically clears Help mode when destruction begins. Added policy, domain, and scene-test assertions; engine execution and actual route traversal remain unverified.

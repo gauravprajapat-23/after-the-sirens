@@ -26,6 +26,11 @@ func _initialize() -> void:
 	_check(State.validate(watched), "completed snapshot validates")
 	_check(watched["progress"]["supplies"] == pending["progress"]["supplies"], "watch/skip do not spend supplies")
 	_check(watched["companion"]["mode"] == "regroup", "blocked route regroups after handoff")
+	var help_seed: Dictionary = State.repair_radio(State.fresh())
+	help_seed["companion"]["mode"] = "help"
+	var help_pending: Dictionary = State.start_event(help_seed, "attack_intro")
+	var help_completed: Dictionary = State.complete_attack_intro(help_pending)
+	_check(help_completed["companion"]["mode"] == "regroup" and State.validate(help_completed), "cinematic destruction cancels help mode atomically")
 	var directory := "user://m1_cinematic_tests/%d_%d" % [OS.get_process_id(), Time.get_ticks_usec()]
 	var store = Store.new(directory)
 	_check(store.save_state(pending).get("ok", false), "pending cinematic checkpoint saved")

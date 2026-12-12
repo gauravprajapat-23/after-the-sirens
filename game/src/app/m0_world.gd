@@ -134,6 +134,12 @@ func _load_street_package() -> void:
 	_street_intact = _load_street_scene(STREET_INTACT)
 	_street_damaged = _load_street_scene(STREET_DAMAGED)
 	street_asset_loaded = shared != null and _street_intact != null and _street_damaged != null
+	# A partially imported three-piece street is not a valid renderable
+	# package. Hide every fragment before showing the visual-only fallback.
+	if not street_asset_loaded:
+		for fragment: Node3D in [shared, _street_intact, _street_damaged]:
+			if fragment != null:
+				fragment.visible = false
 	if street_asset_loaded:
 		# Hide only obsolete procedural signage and placeholder debris visual.
 		for item: Node in _phase_preview.get_children():

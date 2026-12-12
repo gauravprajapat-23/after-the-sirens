@@ -30,6 +30,7 @@ func _exercise() -> void:
 	_check(sampler.running(), "opt-in sample begins")
 	_check(not sampler.write_report(), "active sample cannot publish incomplete results")
 	_check(sampler.report()["sample_count"] == 0, "no fabricated measurements")
+	_check(sampler.report()["worst_frame_interval_p95_ms"] == 0.0, "empty intervals are not fabricated")
 	sampler.set_process(false)
 	print("M1_REPRESENTATIVE_ART: %d passed %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)

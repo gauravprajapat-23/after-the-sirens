@@ -29,3 +29,7 @@ Representative Blender source model; actual authored modular environment review;
 Added a procedural storefront (walls, window, door, awning, rubble) as a lightweight representative scene, instantiated only when the existing Blender street package is missing. It does not duplicate authored art or alter collision/navigation. The cinematic drives its bounded ambient glow and dust from the deterministic timeline and resets the effects on handoff. This remains placeholder art.
 
 Run `godot --headless --path game --script res://tests/test_m1_modular_environment.gd` then existing M1 suites. Visual overlap, performance, original Blender assets, mobile GPU and thermal results remain unverified.
+
+## M1-07 validation fixes
+
+The imported Blender street now renders only when all three required fragments load. Partial packages are hidden before the fallback storefront is added, avoiding duplicate meshes in the preview. This affects visuals only, not physics or navigation. The opt-in performance report now also includes observed frame-interval peaks per 0.5-second sample, separate from Godot's CPU process/physics monitor. These values can reveal stutter but do not constitute true GPU frame time, FPS percentile, Android temperature, or a sustained performance acceptance result. Re-run an engine import and visual inspection before marking the batch verified.

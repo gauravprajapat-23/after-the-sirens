@@ -5,6 +5,8 @@ const INTERVAL: float = 0.5
 const MAX_SAMPLES: int = 120
 var _elapsed: float = 0.0
 var _samples: Array[float] = []
+var _frame_intervals: Array[float] = []
+var _worst_interval_ms: float = 0.0
 var _memory_max: float = 0.0
 var _active: bool = false
 var _label: String = "unset"
@@ -13,6 +15,8 @@ func begin(label: String = "m1_representative") -> void:
 	_label = label.substr(0, 64)
 	_elapsed = 0.0
 	_samples.clear()
+	_frame_intervals.clear()
+	_worst_interval_ms = 0.0
 	_memory_max = 0.0
 	_active = true
 
@@ -22,13 +26,21 @@ func running() -> bool:
 func _process(delta: float) -> void:
 	if not _active or get_tree().paused:
 		return
+	# Delta is the observed wall-clock frame interval while the scene is
+	# running, distinct from the CPU processing cost reported by Godot.
+	var frame_ms: float = maxf(delta, 0.0) * 1000.0
+	if not is_finite(frame_ms):
+		return
+	_worst_interval_ms = maxf(_worst_interval_ms, frame_ms)
 	_elapsed += maxf(delta, 0.0)
 	if _elapsed < INTERVAL:
 		return
 	_elapsed -= INTERVAL
-	var frame_ms: float = float(Performance.get_monitor(Performance.TIME_PROCESS)) * 1000.0
+	var process_ms: float = float(Performance.get_monitor(Performance.TIME_PROCESS)) * 1000.0
 	var physics_ms: float = float(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)) * 1000.0
-	_samples.append(maxf(frame_ms, physics_ms))
+	_samples.append(maxf(process_ms, physics_ms))
+	_frame_intervals.append(_worst_interval_ms)
+	_worst_interval_ms = 0.0
 	_memory_max = maxf(_memory_max, float(Performance.get_monitor(Performance.MEMORY_STATIC)))
 	if _samples.size() >= MAX_SAMPLES:
 		_active = false
@@ -37,16 +49,20 @@ func _process(delta: float) -> void:
 func report() -> Dictionary:
 	var values: Array[float] = _samples.duplicate()
 	values.sort()
+	var intervals: Array[float] = _frame_intervals.duplicate()
+	intervals.sort()
 	return {
 		"label": _label,
 		"sample_count": values.size(),
 		"process_physics_max_ms": values[-1] if not values.is_empty() else 0.0,
 		"process_physics_p95_ms": percentile(values, 0.95),
+		"worst_frame_interval_max_ms": intervals[-1] if not intervals.is_empty() else 0.0,
+		"worst_frame_interval_p95_ms": percentile(intervals, 0.95),
 		"max_static_memory_mib": _memory_max / 1048576.0,
 		"platform": OS.get_name(),
 		"engine": Engine.get_version_info().get("string", "unknown"),
 		"device_gpu": RenderingServer.get_video_adapter_name(),
-		"scope": "main-thread process/physics CPU monitor, not complete GPU frame time or thermal sensor",
+		"scope": "0.5s interval peaks of observed frame deltas and CPU process/physics monitor; not GPU render time or thermal sensor",
 	}
 
 static func percentile(sorted_values: Array[float], fraction: float) -> float:

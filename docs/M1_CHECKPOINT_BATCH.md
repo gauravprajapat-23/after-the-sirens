@@ -17,3 +17,11 @@ godot --headless --path game --script res://tests/test_m1_phase_persistence.gd
 godot --headless --path game -- --smoke-test
 ```
 Run these and a full physical Windows/Android interruption/restart test before acceptance. No CI, merge or deployment.
+
+## Protected chapter-start continuation
+
+A protected checkpoint is now kept in the separate `chapter_start/` directory under each session. It uses exactly the existing validated save format and separate generation numbering; ordinary rotation never touches it. It is write-once: a valid existing protected copy cannot be overwritten, and an unreadable/incompatible protected copy is preserved instead of reset. Fresh sessions require a protected copy before activation. On first launch of a previously empty session, the initial ordinary state is protected; existing sessions with progress are not retroactively assigned a fictitious chapter start.
+
+F8 is an **explicit** chapter-start recovery preview: it restores the protected state into the running scene, without automatically publishing it over ordinary save generations. F9 still loads regular progress. If an older save is corrupt or newer than this build, its files are retained. A player must deliberately save recovered play to publish a new normal generation, subject to the existing read-only guard. There is not yet a mobile chapter-start recovery button or an irreversible-choice confirmation dialog.
+
+Test `res://tests/test_m1_chapter_recovery.gd` and prior M0/M1 tests; this is not evidence of platform-level crash durability until interrupted writes are exercised on Windows and Android.

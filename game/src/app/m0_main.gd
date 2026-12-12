@@ -69,7 +69,11 @@ func _ready() -> void:
 		else:
 			var initial: Dictionary = _load_game()
 			if not initial.get("ok", false) and initial.get("code", "") == "not_found":
-				_hud.set_status("A fresh M0 session. Reach the workbench to try the radio.")
+				var chapter: Dictionary = _store.save_chapter_start(StateModel.fresh())
+				if chapter.get("ok", false) or chapter.get("code", "") == "already_exists":
+					_hud.set_status("Fresh session. Chapter-start recovery is protected.")
+				else:
+					_hud.set_status("Fresh session, but chapter-start recovery is unavailable: " + str(chapter.get("message", "")), true)
 			elif initial.get("ok", false) and selection["recovered"]:
 				_hud.set_status(selection["message"], true)
 	else:
@@ -98,6 +102,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_save_game()
 	elif event.is_action_pressed("m1_advance_phase") and not get_tree().paused:
 		_advance_phase()
+	elif event.is_action_pressed("m1_chapter_start"):
+		_load_game(true, true)
 	elif event.is_action_pressed("m0_load"):
 		_load_game()
 	elif event.is_action_pressed("m1_companion") and not get_tree().paused:
@@ -174,19 +180,20 @@ func _save_game(show_success: bool = true) -> Dictionary:
 		_hud.set_status(str(result.get("message", "Could not save the checkpoint.")), true)
 	return result
 
-func _load_game(show_success: bool = true) -> Dictionary:
+func _load_game(show_success: bool = true, chapter_start: bool = false) -> Dictionary:
 	if _selection_locked:
 		var unavailable := {"ok": false, "code": "selection_unresolved", "message": "The active session cannot be identified safely. Start a separate new session; earlier checkpoints stay preserved."}
 		_hud.set_status(unavailable["message"], true)
 		return unavailable
-	var result: Dictionary = _store.load_state()
+	var result: Dictionary = _store.load_chapter_start() if chapter_start else _store.load_state()
 	if result.get("ok", false):
 		var loaded: Dictionary = result.get("state", {})
 		if not StateModel.validate(loaded):
 			_session_read_only = true
 			_hud.set_status("Loaded data failed validation. Existing save files were preserved.", true)
 			return {"ok": false, "code": "invalid_state", "message": "Loaded state was invalid."}
-		_session_read_only = false
+		if not chapter_start:
+			_session_read_only = false
 		_state = StateModel.normalized(loaded)
 		_world.set_preview_phase(str(_state["scene_phase"]))
 		var requested := _position_from_state(_state)
@@ -199,13 +206,14 @@ func _load_game(show_success: bool = true) -> Dictionary:
 			_companion.restore_checkpoint(_safe_companion_snapshot(_state["companion"]), str(_state["scene_phase"]))
 		_update_presentation()
 		if show_success or result.get("recovered", false):
-			var message := str(result.get("message", "Checkpoint loaded."))
+			var message := "Chapter-start recovery loaded (not yet saved as current progress)." if chapter_start else str(result.get("message", "Checkpoint loaded."))
 			if safe.distance_to(requested) > 0.1:
 				message += " Position moved to the safe courtyard spawn."
 			_hud.set_status(message, bool(result.get("recovered", false)))
 	else:
-		# An unreadable/future save must never be replaced with an automatic fresh snapshot.
-		_session_read_only = str(result.get("code", "")) != "not_found"
+		# A failed protected recovery cannot change current save read-only status.
+		if not chapter_start:
+			_session_read_only = str(result.get("code", "")) != "not_found"
 		if show_success or _session_read_only:
 			_hud.set_status(str(result.get("message", "Checkpoint is unavailable.")), true)
 	return result
@@ -215,6 +223,11 @@ func _new_session() -> void:
 	var fresh_store := SaveStore.new(directory)
 	var fresh_state: Dictionary = StateModel.fresh()
 	var result: Dictionary = fresh_store.save_state(fresh_state)
+	if result.get("ok", false):
+		var protected_result: Dictionary = fresh_store.save_chapter_start(fresh_state)
+		if not protected_result.get("ok", false):
+			_hud.set_status("New session not activated: chapter-start recovery could not be protected.", true)
+			return
 	if not result.get("ok", false):
 		_hud.set_status(str(result.get("message", "Could not create a separate session.")), true)
 		return

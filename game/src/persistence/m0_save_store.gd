@@ -33,6 +33,24 @@ func save_state(payload: Dictionary) -> Dictionary:
 	return result
 
 
+## Chapter-start lives outside the rotating generation directory. This write-once
+## snapshot is never pruned or replaced, including when the existing copy is corrupt.
+func save_chapter_start(payload: Dictionary) -> Dictionary:
+	if _busy:
+		return _save_error("busy", "Save operation in progress.")
+	var protected_store := M0SaveStore.new(_base_dir.path_join("chapter_start"))
+	var existing: Dictionary = protected_store.load_state()
+	if existing.get("ok", false):
+		return _save_error("already_exists", "Chapter-start checkpoint already exists and is protected.")
+	if existing.get("code", "") != "not_found":
+		return _save_error("protected_unavailable", "Chapter-start recovery files are unreadable or incompatible; they were preserved.")
+	return protected_store.save_state(payload)
+
+func load_chapter_start() -> Dictionary:
+	if _busy:
+		return _load_error("busy", "Save operation in progress.")
+	return M0SaveStore.new(_base_dir.path_join("chapter_start")).load_state()
+
 func load_state() -> Dictionary:
 	if _busy:
 		return _load_error("busy", "A save is still in progress. Please try again.")

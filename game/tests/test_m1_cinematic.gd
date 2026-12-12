@@ -1,10 +1,14 @@
 extends SceneTree
 const State := preload("res://src/domain/m0_state.gd")
 const Store := preload("res://src/persistence/m0_save_store.gd")
+const Cinematic := preload("res://src/cinematics/m1_attack_intro.gd")
 var passed := 0
 var failed := 0
 
 func _initialize() -> void:
+	_check(Cinematic.shot_index(0.0) == 0 and Cinematic.shot_index(2.5) == 1 and Cinematic.shot_index(5.5) == 2, "shot boundaries deterministic")
+	_check(Cinematic.impact_strength(3.0, true) == 0.0 and Cinematic.impact_strength(8.0, true) == 0.0, "no impact pulse outside authored window")
+	_check(Cinematic.impact_strength(5.0, true) < Cinematic.impact_strength(5.0, false), "reduced-effects intensity is lower")
 	var seed: Dictionary = State.repair_radio(State.fresh())
 	seed["companion"]["route"] = "courtyard_east_passage"
 	var pending: Dictionary = State.start_event(seed, "attack_intro")

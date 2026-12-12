@@ -16,6 +16,8 @@ var _completion_emitted: bool = false
 var _reduced_effects: bool = true
 var _large_subtitles: bool = true
 var _backdrop: Control
+var _impact_band: ColorRect
+var _dust_band: ColorRect
 var _panel: ColorRect
 var _subtitle: Label
 var _skip: Button
@@ -54,6 +56,17 @@ func _ready() -> void:
 	_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_panel.color = Color(0.04, 0.06, 0.10, 0.92)
 	_backdrop.add_child(_panel)
+	# Original non-strobing impact: two bounded bands rather than particles.
+	_impact_band = ColorRect.new()
+	_impact_band.name = "RestrainedImpactGlow"
+	_impact_band.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_impact_band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_backdrop.add_child(_impact_band)
+	_dust_band = ColorRect.new()
+	_dust_band.name = "DustHorizon"
+	_dust_band.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_dust_band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_backdrop.add_child(_dust_band)
 	_stage = Label.new()
 	_stage.set_anchors_preset(Control.PRESET_CENTER)
 	_stage.offset_left = -340
@@ -177,19 +190,41 @@ func _process(delta: float) -> void:
 		_completion_emitted = true
 		completed.emit()
 
+## Deterministic values shared by visual updates and headless assertions.
+static func shot_index(seconds: float) -> int:
+	if not is_finite(seconds):
+		return 0
+	if seconds >= 5.5:
+		return 2
+	if seconds >= 2.5:
+		return 1
+	return 0
+
+static func impact_strength(seconds: float, reduced: bool) -> float:
+	if not is_finite(seconds) or seconds < 3.0 or seconds > 7.5:
+		return 0.0
+	var rise: float = clampf((seconds - 3.0) / 1.7, 0.0, 1.0)
+	var fall: float = clampf((7.5 - seconds) / 2.8, 0.0, 1.0)
+	return minf(rise, fall) * (0.11 if reduced else 0.23)
+
 func _update_frames() -> void:
 	if _stage == null:
 		return
-	var index: int = 0
-	for i: int in SHOTS.size():
-		if _elapsed >= float(SHOTS[i]["at"]):
-			index = i
+	var index: int = shot_index(_elapsed)
 	var shot: Dictionary = SHOTS[index]
 	_stage.text = str(shot["title"])
 	_subtitle.text = str(shot["subtitle"])
 	# Restricted intensity: no rapid white/red flashes, no full-screen strobe.
 	var fade: float = clampf((_elapsed - float(shot["at"])) / 2.0, 0.0, 1.0)
 	_panel.color = Color(0.045 + (0.07 if _reduced_effects else 0.15) * fade, 0.05, 0.075, 0.86 if _reduced_effects else 0.73)
+	var impact: float = impact_strength(_elapsed, _reduced_effects)
+	if _impact_band != null:
+		_impact_band.color = Color(0.86, 0.51, 0.22, impact)
+	if _dust_band != null:
+		var lift: float = clampf((_elapsed - 4.0) / 3.0, 0.0, 1.0)
+		_dust_band.offset_top = -210.0 * lift
+		_dust_band.offset_bottom = 0.0
+		_dust_band.color = Color(0.34, 0.28, 0.23, lift * (0.12 if _reduced_effects else 0.24))
 	if _camera != null:
 		var next_index: int = mini(index + 1, SHOTS.size() - 1)
 		var next_shot: Dictionary = SHOTS[next_index]

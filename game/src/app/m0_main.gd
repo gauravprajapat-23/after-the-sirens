@@ -296,14 +296,19 @@ func _start_attack_intro() -> bool:
 	if _state["progress"]["applied_events"].has("attack_intro") or _state["scene_phase"] != "ordinary":
 		_hud.set_status("Intro already completed or unavailable for this district.")
 		return false
-	var pending: Dictionary = StateModel.start_event(_snapshot(), "attack_intro")
+	if not bool(_state["radio_repaired"]):
+		_hud.set_status("Repair the radio before starting the attack intro.")
+		return false
+	var existing_pending: bool = _state["progress"]["pending_event"] == "attack_intro"
+	var pending: Dictionary = StateModel.normalized(_state) if existing_pending else StateModel.start_event(_snapshot(), "attack_intro")
 	if pending.is_empty():
 		return false
-	# Persist pending before removing control; never run unsaved irreversible events.
-	var result: Dictionary = _store.save_state(pending)
-	if not result.get("ok", false):
-		_hud.set_status("Cannot start intro without a safe checkpoint.", true)
-		return false
+	# Replaying a verified pending checkpoint does not need a second start write.
+	if not existing_pending:
+		var result: Dictionary = _store.save_state(pending)
+		if not result.get("ok", false):
+			_hud.set_status("Cannot start intro without a safe checkpoint.", true)
+			return false
 	_state = pending
 	_clear_input()
 	_player.set_physics_process(false)

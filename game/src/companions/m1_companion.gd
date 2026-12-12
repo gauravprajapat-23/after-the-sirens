@@ -10,7 +10,7 @@ const STALL_TIMEOUT := 3.0
 var _leader: CharacterBody3D
 var _world: Node3D
 var _agent: NavigationAgent3D
-var _art: Node3D
+var _art: Representative
 var _mode: String = Policy.FOLLOW
 var _phase: String = "ordinary"
 var _route: String = Graph.SAFE_ROUTE

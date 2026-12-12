@@ -24,7 +24,7 @@ var _street_damaged: Node3D
 var street_asset_loaded: bool = false
 var _active_routes: Dictionary = {}
 var _navigation_region: NavigationRegion3D
-var _representative_store: Node3D
+var _representative_store: RepresentativeStore
 
 func _ready() -> void:
 	_build_lighting()

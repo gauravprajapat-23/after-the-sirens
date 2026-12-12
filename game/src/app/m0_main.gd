@@ -30,7 +30,7 @@ var _smoke_mode: bool = false
 var _capture_path: String = ""
 var _automation_mode: bool = false
 var _startup_input_guard_ok: bool = true
-var _perf_sampler: Node
+var _perf_sampler: PerfSampler
 var _profile_requested: bool = false
 
 func _ready() -> void:

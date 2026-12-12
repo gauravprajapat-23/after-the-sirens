@@ -12,6 +12,8 @@ var _phase: String = "ordinary"
 var _route: String = Graph.SAFE_ROUTE
 var _destination: Vector3 = Vector3.ZERO
 var _target_elapsed: float = 0.0
+var _stuck_elapsed: float = 0.0
+var _last_sample_position: Vector3 = Vector3.ZERO
 
 func configure(leader: CharacterBody3D, scene_world: Node3D) -> void:
 	_leader = leader
@@ -84,8 +86,28 @@ func mode() -> String:
 func route_id() -> String:
 	return _route
 
+func order_help(radio_repaired: bool) -> bool:
+	if not Policy.help_available(_phase, radio_repaired):
+		return false
+	_mode = Policy.HELP
+	_route = Graph.SAFE_ROUTE
+	_stuck_elapsed = 0.0
+	_target_elapsed = 1.0
+	return true
+
+func cycle_order(radio_repaired: bool) -> String:
+	var requested: String = Policy.next_order(_mode)
+	if requested == Policy.HELP and not order_help(radio_repaired):
+		requested = Policy.FOLLOW
+	if requested == Policy.FOLLOW:
+		set_waiting(false)
+	elif requested == Policy.WAIT:
+		set_waiting(true)
+	return _mode
+
 func set_waiting(waiting: bool) -> void:
 	_mode = Policy.WAIT if waiting else Policy.FOLLOW
+	_stuck_elapsed = 0.0
 	velocity = Vector3.ZERO
 
 func toggle_waiting() -> String:
@@ -99,9 +121,12 @@ func on_world_phase(phase: String) -> void:
 		_mode = Policy.WAIT
 		velocity = Vector3.ZERO
 		return
+	if _mode == Policy.HELP and phase != "ordinary":
+		_mode = Policy.REGROUP
 	if selected != _route:
 		_route = selected
 		_mode = Policy.REGROUP
+		_stuck_elapsed = 0.0
 		_target_elapsed = 1.0
 
 func set_route_choice(route: String) -> bool:
@@ -128,10 +153,14 @@ func _physics_process(delta: float) -> void:
 	_target_elapsed += delta
 	if _target_elapsed >= 0.45:
 		_target_elapsed = 0.0
-		_destination = Policy.target_for_player(_leader.global_position, _phase)
+		_destination = Policy.help_target(_phase) if _mode == Policy.HELP else Policy.target_for_player(_leader.global_position, _phase)
 		_agent.target_position = _destination
 	var destination: Vector3 = _destination
 	if global_position.distance_to(destination) <= STOP_DISTANCE:
+		if _mode == Policy.HELP:
+			velocity.x = 0.0
+			velocity.z = 0.0
+			_stuck_elapsed = 0.0
 		if _mode == Policy.REGROUP:
 			_mode = Policy.FOLLOW
 		velocity.x = move_toward(velocity.x, 0.0, delta * 8.0)
@@ -148,6 +177,21 @@ func _physics_process(delta: float) -> void:
 		# No route: stop. Do not teleport across destroyed geometry.
 		velocity.x = move_toward(velocity.x, 0.0, delta * 8.0)
 		velocity.z = move_toward(velocity.z, 0.0, delta * 8.0)
+	# A prolonged lack of horizontal progress switches to the authored west
+	# fallback, never teleporting and never changing story or inventory.
+	if _mode == Policy.FOLLOW or _mode == Policy.REGROUP or _mode == Policy.HELP:
+		var moved: float = Vector2(global_position.x - _last_sample_position.x, global_position.z - _last_sample_position.z).length()
+		if global_position.distance_to(destination) > STOP_DISTANCE and moved < 0.012:
+			_stuck_elapsed += delta
+		else:
+			_stuck_elapsed = 0.0
+		if _stuck_elapsed >= 3.0:
+			_mode = Policy.REGROUP
+			_route = Graph.SAFE_ROUTE
+			_destination = Graph.closest_safe_anchor(global_position, _phase)
+			_agent.target_position = _destination
+			_stuck_elapsed = 0.0
+	_last_sample_position = global_position
 	if is_on_floor():
 		velocity.y = -0.1
 	else:

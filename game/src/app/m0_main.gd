@@ -121,6 +121,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_load_game()
 	elif event.is_action_pressed("m1_companion") and not get_tree().paused:
 		_toggle_companion()
+	elif event.is_action_pressed("m1_companion_help") and not get_tree().paused:
+		_order_companion_help()
 	elif event.is_action_pressed("m1_hop") and not get_tree().paused:
 		_player.request_hop()
 	elif event.is_action_pressed("m0_interact") and not get_tree().paused:
@@ -358,17 +360,30 @@ func _resume_after_cinematic() -> void:
 	_hud.visible = true
 	_clear_input()
 
-func _toggle_companion() -> void:
-	if _companion == null or get_tree().paused:
+func _order_companion_help() -> void:
+	if _companion == null or get_tree().paused or _session_read_only or _selection_locked:
 		return
-	var next_mode: String = _companion.toggle_waiting()
+	if not _companion.order_help(bool(_state["radio_repaired"])):
+		_hud.set_status("Help is available only before the radio is repaired in the ordinary neighborhood.")
+		return
+	_record_companion_order("help")
+
+func _record_companion_order(label: String) -> void:
 	var updated: Dictionary = StateModel.set_companion(_state, _companion.checkpoint_state())
 	if updated.is_empty():
 		_hud.set_status("Companion order could not be recorded.", true)
 		return
 	_state = updated
 	var saved: Dictionary = _save_game(false)
-	_hud.set_status("Civilian companion: %s; checkpoint %s." % [next_mode, "saved" if saved.get("ok", false) else "not saved"], not saved.get("ok", false))
+	_hud.set_status("Companion: %s; checkpoint %s." % [label, "saved" if saved.get("ok", false) else "not saved"], not saved.get("ok", false))
+
+func _toggle_companion() -> void:
+	if _companion == null or get_tree().paused:
+		return
+	if _session_read_only or _selection_locked:
+		return
+	var next_mode: String = _companion.cycle_order(bool(_state["radio_repaired"]))
+	_record_companion_order(next_mode)
 
 ## Resolve a companion pose using exactly the same authored support and blocker rules
 ## used for the player; never mutate the validated saved snapshot during projection.

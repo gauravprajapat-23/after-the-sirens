@@ -13,6 +13,12 @@ func _initialize() -> void:
 	_check(Policy.route_for_phase("unknown", Graph.SAFE_ROUTE).is_empty(), "unknown district does not invent path")
 	_check(Policy.target_for_player(Vector3(5.25, 0.05, -3.12), "aftermath") != Vector3(5.25, 0.05, -3.12), "companion does not follow leader into rubble")
 	_check(Policy.target_for_player(Vector3(0, 0.05, 4), "ordinary") == Vector3(0, 0.05, 4), "valid leader target preserved")
+	_check(Policy.next_order(Policy.FOLLOW) == Policy.WAIT and Policy.next_order(Policy.WAIT) == Policy.HELP, "follow wait help rotation")
+	_check(Policy.next_order(Policy.HELP) == Policy.FOLLOW, "help cycles back to follow")
+	_check(Policy.help_available("ordinary", false), "radio assistance can be requested before repair")
+	_check(not Policy.help_available("disrupted", false) and not Policy.help_available("ordinary", true), "assistance cannot bypass chapter prerequisites")
+	_check(Policy.next_mode(Policy.HELP, "disrupted", Graph.SAFE_ROUTE) == Policy.REGROUP, "damage revokes help intent")
+	_check(not Graph.position_blocked(Policy.help_target("ordinary"), "ordinary"), "help waypoint is outside debris")
 	print("M1_COMPANION_POLICY: %d passed %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)
 

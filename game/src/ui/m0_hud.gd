@@ -86,7 +86,7 @@ func set_paused(value: bool) -> void:
 func set_touch_enabled(value: bool) -> void:
 	_touch_enabled = value
 	_touch.visible = value
-	_footer.text = "Playable scale proxy · shared Windows / Android scene" if value else "WASD move  ·  Shift run  ·  C crouch  ·  Space hop  ·  G companion  ·  Right-drag / arrows look  ·  E repair  ·  F5 save  ·  F9 load  ·  Esc pause"
+	_footer.text = "Playable scale proxy · shared Windows / Android scene" if value else "WASD move  ·  Shift run  ·  C crouch  ·  Space hop  ·  G orders  ·  H help  ·  Right-drag / arrows look  ·  E repair  ·  F5 save  ·  F9 load  ·  Esc pause"
 	_layout()
 
 func clear_held_input() -> void:

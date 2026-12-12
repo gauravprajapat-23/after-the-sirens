@@ -46,6 +46,15 @@ func _initialize() -> void:
 	var legacy_store = Store.new(legacy_dir)
 	_check(legacy_store.save_state(legacy).get("ok", false), "six-field legacy input upgraded when writing")
 	_check(legacy_store.load_state()["state"]["companion"] == State.default_companion(), "legacy companion default round trip")
+	var helper: Dictionary = fresh["companion"].duplicate(true)
+	helper["mode"] = "help"
+	var helping: Dictionary = State.set_companion(fresh, helper)
+	_check(helping["companion"]["mode"] == "help", "help mode participates in validated checkpoint")
+	var help_damaged: Dictionary = State.advance_phase(helping, "disrupted")
+	_check(help_damaged["companion"]["mode"] == "regroup", "destruction cancels helper intent atomically")
+	var help_fixed: Dictionary = State.repair_radio(helping)
+	_check(help_fixed["companion"]["mode"] == "follow", "successful repair stops help without duplicate reward")
+	_check(help_fixed["interaction_count"] == 1 and help_fixed["progress"]["objective"] == "reach_shelter", "help never grants an extra repair receipt")
 	print("M1_GROUP_SAVE: %d passed %d failed" % [passed,failed])
 	quit(0 if failed == 0 else 1)
 

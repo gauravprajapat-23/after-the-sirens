@@ -8,7 +8,7 @@ const MAX_REVISION: int = 2147483647
 const POSITION_LIMIT: float = 7.5
 const MAX_HEIGHT: float = 4.0
 const COMPANION_ID: String = "civilian_trial_01"
-const COMPANION_MODES: Array[String] = ["follow", "wait", "regroup"]
+const COMPANION_MODES: Array[String] = ["follow", "wait", "regroup", "help"]
 const COMPANION_ROUTES: Array[String] = ["courtyard_west_shelter", "courtyard_east_passage"]
 const FIELDS: Array[String] = [
 	"domain_version", "state_revision", "radio_repaired", "interaction_count",
@@ -268,6 +268,8 @@ static func repair_radio(payload: Dictionary) -> Dictionary:
 	next_state["radio_repaired"] = true
 	next_state["interaction_count"] = 1
 	next_state["progress"]["objective"] = "reach_shelter"
+	if next_state["companion"]["mode"] == "help":
+		next_state["companion"]["mode"] = "follow"
 	next_state["state_revision"] = int(next_state["state_revision"]) + 1
 	return next_state
 
@@ -283,6 +285,8 @@ static func advance_phase(payload: Dictionary, phase: String) -> Dictionary:
 	if next_index != old_index + 1 or int(state["state_revision"]) >= MAX_REVISION:
 		return {}
 	state["scene_phase"] = phase
+	if phase != "ordinary" and state["companion"]["mode"] == "help":
+		state["companion"]["mode"] = "regroup"
 	if phase != "ordinary" and state["companion"]["route"] == "courtyard_east_passage":
 		state["companion"]["route"] = "courtyard_west_shelter"
 		if state["companion"]["mode"] != "wait":

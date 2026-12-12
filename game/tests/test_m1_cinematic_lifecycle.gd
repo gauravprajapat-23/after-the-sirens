@@ -27,6 +27,9 @@ func _exercise() -> void:
 	await process_frame
 	_check(not cinematic.is_running(), "starts stopped")
 	_check(cinematic.reduced_effects() and cinematic.large_subtitles(), "accessible defaults enabled")
+	var toolbar: HFlowContainer = cinematic.find_child("CinematicResponsiveToolbar", true, false) as HFlowContainer
+	_check(toolbar != null and toolbar.get_child_count() >= 6, "responsive cinematic actions grouped in flow container")
+	_check(cinematic.find_child("RetryCheckpointButton", true, false) != null, "retry action is part of responsive toolbar")
 	cinematic.start()
 	_check(cinematic.is_running() and cinematic.visible, "start reveals sequence")
 	var movie_camera: Camera3D = world.get_node_or_null("M1_AuthoringCinematicCamera") as Camera3D
@@ -46,6 +49,8 @@ func _exercise() -> void:
 	_check(completed_count == 1, "repeated tick cannot duplicate completion")
 	cinematic.show_save_failure("Storage unavailable")
 	_check(cinematic.is_running(), "failed final checkpoint keeps cinematic active")
+	var saved_skip: Button = cinematic.find_child("CinematicSkipButton", true, false) as Button
+	_check(saved_skip != null and saved_skip.disabled, "normal skip is disabled during failed completion")
 	_check(cinematic.has_save_failure(), "save failure is visible and recoverable")
 	var retry: Button = cinematic.find_child("RetryCheckpointButton", true, false) as Button
 	_check(retry != null and retry.visible and not retry.disabled, "retry remains actionable")

@@ -29,3 +29,7 @@ When completion cannot be committed, the cinematic remains active with player an
 Normal Save calls now explicitly decline while the cinematic is active, avoiding a corrupted logical timeline from a live actor snapshot. The only valid persistent transitions remain the pending-start transaction and the atomic final completion. A pending cinematic loaded while the pause menu is open unpauses and replays from the beginning; normal rendering/camera controls are restored before replay. Cinematic pause uses its visible own controls instead of focusing the hidden HUD pause layer. Save-and-exit during an active cinematic reports the protected pending checkpoint instead of writing inconsistent state. Added assertions that failure feedback clears at handoff.
 
 These are source-level changes awaiting a Godot parser and lifecycle run. Device suspension/force termination and real input tests are still required for acceptance.
+
+## Responsive cinematic controls and retry gating
+
+The cinematic toolbar is now an anchored `HFlowContainer` that wraps focusable minimum-52px actions instead of stacking fixed pixel coordinates. On narrow mobile viewports, skip/pause, reduced effects, subtitle size and retry reflow. Ordinary skip is disabled after a completion-write failure; only the explicit retry button may request that completion again. Tests assert the real toolbar/control hierarchy. Physical 360–640 logical-pixel layout and focus navigation still require a Godot GUI pass; there is no claim of visual QA success.

@@ -16,6 +16,7 @@ var _completion_emitted: bool = false
 var _reduced_effects: bool = true
 var _large_subtitles: bool = true
 var _backdrop: Control
+var _toolbar: HFlowContainer
 var _impact_band: ColorRect
 var _dust_band: ColorRect
 var _panel: ColorRect
@@ -104,41 +105,54 @@ func _ready() -> void:
 	_save_notice.add_theme_color_override("font_color", Color(1.0, 0.8, 0.68))
 	_save_notice.visible = false
 	_backdrop.add_child(_save_notice)
-	_retry_button = _button("RETRY CHECKPOINT", Vector2(-236, 90), Vector2(-24, 144))
+	_toolbar = HFlowContainer.new()
+	_toolbar.name = "CinematicResponsiveToolbar"
+	_toolbar.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	_toolbar.offset_left = 16.0
+	_toolbar.offset_right = -16.0
+	_toolbar.offset_top = 14.0
+	_toolbar.offset_bottom = 156.0
+	_toolbar.add_theme_constant_override("h_separation", 8)
+	_toolbar.add_theme_constant_override("v_separation", 8)
+	_backdrop.add_child(_toolbar)
+	_retry_button = _button("RETRY CHECKPOINT", Vector2.ZERO, Vector2.ZERO)
 	_retry_button.name = "RetryCheckpointButton"
 	_retry_button.pressed.connect(func() -> void:
 		if _running and not get_tree().paused:
 			skip_requested.emit()
 	)
 	_retry_button.visible = false
-	_skip = _button("SKIP  /  SPACE", Vector2(-232, 28), Vector2(-24, 80))
+	_skip = _button("SKIP  /  SPACE", Vector2.ZERO, Vector2.ZERO)
+	_skip.name = "CinematicSkipButton"
 	_skip.pressed.connect(func() -> void:
-		if _running and not get_tree().paused:
+		if _running and not get_tree().paused and not has_save_failure():
 			skip_requested.emit()
 	)
-	_pause_button = _button("PAUSE", Vector2(-390, 28), Vector2(-248, 80))
-	_pause_button.pressed.connect(func() -> void: pause_requested.emit())
-	_resume_button = _button("RESUME", Vector2(-390, 28), Vector2(-248, 80))
-	_resume_button.pressed.connect(func() -> void: pause_requested.emit())
-	_settings_button = _button("REDUCED FX: ON", Vector2(24, 28), Vector2(222, 80), false)
+	_pause_button = _button("PAUSE", Vector2.ZERO, Vector2.ZERO)
+	_pause_button.pressed.connect(func() -> void:
+		if _running and not get_tree().paused:
+			pause_requested.emit()
+	)
+	_resume_button = _button("RESUME", Vector2.ZERO, Vector2.ZERO)
+	_resume_button.pressed.connect(func() -> void:
+		if _running and get_tree().paused:
+			pause_requested.emit()
+	)
+	_settings_button = _button("REDUCED FX: ON", Vector2.ZERO, Vector2.ZERO)
 	_settings_button.pressed.connect(func() -> void: set_reduced_effects(not _reduced_effects))
-	_size_button = _button("LARGE SUBTITLES: ON", Vector2(238, 28), Vector2(512, 80), false)
+	_size_button = _button("LARGE SUBTITLES: ON", Vector2.ZERO, Vector2.ZERO)
 	_size_button.pressed.connect(func() -> void: set_large_subtitles(not _large_subtitles))
 	set_reduced_effects(true)
 	set_large_subtitles(true)
 	visible = false
 
-func _button(text_value: String, top_left: Vector2, bottom_right: Vector2, right_anchor: bool = true) -> Button:
+func _button(text_value: String, _top_left: Vector2, _bottom_right: Vector2, _right_anchor: bool = true) -> Button:
 	var button := Button.new()
 	button.text = text_value
-	button.custom_minimum_size = Vector2(120.0, 50.0)
-	if right_anchor:
-		button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	button.offset_left = top_left.x
-	button.offset_top = top_left.y
-	button.offset_right = bottom_right.x
-	button.offset_bottom = bottom_right.y
-	_backdrop.add_child(button)
+	button.custom_minimum_size = Vector2(150.0, 52.0)
+	button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	button.focus_mode = Control.FOCUS_ALL
+	_toolbar.add_child(button)
 	return button
 
 func set_reduced_effects(enabled: bool) -> void:
@@ -185,7 +199,7 @@ func set_paused(value: bool) -> void:
 	if _resume_button != null:
 		_resume_button.visible = value
 	if _skip != null:
-		_skip.disabled = value
+		_skip.disabled = value or has_save_failure()
 	if _retry_button != null:
 		_retry_button.disabled = value
 
@@ -200,6 +214,7 @@ func show_save_failure(message: String) -> void:
 		_retry_button.disabled = get_tree().paused
 	if _skip != null:
 		_skip.visible = false
+		_skip.disabled = true
 
 func clear_save_failure() -> void:
 	if _save_notice != null:
@@ -208,6 +223,7 @@ func clear_save_failure() -> void:
 		_retry_button.visible = false
 	if _skip != null:
 		_skip.visible = true
+		_skip.disabled = get_tree().paused
 
 func has_save_failure() -> bool:
 	return _save_notice != null and _save_notice.visible
@@ -225,7 +241,7 @@ func _input(event: InputEvent) -> void:
 		pause_requested.emit()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("m1_cinematic_skip"):
-		if not get_tree().paused:
+		if not get_tree().paused and not has_save_failure():
 			skip_requested.emit()
 		get_viewport().set_input_as_handled()
 

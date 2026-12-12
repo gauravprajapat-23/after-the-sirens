@@ -15,6 +15,8 @@ func _exercise() -> void:
 	await process_frame
 	_check(visual.mesh_count() >= 9, "representative civilian contains articulated mesh parts")
 	_check(visual.get_node_or_null("Head") != null and visual.get_node_or_null("LeftLeg") != null, "readable body silhouette exists")
+	_check(visual.get_node_or_null("Backpack") != null and visual.get_node_or_null("LeftStrap") != null, "pack and harness visually readable")
+	_check(visual.get_node_or_null("RightShoe") != null and visual.get_node_or_null("LeftEye") != null, "shoes and face detail present")
 	visual.set_walking(true, 0.2)
 	var arm: Node3D = visual.get_node("LeftArm")
 	_check(absf(arm.rotation.x) > 0.01, "walking moves authored arm pivot")

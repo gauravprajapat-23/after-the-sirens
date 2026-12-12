@@ -12,6 +12,7 @@ var _left_leg: Node3D
 var _right_leg: Node3D
 var _gait: float = 0.0
 var _walking: bool = false
+var _swing: float = 0.0
 
 func _ready() -> void:
 	name = "M1_RepresentativeCivilian_NotFinalArt"
@@ -21,23 +22,29 @@ func _ready() -> void:
 	_make_sphere("Head", Vector3(0.0, 1.69, 0.0), Vector3(0.175, 0.215, 0.18), SKIN)
 	_make_box("Hair", Vector3(0.0, 1.87, -0.015), Vector3(0.34, 0.085, 0.29), DARK)
 	_make_box("Backpack", Vector3(0.0, 1.13, 0.19), Vector3(0.38, 0.46, 0.18), ACCENT)
+	_make_box("LeftStrap", Vector3(-0.18, 1.26, -0.14), Vector3(0.06, 0.47, 0.035), ACCENT)
+	_make_box("RightStrap", Vector3(0.18, 1.26, -0.14), Vector3(0.06, 0.47, 0.035), ACCENT)
+	_make_box("LeftEye", Vector3(-0.075, 1.69, -0.174), Vector3(0.035, 0.024, 0.018), DARK)
+	_make_box("RightEye", Vector3(0.075, 1.69, -0.174), Vector3(0.035, 0.024, 0.018), DARK)
+	_make_box("JacketPatch", Vector3(-0.15, 1.25, -0.15), Vector3(0.14, 0.14, 0.035), ACCENT)
 	_left_arm = _limb("LeftArm", Vector3(-0.36, 1.44, 0.0), Vector3(0.17, 0.58, 0.18), FABRIC)
 	_right_arm = _limb("RightArm", Vector3(0.36, 1.44, 0.0), Vector3(0.17, 0.58, 0.18), FABRIC)
 	_left_leg = _limb("LeftLeg", Vector3(-0.14, 0.72, 0.0), Vector3(0.2, 0.65, 0.22), DARK)
 	_right_leg = _limb("RightLeg", Vector3(0.14, 0.72, 0.0), Vector3(0.2, 0.65, 0.22), DARK)
+	_make_box("LeftShoe", Vector3(-0.14, 0.09, -0.07), Vector3(0.23, 0.18, 0.35), DARK)
+	_make_box("RightShoe", Vector3(0.14, 0.09, -0.07), Vector3(0.23, 0.18, 0.35), DARK)
 
 func set_walking(moving: bool, delta: float) -> void:
 	_walking = moving
 	if moving:
 		_gait = fmod(_gait + maxf(delta, 0.0) * 7.0, TAU)
-	else:
-		_gait = move_toward(_gait, 0.0, maxf(delta, 0.0) * 8.0)
-	var swing: float = sin(_gait) * 0.26 if _walking else 0.0
+	var target_swing: float = sin(_gait) * 0.26 if moving else 0.0
+	_swing = move_toward(_swing, target_swing, maxf(delta, 0.0) * 2.2)
 	if _left_arm != null:
-		_left_arm.rotation.x = -swing
-		_right_arm.rotation.x = swing
-		_left_leg.rotation.x = swing
-		_right_leg.rotation.x = -swing
+		_left_arm.rotation.x = -_swing
+		_right_arm.rotation.x = _swing
+		_left_leg.rotation.x = _swing
+		_right_leg.rotation.x = -_swing
 
 func mesh_count() -> int:
 	var count: int = 0

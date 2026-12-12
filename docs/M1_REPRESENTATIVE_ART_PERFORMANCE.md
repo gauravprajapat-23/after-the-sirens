@@ -37,3 +37,7 @@ The imported Blender street now renders only when all three required fragments l
 ## Shared lightweight ambient effects, full import parity
 
 `m1_ambient_impact.gd` now provides the same original 2-quad, no-strobe impact layer regardless of whether the Blender street package is complete, partial, or absent. The renderer uses explicitly alpha-transparent unshaded materials and reduced-effects opacity limits; setting intensity to zero hides both quads. Existing collision and navigation remain untouched. The older fallback-specific glow/dust are kept disabled to avoid double-rendering. `test_m1_ambient_impact.gd` checks opacity bounds, invalid inputs, visibility reset, and standalone operation. Art review and both physical device gate results remain Not run.
+
+## Civilian silhouette iteration
+
+Added small backpack straps, jacket patch, basic facial markers and shoes to the low-poly companion. Walking swing transitions ease toward the pose instead of snapping on a walk-to-idle change. These primitive details are temporary reference geometry and do not replace reviewed character art, facial animation or a Blender rig. Companion body collision is unchanged; updated art fixture assertions cover representative parts.

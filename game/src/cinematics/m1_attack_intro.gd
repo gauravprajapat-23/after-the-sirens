@@ -26,6 +26,8 @@ var _pause_button: Button
 var _resume_button: Button
 var _settings_button: Button
 var _size_button: Button
+var _save_notice: Label
+var _retry_button: Button
 var _camera: Camera3D
 var _player_camera: Camera3D
 var _world_root: Node3D
@@ -90,6 +92,24 @@ func _ready() -> void:
 	_subtitle.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 1))
 	_subtitle.add_theme_constant_override("shadow_offset_y", 2)
 	_backdrop.add_child(_subtitle)
+	_save_notice = Label.new()
+	_save_notice.name = "CheckpointFailureNotice"
+	_save_notice.set_anchors_preset(Control.PRESET_CENTER)
+	_save_notice.offset_left = -340
+	_save_notice.offset_right = 340
+	_save_notice.offset_top = 20
+	_save_notice.offset_bottom = 120
+	_save_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_save_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_save_notice.add_theme_color_override("font_color", Color(1.0, 0.8, 0.68))
+	_save_notice.visible = false
+	_backdrop.add_child(_save_notice)
+	_retry_button = _button("RETRY CHECKPOINT", Vector2(-236, 90), Vector2(-24, 144))
+	_retry_button.pressed.connect(func() -> void:
+		if _running and not get_tree().paused:
+			skip_requested.emit()
+	)
+	_retry_button.visible = false
 	_skip = _button("SKIP  /  SPACE", Vector2(-232, 28), Vector2(-24, 80))
 	_skip.pressed.connect(func() -> void:
 		if _running and not get_tree().paused:
@@ -144,6 +164,7 @@ func start() -> void:
 	_completion_emitted = false
 	_running = true
 	visible = true
+	clear_save_failure()
 	if _camera != null:
 		_camera.make_current()
 	set_paused(false)
@@ -153,6 +174,7 @@ func stop() -> void:
 	_running = false
 	_completion_emitted = false
 	visible = false
+	clear_save_failure()
 	if _player_camera != null and is_instance_valid(_player_camera):
 		_player_camera.make_current()
 
@@ -163,6 +185,28 @@ func set_paused(value: bool) -> void:
 		_resume_button.visible = value
 	if _skip != null:
 		_skip.disabled = value
+	if _retry_button != null:
+		_retry_button.disabled = value
+
+func show_save_failure(message: String) -> void:
+	# A failed final checkpoint must never release player control.
+	_completion_emitted = true
+	if _save_notice != null:
+		_save_notice.text = message
+		_save_notice.visible = true
+	if _retry_button != null:
+		_retry_button.visible = true
+		_retry_button.disabled = get_tree().paused
+	if _skip != null:
+		_skip.visible = false
+
+func clear_save_failure() -> void:
+	if _save_notice != null:
+		_save_notice.visible = false
+	if _retry_button != null:
+		_retry_button.visible = false
+	if _skip != null:
+		_skip.visible = true
 
 func is_running() -> bool:
 	return _running

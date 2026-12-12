@@ -15,3 +15,7 @@ The camera shot geometry, engine GUI focus, button layout, world import and anim
 ## Handoff and effects follow-up
 
 A pending intro loaded from a validated checkpoint now reuses that receipt without another redundant 'start' generation. Starting the demo intro requires the radio to have been repaired. Added bounded non-strobing impact glow and dust-horizon bands, driven by deterministic shot/timeline functions; reduced-effects mode substantially lowers intensity. Headless assertions cover camera-shot boundaries and effect intensity limits, but visual inspection is still required. No proprietary cinematics, sound or finished animation assets have been added.
+
+## Save-failure hardening and lifecycle behavior
+
+When completion cannot be committed, the cinematic remains active with player and companion movement disabled, retaining the verified pending receipt and presenting a retry button; successful retry completes the same event once. Focus/background changes during playback pause and clear inputs but do not write new mid-cinematic actor snapshots. A later load still replays the saved pending event. The UI needs physical touch and controller verification, particularly the retry button under failed I/O. This behavior deliberately prevents gameplay from continuing in the ordinary phase after an unsaved destruction handoff.

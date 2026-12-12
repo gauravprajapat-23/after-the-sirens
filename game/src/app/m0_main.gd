@@ -136,7 +136,10 @@ func _notification(what: int) -> void:
 		if not _backgrounded:
 			_backgrounded = true
 			_clear_input()
-			_save_game(false)
+			# A pending cinematic is already checkpointed; never write an
+			# intermediate live actor pose over that protected story receipt.
+			if _cinematic == null or not _cinematic.is_running():
+				_save_game(false)
 			_set_paused(true)
 	elif what == NOTIFICATION_APPLICATION_RESUMED or what == NOTIFICATION_APPLICATION_FOCUS_IN:
 		_backgrounded = false
@@ -323,13 +326,11 @@ func _finish_attack_intro() -> void:
 	# Completion state is one transaction across event receipt, route and phase.
 	var completed: Dictionary = StateModel.complete_attack_intro(_state)
 	if completed.is_empty():
-		_hud.set_status("Cinematic completion could not be validated.", true)
-		_resume_after_cinematic()
+		_cinematic.show_save_failure("The handoff is invalid. Your pending checkpoint is preserved. Reload the saved session to retry.")
 		return
 	var result: Dictionary = _store.save_state(completed)
 	if not result.get("ok", false):
-		_hud.set_status("Cinematic result not saved; replay pending transition on load.", true)
-		_resume_after_cinematic()
+		_cinematic.show_save_failure("The result could not be saved. The last verified checkpoint is intact. Retry after storage is available.")
 		return
 	_state = completed
 	_resume_after_cinematic()

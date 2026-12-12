@@ -12,7 +12,7 @@ const COMPANION_MODES: Array[String] = ["follow", "wait", "regroup"]
 const COMPANION_ROUTES: Array[String] = ["courtyard_west_shelter", "courtyard_east_passage"]
 const FIELDS: Array[String] = [
 	"domain_version", "state_revision", "radio_repaired", "interaction_count",
-	"player_position", "scene_phase", "companion",
+	"player_position", "scene_phase", "companion", "progress",
 ]
 
 
@@ -25,6 +25,7 @@ static func fresh() -> Dictionary:
 		"player_position": {"x": 0.0, "y": 0.05, "z": 4.0},
 		"scene_phase": "ordinary",
 		"companion": default_companion(),
+		"progress": default_progress(false),
 	}
 
 
@@ -50,12 +51,120 @@ static func valid_companion(item: Variant, phase: String) -> bool:
 	var at: Dictionary = companion["position"]
 	return at.size() == 3 and at.has_all(["x", "y", "z"]) and _number_in_range(at["x"], -POSITION_LIMIT, POSITION_LIMIT) and _number_in_range(at["y"], 0.0, MAX_HEIGHT) and _number_in_range(at["z"], -POSITION_LIMIT, POSITION_LIMIT)
 
+## M1 fixture campaign layer. Explicit IDs only; no resource paths or live nodes.
+static func default_progress(repaired: bool) -> Dictionary:
+	return {
+		"objective": "reach_shelter" if repaired else "repair_radio",
+		"supplies": {"water": 2, "bandages": 1},
+		"timer_remaining": 300.0,
+		"pending_event": "",
+		"applied_events": [],
+	}
+
+static func valid_progress(value: Variant) -> bool:
+	if typeof(value) != TYPE_DICTIONARY:
+		return false
+	var data: Dictionary = value
+	if data.size() != 5 or not data.has_all(["objective", "supplies", "timer_remaining", "pending_event", "applied_events"]):
+		return false
+	if typeof(data["objective"]) != TYPE_STRING or not data["objective"] in ["repair_radio", "reach_shelter"]:
+		return false
+	if typeof(data["supplies"]) != TYPE_DICTIONARY:
+		return false
+	var supplies: Dictionary = data["supplies"]
+	if supplies.size() != 2 or not supplies.has_all(["water", "bandages"]):
+		return false
+	for item: String in ["water", "bandages"]:
+		if not integer_in_range(supplies[item], 0, 99):
+			return false
+	if not _number_in_range(data["timer_remaining"], 0.0, 3600.0):
+		return false
+	if typeof(data["pending_event"]) != TYPE_STRING or not data["pending_event"] in ["", "attack_intro"]:
+		return false
+	if typeof(data["applied_events"]) != TYPE_ARRAY:
+		return false
+	var events: Array = data["applied_events"]
+	if events.size() > 8:
+		return false
+	var seen: Dictionary = {}
+	for event: Variant in events:
+		if typeof(event) != TYPE_STRING or not event in ["attack_intro"] or seen.has(event):
+			return false
+		seen[event] = true
+	if data["pending_event"] != "" and seen.has(data["pending_event"]):
+		return false
+	return true
+
+static func normalized_progress(value: Dictionary) -> Dictionary:
+	var supplies: Dictionary = value["supplies"]
+	return {"objective": value["objective"], "supplies": {"water": int(supplies["water"]), "bandages": int(supplies["bandages"])}, "timer_remaining": float(value["timer_remaining"]), "pending_event": value["pending_event"], "applied_events": value["applied_events"].duplicate()}
+
+static func _commit_progress(payload: Dictionary, next_progress: Dictionary) -> Dictionary:
+	var state: Dictionary = normalized(payload)
+	if state.is_empty() or not valid_progress(next_progress):
+		return {}
+	var value: Dictionary = normalized_progress(next_progress)
+	if state["progress"] == value:
+		return state
+	if int(state["state_revision"]) >= MAX_REVISION:
+		return {}
+	state["progress"] = value
+	state["state_revision"] = int(state["state_revision"]) + 1
+	return state
+
+static func use_supply(payload: Dictionary, item: String, amount: int) -> Dictionary:
+	if not item in ["water", "bandages"] or amount <= 0 or amount > 99:
+		return {}
+	var state: Dictionary = normalized(payload)
+	if state.is_empty() or int(state["progress"]["supplies"][item]) < amount:
+		return {}
+	var progress: Dictionary = state["progress"].duplicate(true)
+	progress["supplies"][item] = int(progress["supplies"][item]) - amount
+	return _commit_progress(state, progress)
+
+static func set_timer_remaining(payload: Dictionary, seconds: float) -> Dictionary:
+	var state: Dictionary = normalized(payload)
+	if state.is_empty() or not _number_in_range(seconds, 0.0, 3600.0):
+		return {}
+	var progress: Dictionary = state["progress"].duplicate(true)
+	progress["timer_remaining"] = seconds
+	return _commit_progress(state, progress)
+
+static func start_event(payload: Dictionary, event_id: String) -> Dictionary:
+	if event_id != "attack_intro":
+		return {}
+	var state: Dictionary = normalized(payload)
+	if state.is_empty():
+		return {}
+	var progress: Dictionary = state["progress"].duplicate(true)
+	if progress["applied_events"].has(event_id):
+		return state
+	if progress["pending_event"] != "" and progress["pending_event"] != event_id:
+		return {}
+	progress["pending_event"] = event_id
+	return _commit_progress(state, progress)
+
+static func finish_event(payload: Dictionary, event_id: String) -> Dictionary:
+	if event_id != "attack_intro":
+		return {}
+	var state: Dictionary = normalized(payload)
+	if state.is_empty():
+		return {}
+	var progress: Dictionary = state["progress"].duplicate(true)
+	if progress["applied_events"].has(event_id):
+		return state
+	if progress["pending_event"] != event_id:
+		return {}
+	progress["pending_event"] = ""
+	progress["applied_events"].append(event_id)
+	return _commit_progress(state, progress)
+
 static func validate(payload: Dictionary) -> bool:
-	# Legacy M0 snapshots had six fields; only their missing companion is upgraded.
-	if payload.size() != FIELDS.size() and payload.size() != FIELDS.size() - 1:
+	# Prior M0/M1 snapshots had six or seven fields; only known additive fields migrate.
+	if payload.size() < FIELDS.size() - 2 or payload.size() > FIELDS.size():
 		return false
 	for field: String in FIELDS:
-		if field == "companion" and not payload.has(field):
+		if field in ["companion", "progress"] and not payload.has(field):
 			continue
 		if not payload.has(field):
 			return false
@@ -69,6 +178,8 @@ static func validate(payload: Dictionary) -> bool:
 	if typeof(payload["scene_phase"]) != TYPE_STRING or not payload["scene_phase"] in PHASES:
 		return false
 	if payload.has("companion") and not valid_companion(payload["companion"], str(payload["scene_phase"])):
+		return false
+	if payload.has("progress") and not valid_progress(payload["progress"]):
 		return false
 	if not integer_in_range(payload["interaction_count"], 0, 1):
 		return false
@@ -105,6 +216,7 @@ static func normalized(payload: Dictionary) -> Dictionary:
 		},
 		"scene_phase": payload["scene_phase"],
 		"companion": normalized_companion(payload.get("companion", default_companion())),
+		"progress": normalized_progress(payload.get("progress", default_progress(bool(payload["radio_repaired"])))),
 	}
 
 
@@ -133,6 +245,7 @@ static func repair_radio(payload: Dictionary) -> Dictionary:
 	# The repaired flag is the receipt for the single M0 radio operation.
 	next_state["radio_repaired"] = true
 	next_state["interaction_count"] = 1
+	next_state["progress"]["objective"] = "reach_shelter"
 	next_state["state_revision"] = int(next_state["state_revision"]) + 1
 	return next_state
 

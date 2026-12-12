@@ -25,3 +25,9 @@ A protected checkpoint is now kept in the separate `chapter_start/` directory un
 F8 is an **explicit** chapter-start recovery preview: it restores the protected state into the running scene, without automatically publishing it over ordinary save generations. F9 still loads regular progress. If an older save is corrupt or newer than this build, its files are retained. A player must deliberately save recovered play to publish a new normal generation, subject to the existing read-only guard. There is not yet a mobile chapter-start recovery button or an irreversible-choice confirmation dialog.
 
 Test `res://tests/test_m1_chapter_recovery.gd` and prior M0/M1 tests; this is not evidence of platform-level crash durability until interrupted writes are exercised on Windows and Android.
+
+## M1-04 bounded campaign facts (13 December 2026)
+
+Added a validated additive `progress` object to the existing single-writer state, with an objective ID (`repair_radio` / `reach_shelter`), bounded water and bandage counts, a remaining gameplay timer in seconds, one pending transition ID and a deduplicated list of applied event receipts. Existing six- and seven-field snapshots migrate in memory without touching their original bytes. Radio repair now changes the active objective in its existing idempotent operation. Domain transactions `use_supply`, `set_timer_remaining`, `start_event`, and `finish_event` validate before updating revision. The existing store persists and restores those fields as a single checkpoint. Timer time is *logical duration only*: no wall-clock subtraction; automatic timer simulation and cinematic orchestration remain pending. This is a deliberately small chapter 1 model, not full inventory, evidence, or later campaign semantics.
+
+Run `godot --headless --path game --script res://tests/test_m1_progress_save.gd` and all M0/M1 suites. Not executed in this environment.

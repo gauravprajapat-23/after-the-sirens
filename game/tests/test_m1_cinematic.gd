@@ -12,6 +12,7 @@ func _initialize() -> void:
 	var watched: Dictionary = State.complete_attack_intro(pending)
 	var skipped: Dictionary = State.complete_attack_intro(pending)
 	_check(watched == skipped, "watch and skip produce identical logical results")
+	_check(watched["progress"]["timer_remaining"] == pending["progress"]["timer_remaining"], "cinematic does not consume game time")
 	_check(watched["scene_phase"] == "disrupted", "intro changes district phase")
 	_check(watched["companion"]["route"] == "courtyard_west_shelter", "companion rerouted atomically")
 	_check(watched["progress"]["applied_events"] == ["attack_intro"], "event receipt stored once")

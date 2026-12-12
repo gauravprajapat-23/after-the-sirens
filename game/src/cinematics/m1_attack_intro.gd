@@ -6,6 +6,7 @@ signal skip_requested
 const DURATION := 9.0
 var _elapsed: float = 0.0
 var _running: bool = false
+var _completion_emitted: bool = false
 var _panel: ColorRect
 var _subtitle: Label
 var _skip: Button
@@ -55,12 +56,14 @@ func _ready() -> void:
 
 func start() -> void:
 	_elapsed = 0.0
+	_completion_emitted = false
 	_running = true
 	visible = true
 	_update_frames()
 
 func stop() -> void:
 	_running = false
+	_completion_emitted = false
 	visible = false
 
 func is_running() -> bool:
@@ -71,8 +74,8 @@ func _process(delta: float) -> void:
 		return
 	_elapsed += delta
 	_update_frames()
-	if _elapsed >= DURATION:
-		_running = false
+	if _elapsed >= DURATION and not _completion_emitted:
+		_completion_emitted = true
 		completed.emit()
 
 func _update_frames() -> void:

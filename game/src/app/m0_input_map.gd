@@ -36,6 +36,7 @@ static func install() -> void:
 	_button("m1_hop", JOY_BUTTON_Y)
 	_button("m1_companion", JOY_BUTTON_X)
 	_button("m0_pause", JOY_BUTTON_START)
+	_button("m1_cinematic_skip", JOY_BUTTON_A)
 
 static func clear_held_actions() -> void:
 	for action: StringName in InputMap.get_actions():

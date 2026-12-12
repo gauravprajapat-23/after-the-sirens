@@ -53,8 +53,10 @@ func _ready() -> void:
 	add_child(_hud)
 	_cinematic = CinematicScript.new()
 	add_child(_cinematic)
+	_cinematic.configure(_world, _player.find_child("PlayerCamera", true, false) as Camera3D)
 	_cinematic.completed.connect(_finish_attack_intro)
 	_cinematic.skip_requested.connect(_finish_attack_intro)
+	_cinematic.pause_requested.connect(func() -> void: _set_paused(not get_tree().paused))
 	Input.joy_connection_changed.connect(_on_controller_connection)
 	if _smoke_mode:
 		# A compatible checkpoint must survive UI input while bootstrap is still loading.
@@ -102,13 +104,11 @@ func _process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not _ready_complete or event.is_echo():
 		return
+	if _cinematic != null and _cinematic.is_running():
+		# Cinematic receives keyboard/controller input before GUI can consume it.
+		return
 	if event.is_action_pressed("m0_pause"):
 		_set_paused(not get_tree().paused)
-	elif _cinematic != null and _cinematic.is_running():
-		if event.is_action_pressed("m1_cinematic_skip"):
-			_finish_attack_intro()
-		else:
-			return
 	elif event.is_action_pressed("m1_cinematic_start") and not get_tree().paused:
 		_start_attack_intro()
 	elif event.is_action_pressed("m0_save"):
@@ -219,7 +219,7 @@ func _load_game(show_success: bool = true, chapter_start: bool = false) -> Dicti
 		if _companion != null:
 			_companion.restore_checkpoint(_safe_companion_snapshot(_state["companion"]), str(_state["scene_phase"]))
 		_update_presentation()
-		if _state["progress"]["pending_event"] == "attack_intro":
+		if _state["progress"]["pending_event"] == "attack_intro" and not _session_read_only and not _selection_locked:
 			_start_attack_intro()
 		if show_success or result.get("recovered", false):
 			var message := "Chapter-start recovery loaded (not yet saved as current progress)." if chapter_start else str(result.get("message", "Checkpoint loaded."))
@@ -268,7 +268,7 @@ func _new_session() -> void:
 
 ## Temporary authored-preview command; full campaign triggers arrive in M2.
 func _advance_phase() -> bool:
-	if get_tree().paused or _session_read_only or _selection_locked:
+	if get_tree().paused or _session_read_only or _selection_locked or (_cinematic != null and _cinematic.is_running()):
 		return false
 	var index: int = StateModel.PHASES.find(str(_state["scene_phase"]))
 	if index < 0 or index >= StateModel.PHASES.size() - 1:
@@ -291,7 +291,7 @@ func _advance_phase() -> bool:
 	return true
 
 func _start_attack_intro() -> bool:
-	if get_tree().paused or _selection_locked or _session_read_only:
+	if get_tree().paused or _selection_locked or _session_read_only or (_cinematic != null and _cinematic.is_running()):
 		return false
 	if _state["progress"]["applied_events"].has("attack_intro") or _state["scene_phase"] != "ordinary":
 		_hud.set_status("Intro already completed or unavailable for this district.")
@@ -425,6 +425,8 @@ func _set_paused(value: bool) -> void:
 	_clear_input()
 	get_tree().paused = value
 	_hud.set_paused(value)
+	if _cinematic != null and _cinematic.is_running():
+		_cinematic.set_paused(value)
 
 func _clear_input() -> void:
 	InputSetup.clear_held_actions()

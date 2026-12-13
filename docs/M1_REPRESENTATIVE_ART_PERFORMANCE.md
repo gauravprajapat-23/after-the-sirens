@@ -41,3 +41,11 @@ The imported Blender street now renders only when all three required fragments l
 ## Civilian silhouette iteration
 
 Added small backpack straps, jacket patch, basic facial markers and shoes to the low-poly companion. Walking swing transitions ease toward the pose instead of snapping on a walk-to-idle change. These primitive details are temporary reference geometry and do not replace reviewed character art, facial animation or a Blender rig. Companion body collision is unchanged; updated art fixture assertions cover representative parts.
+
+## Extended local performance capture
+
+A new **opt-in** `--profile-m1-extended` mode records 1,800 half-second sampling buckets (15 minutes of unpaused scene time) and writes `user://m1_performance_extended.json` only when all buckets are captured. The existing `--profile-m1` mode remains a 60-second run with its previous output path. Reports include the target bucket count, elapsed unpaused sampling time, and count of half-second buckets containing a frame interval over 33.3 ms. These values are diagnostic, **not** GPU profiling or a claim that 30 FPS was continuously sustained. Engine pause excludes samples; thermal readings and device information must still be logged manually. No telemetry, uploads or game saves are touched.
+
+```powershell
+godot --path game -- --profile-m1-extended
+```

@@ -32,6 +32,7 @@ var _automation_mode: bool = false
 var _startup_input_guard_ok: bool = true
 var _perf_sampler: PerfSampler
 var _profile_requested: bool = false
+var _profile_extended: bool = false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -65,8 +66,9 @@ func _ready() -> void:
 		_perf_sampler.name = "M1_PerformanceSampler"
 		add_child(_perf_sampler)
 		_perf_sampler.finished.connect(func(_report: Dictionary) -> void:
-			var ok: bool = _perf_sampler.write_report()
-			_hud.set_status("M1 performance report: user://m1_performance_report.json" if ok else "M1 performance report failed to write.", not ok)
+			var destination: String = "user://m1_performance_extended.json" if _profile_extended else "user://m1_performance_report.json"
+			var ok: bool = _perf_sampler.write_report(destination)
+			_hud.set_status("M1 performance report: " + destination if ok else "M1 performance report failed to write.", not ok)
 		)
 	Input.joy_connection_changed.connect(_on_controller_connection)
 	if _smoke_mode:
@@ -104,7 +106,7 @@ func _ready() -> void:
 	_clear_input()
 	_ready_complete = true
 	if _perf_sampler != null:
-		_perf_sampler.begin("M1 art + cinematic + companion")
+		_perf_sampler.begin("M1 art + cinematic + companion", _profile_extended)
 	if _smoke_mode:
 		_run_smoke.call_deferred()
 	elif not _capture_path.is_empty():
@@ -516,6 +518,9 @@ func _read_arguments() -> void:
 			_smoke_mode = true
 		elif argument == "--profile-m1":
 			_profile_requested = true
+		elif argument == "--profile-m1-extended":
+			_profile_requested = true
+			_profile_extended = true
 		elif argument.begins_with("--capture-path="):
 			_capture_path = argument.trim_prefix("--capture-path=")
 	_automation_mode = _smoke_mode or not _capture_path.is_empty()
